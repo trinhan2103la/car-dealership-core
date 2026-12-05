@@ -2,10 +2,16 @@
 # Chạy TỪ repo car-dealership-core:  docker compose -f deploy/docker-compose.yml up -d
 # Quy ước: clone cả 3 repo sibling dưới cùng thư mục cha (D:\WorkSpace\FRT\PROJECT_PERSONAL\):
 #   car-dealership-core/  car-dealership-bff/  car-dealership-web/
-# Gồm `postgres`, `migrator` (chạy xong rồi thoát) và `core-api`.
+# Gồm `postgres`, `migrator` (cùng image core-api, chạy `--migrate` rồi thoát) và `core-api`.
 # Thứ tự khởi động: postgres (healthy) -> migrator (completed) -> core-api.
 
 name: car-dealership
+
+# Một image cho cả core-api và migrator (migrator = cùng image + tham số `--migrate`).
+# Build context là ROOT repo (thư mục cha của deploy/); Dockerfile nằm cạnh host.
+x-core-api-build: &core-api-build
+    context: ..
+    dockerfile: host/CarDealership.CoreService.HttpApi.Host/Dockerfile
 
 services:
     postgres:
@@ -40,11 +46,9 @@ services:
 
     # Chạy migration + data seed rồi thoát (exit 0). core-api chờ service này completed.
     migrator:
-        image: cdp-migrator
-        build:
-            # Build context là ROOT repo (thư mục cha của deploy/). Dockerfile ở root.
-            context: ..
-            dockerfile: Dockerfile.migrator
+        image: cdp-core-api
+        build: *core-api-build
+        command: ['--migrate']
         container_name: cdp-migrator
         depends_on:
             postgres:
@@ -83,9 +87,7 @@ services:
     # Core_API. Host không tự migrate nên phải chờ migrator xong.
     core-api:
         image: cdp-core-api
-        build:
-            context: ..
-            dockerfile: Dockerfile
+        build: *core-api-build
         container_name: cdp-core-api
         depends_on:
             migrator:

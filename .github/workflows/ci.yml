@@ -38,13 +38,13 @@ jobs:
               with:
                   dotnet-version: '10.0.x'
             - name: Restore
-              run: dotnet restore CarDealership.CoreService.slnx
+              run: dotnet restore CarDealership.CoreService.sln
             - name: Build
-              run: dotnet build CarDealership.CoreService.slnx -c Release --no-restore
+              run: dotnet build CarDealership.CoreService.sln -c Release --no-restore
             # Service container Postgres bắt đầu RỖNG. Các test cần DB (route 404, /health/ready, Swagger)
             # đòi schema vì AbpRequestLocalizationMiddleware đọc bảng AbpSettings trước mọi request.
-            # Chạy DbMigrator như compose để test chạy trên DB giống thật (chuỗi kết nối lấy từ env của job).
-            - name: Apply migrations (DbMigrator)
+            # Chạy host với tham số --migrate như compose để test chạy trên DB giống thật (chuỗi kết nối lấy từ env của job).
+            - name: Apply migrations (host --migrate)
               env:
                   SEED_SUPERADMIN_EMAIL: ci-superadmin@example.com
               run: |
@@ -52,9 +52,9 @@ jobs:
                   # Tiền tố Aa1! đảm bảo đủ hoa/thường/số/ký tự đặc biệt; hex 32 ký tự đảm bảo độ dài.
                   SEED_SUPERADMIN_PASSWORD="Aa1!$(openssl rand -hex 16)"
                   export SEED_SUPERADMIN_PASSWORD
-                  dotnet run --project src/CarDealership.CoreService.DbMigrator -c Release --no-build
+                  dotnet run --project host/CarDealership.CoreService.HttpApi.Host -c Release --no-build -- --migrate
             - name: Test
-              run: dotnet test CarDealership.CoreService.slnx -c Release --no-build --verbosity normal
+              run: dotnet test CarDealership.CoreService.sln -c Release --no-build --verbosity normal
 
     # Không có package .Pro./Commercial, mọi Volo.* nằm trong allowlist.
     check-abp-packages:
@@ -65,7 +65,7 @@ jobs:
               with:
                   dotnet-version: '10.0.x'
             - name: Restore
-              run: dotnet restore CarDealership.CoreService.slnx
+              run: dotnet restore CarDealership.CoreService.sln
             # Script phải bắt được fixture có Volo.Abp.Identity.Pro.Domain (exit 1) trước khi tin kết quả thật.
             - name: Self-test script bằng fixture
               run: bash deploy/scripts/test-check-abp-packages.sh
@@ -91,10 +91,10 @@ jobs:
               with:
                   dotnet-version: '10.0.x'
             - name: Restore
-              run: dotnet restore CarDealership.CoreService.slnx
+              run: dotnet restore CarDealership.CoreService.sln
             - name: NuGet vulnerabilities (chặn High/Critical)
               run: |
-                  dotnet list CarDealership.CoreService.slnx package --vulnerable --include-transitive --format json > vuln.json
+                  dotnet list CarDealership.CoreService.sln package --vulnerable --include-transitive --format json > vuln.json
                   test -s vuln.json
                   if grep -E '"severity": *"(High|Critical)"' vuln.json; then
                     echo "::error::Co package NuGet dinh lo hong High/Critical (chi tiet o vuln.json ben duoi)."
@@ -112,9 +112,9 @@ jobs:
               with:
                   dotnet-version: '10.0.x'
             - name: Restore
-              run: dotnet restore CarDealership.CoreService.slnx && dotnet tool restore
+              run: dotnet restore CarDealership.CoreService.sln && dotnet tool restore
             - name: Build Host
-              run: dotnet build src/CarDealership.CoreService.HttpApi.Host -c Release --no-restore
+              run: dotnet build host/CarDealership.CoreService.HttpApi.Host -c Release --no-restore
             - name: Export OpenAPI
               run: bash deploy/scripts/export-openapi.sh
             - name: openapi.json phải được commit và khớp mã nguồn

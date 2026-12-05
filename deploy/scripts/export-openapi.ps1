@@ -6,11 +6,11 @@
 # file xuất. SERVICE_JWT_PUBLIC_KEY là khóa CÔNG KHAI sinh mới mỗi lần chạy (P-256, SubjectPublicKeyInfo DER base64).
 $ErrorActionPreference = 'Stop'
 
-$dll = 'src/CarDealership.CoreService.HttpApi.Host/bin/Release/net10.0/CarDealership.CoreService.HttpApi.Host.dll'
+$dll = 'host/CarDealership.CoreService.HttpApi.Host/bin/Release/net10.0/CarDealership.CoreService.HttpApi.Host.dll'
 $out = 'openapi/openapi.json'
 
 dotnet tool restore | Out-Null
-dotnet build src/CarDealership.CoreService.HttpApi.Host -c Release --nologo -v q
+dotnet build host/CarDealership.CoreService.HttpApi.Host -c Release --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw 'Build Release thất bại.' }
 
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null

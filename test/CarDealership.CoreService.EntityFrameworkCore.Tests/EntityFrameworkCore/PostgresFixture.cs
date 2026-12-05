@@ -41,11 +41,12 @@ public class PostgresFixture : IAsyncLifetime
         await CreateAppRoleAsync();
         Environment.SetEnvironmentVariable("DB_APP_ROLE", AppRole);
 
-        var options = new DbContextOptionsBuilder<CoreServiceDbContext>()
+        var options = new DbContextOptionsBuilder<CoreServiceHttpApiHostMigrationsDbContext>()
             .UseNpgsql(_connectionString)
             .Options;
 
-        await using var dbContext = new CoreServiceDbContext(options);
+        // Migrations nằm ở host/ (CoreServiceHttpApiHostMigrationsDbContext), cùng model với CoreServiceDbContext.
+        await using var dbContext = new CoreServiceHttpApiHostMigrationsDbContext(options);
         await dbContext.Database.MigrateAsync();
     }
 

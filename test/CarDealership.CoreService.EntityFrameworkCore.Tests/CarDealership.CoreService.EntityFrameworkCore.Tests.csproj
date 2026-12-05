@@ -13,6 +13,8 @@
     <ProjectReference Include="..\CarDealership.CoreService.Application.Tests\CarDealership.CoreService.Application.Tests.csproj" />
     <!-- Test gọi SessionController trực tiếp (kiểm 401/200 mà không cần dựng cả host). -->
     <ProjectReference Include="..\..\src\CarDealership.CoreService.HttpApi\CarDealership.CoreService.HttpApi.csproj" />
+    <!-- Migrations nằm ở host/ (CoreServiceHttpApiHostMigrationsDbContext); fixture áp migration thật từ đó. -->
+    <ProjectReference Include="..\..\host\CarDealership.CoreService.HttpApi.Host\CarDealership.CoreService.HttpApi.Host.csproj" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Testcontainers.PostgreSql" Version="4.16.0" />
     <!-- Property-based test trên DB thật (Property 8, 13), số vòng giảm theo Testing Strategy. -->

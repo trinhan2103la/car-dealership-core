@@ -96,31 +96,7 @@ public class CoreServiceDbContext :
     {
         base.OnModelCreating(builder);
 
-        /* Include modules to your migration db context */
-
-        builder.ConfigurePermissionManagement();
-        builder.ConfigureSettingManagement();
-        builder.ConfigureBackgroundJobs();
-        builder.ConfigureAuditLogging();
-        builder.ConfigureIdentity();
-
-        /* Mỗi module của dự án có Configure riêng (hiện rỗng).
-         * Giữ ở đây để khi thêm entity chỉ sửa đúng file module tương ứng. */
-        builder.ConfigureCatalog();
-        builder.ConfigureShowrooms();
-        builder.ConfigureLeads();
-        builder.ConfigureProjectIdentity();
-        builder.ConfigureProjectSettings();
-        builder.ConfigureProjectAudit();
-        builder.ConfigureAnalytics();
-
-        /* Configure your own tables/entities inside here */
-
-        //builder.Entity<YourEntity>(b =>
-        //{
-        //    b.ToTable(CoreServiceConsts.DbTablePrefix + "YourEntities", CoreServiceConsts.DbSchema);
-        //    b.ConfigureByConvention(); //auto configure for the base class props
-        //    //...
-        //});
+        // Cấu hình model dùng chung với CoreServiceHttpApiHostMigrationsDbContext (host/) để migration khớp runtime.
+        builder.ConfigureCoreService();
     }
 }

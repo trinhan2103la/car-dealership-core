@@ -275,9 +275,8 @@ paket-files/
 src/CarDealership.CoreService.Web/Logs/*
 src/CarDealership.CoreService.Web.Host/Logs/*
 src/CarDealership.CoreService.AuthServer/Logs/*
-src/CarDealership.CoreService.HttpApi.Host/Logs/*
-src/CarDealership.CoreService.HttpApi.Host/Logs/*
-src/CarDealership.CoreService.DbMigrator/Logs/*
+host/CarDealership.CoreService.HttpApi.Host/Logs/*
+host/CarDealership.CoreService.HttpApi.Host/Logs/*
 src/CarDealership.CoreService.Blazor.Server/Logs/*
 src/CarDealership.CoreService.Blazor.Server.Tiered/Logs/*
 
