@@ -61,7 +61,7 @@ Object_Storage local và trong test: `adobe/s3mock:5.2.3` (thay MinIO vì image 
 
 1. **Quản lý version package:** ghim exact trong từng `.csproj` kèm `common.props`, **không** dùng `Directory.Packages.props` (central package management). Có thể chuyển sang CPM sau mà không đổi hành vi.
 2. **Tag image nổi** (`postgres:18`, `dotnet/*:10.0`) trái với nguyên tắc "ghim exact version" của design. Chấp nhận trong giai đoạn dev; cần ghim lại trước khi deploy demo.
-3. **Định dạng solution:** `.slnx` (không phải `.sln`); build bằng `dotnet build CarDealership.CoreService.slnx`.
+3. **Định dạng solution:** `.sln` (đổi từ `.slnx` khi căn cấu trúc theo template `customer-profile-core`, 2026-12-05); build bằng `dotnet build CarDealership.CoreService.sln`.
 
 ## BFF (`car-dealership-bff`, ghim exact trong `package.json`)
 

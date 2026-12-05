@@ -1,6 +1,6 @@
 ﻿# car-dealership-core
 
-Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform** — tầng duy nhất thực thi quy tắc nghiệp vụ, truy cập PostgreSQL qua EF Core. Repo này cũng chứa Docker Compose (PostgreSQL, DbMigrator, Core_API) để chạy local.
+Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform** — tầng duy nhất thực thi quy tắc nghiệp vụ, truy cập PostgreSQL qua EF Core. Repo này cũng chứa Docker Compose (PostgreSQL, migrator, Core_API) để chạy local.
 
 ## Demo
 
@@ -21,7 +21,7 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - 3 repo, CI mỗi repo (build, test, gitleaks, audit dependency, allowlist package ABP, OpenAPI, commitlint), branch protection.
 - ABP layered không UI, đã cắt OpenIddict/Account/multi-tenancy; route khai báo tường minh, Swagger chỉ ở Development.
 - Serilog JSON, `Correlation_Id` xuyên BFF và Core, health `/health/live` và `/health/ready`.
-- Identity: chính sách mật khẩu, khóa theo email sau 5 lần sai, 4 role × 9 permission (Req 15.4) seed bằng DbMigrator, SuperAdmin lấy từ biến môi trường.
+- Identity: chính sách mật khẩu, khóa theo email sau 5 lần sai, 4 role × 9 permission (Req 15.4) seed bằng chế độ `--migrate` của host, SuperAdmin lấy từ biến môi trường.
 - Đăng nhập admin bằng access token (10 phút) + refresh token xoay vòng trong cookie HttpOnly (ADR-012).
 - Bảo mật BFF → Core: `X-Edge-Key` + JWT dịch vụ ES256 60 giây theo scope `bff`/`jobs` (Req 28.12).
 - Admin SPA tối giản (đăng nhập/đăng xuất) trên demo; nghiệm thu P1 7/7.
@@ -45,8 +45,34 @@ D:\WorkSpace\FRT\PROJECT_PERSONAL\
 └─ car-dealership-core\    # ABP / .NET 10 (repo này) + deploy/docker-compose.yml
 ```
 
-Hiện Docker Compose chỉ build Core_API và DbMigrator từ repo này; BFF và frontend chạy bằng `pnpm` trong repo của chúng.
+Hiện Docker Compose chỉ build một image Core_API (dùng cả cho migrator) từ repo này; BFF và frontend chạy bằng `pnpm` trong repo của chúng.
 
+## Cấu trúc solution
+
+Theo cấu trúc của các service ABP khác trong nhóm (xem `customer-profile-core`): `src/` chứa các tầng, `host/` chứa host chạy được (kèm EF migrations), `test/` chứa test.
+
+```
+car-dealership-core/
+├─ src/        Domain.Shared → Domain → Application.Contracts → Application → EntityFrameworkCore → HttpApi
+├─ host/       CarDealership.CoreService.HttpApi.Host   # Program, Dockerfile, Migrations/, DbMigrator/, HealthChecks/, Middleware/
+├─ test/       TestBase, Domain.Tests, Application.Tests, EntityFrameworkCore.Tests, HttpApi.Tests, ArchitectureTests
+├─ deploy/     docker-compose.yml, script CI (OpenAPI, allowlist ABP)
+├─ docs/       tài liệu của riêng repo (xem docs/README.md)
+├─ seed/       dữ liệu seed demo
+└─ openapi/    openapi.json (đồng bộ sang BFF và web)
+```
+
+Không còn project `DbMigrator`: cùng image với host, chạy `dotnet CarDealership.CoreService.HttpApi.Host.dll --migrate`
+(áp migration + seed rồi thoát, mã thoát khác 0 khi lỗi). Migrations nằm ở `host/.../Migrations` và thuộc
+`CoreServiceHttpApiHostMigrationsDbContext`; model dùng chung với `CoreServiceDbContext` qua `ConfigureCoreService()`.
+
+### Thêm migration
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.11   # một lần
+dotnet ef migrations add <Ten> -p host/CarDealership.CoreService.HttpApi.Host -s host/CarDealership.CoreService.HttpApi.Host
+dotnet ef migrations has-pending-model-changes -p host/CarDealership.CoreService.HttpApi.Host -s host/CarDealership.CoreService.HttpApi.Host
+```
 ## Chạy local
 
 Yêu cầu: Docker Desktop đang chạy, .NET 10 SDK, psql.
@@ -119,8 +145,8 @@ $env:SEED_SUPERADMIN_PASSWORD = '<12-128 ky tu, du hoa/thuong/so/ky tu dac biet>
 $env:EDGE_KEY = '<chuoi ngau nhien >= 32 ky tu, vi du: openssl rand -hex 32>'   # chi host can, migrator khong can
 $env:SERVICE_JWT_PUBLIC_KEY = '<khoa CONG KHAI ES256 P-256: PEM mot dong voi \n, hoac base64 SubjectPublicKeyInfo>'
 $env:STRING_ENCRYPTION_PASSPHRASE = '<>= 16 ky tu ngau nhien, vi du: openssl rand -hex 16>'   # chi host can
-dotnet run --project src/CarDealership.CoreService.DbMigrator
-dotnet run --project src/CarDealership.CoreService.HttpApi.Host --no-launch-profile   # ASPNETCORE_URLS=http://127.0.0.1:5099
+dotnet run --project host/CarDealership.CoreService.HttpApi.Host --no-launch-profile -- --migrate
+dotnet run --project host/CarDealership.CoreService.HttpApi.Host --no-launch-profile   # ASPNETCORE_URLS=http://127.0.0.1:5099
 ```
 
 ### Endpoint xác thực
@@ -150,7 +176,7 @@ Sai 5 lần liên tiếp trong 15 phút thì email đó bị khóa 15 phút (k�
 ### Chạy test
 
 ```powershell
-dotnet test CarDealership.CoreService.slnx -c Release
+dotnet test CarDealership.CoreService.sln -c Release
 ```
 
 - Test EF Core dùng Testcontainers nên **cần Docker đang chạy** (đỏ nếu Docker tắt, không tự bỏ qua).
@@ -164,7 +190,7 @@ Chỉ dùng ABP open-source. Script chặn package thương mại (`.Pro.`, `Com
 mọi `Volo.*` ngoài `deploy/scripts/abp-allowlist.txt` (CI chạy ở job `check-abp-packages`).
 
 ```bash
-dotnet restore CarDealership.CoreService.slnx
+dotnet restore CarDealership.CoreService.sln
 bash deploy/scripts/check-abp-packages.sh            # quét solution thật
 bash deploy/scripts/test-check-abp-packages.sh       # tự kiểm script bằng fixture
 ```

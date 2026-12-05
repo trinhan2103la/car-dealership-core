@@ -30,7 +30,7 @@ trap cleanup EXIT
 
 if [ -z "$INPUT_JSON" ]; then
   TMP_JSON="$(mktemp)"
-  dotnet list "$REPO_ROOT/CarDealership.CoreService.slnx" package --include-transitive --format json > "$TMP_JSON"
+  dotnet list "$REPO_ROOT/CarDealership.CoreService.sln" package --include-transitive --format json > "$TMP_JSON"
   INPUT_JSON="$TMP_JSON"
 fi
 

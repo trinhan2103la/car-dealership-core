@@ -19,7 +19,7 @@ namespace CarDealership.CoreService.Catalog;
 
 /// <summary>
 /// Brand trên PostgreSQL thật, UoW có transaction: 400 theo trường, 409 trùng (kể cả đồng thời), 404, ConcurrencyStamp,
-/// đúng một Audit_Log mỗi thay đổi, rollback khi audit lỗi. (403 kiểm ở HttpApi.Host.Tests với pipeline thật.)
+/// đúng một Audit_Log mỗi thay đổi, rollback khi audit lỗi. (403 kiểm ở HttpApi.Tests với pipeline thật.)
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
