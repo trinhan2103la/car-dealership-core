@@ -2,6 +2,7 @@
 using Localization.Resources.AbpUi;
 using CarDealership.CoreService.Catalog;
 using CarDealership.CoreService.Localization;
+using CarDealership.CoreService.Showrooms;
 using Volo.Abp.AspNetCore.ExceptionHandling;
 using Volo.Abp.Identity;
 using Volo.Abp.Localization;
@@ -26,7 +27,7 @@ public class CoreServiceHttpApiModule : AbpModule
     }
 
     /// <summary>
-    /// BusinessException mặc định của ABP trả 403, không đúng với Req 7, 8, 10: trùng là 409, vi phạm quy tắc nghiệp vụ là 422.
+    /// BusinessException mặc định của ABP trả 403, không đúng với Req 7, 8, 10, 11: trùng là 409, vi phạm quy tắc nghiệp vụ là 422.
     /// 400 (validation), 404 (EntityNotFoundException) và 409 (AbpDbConcurrencyException) đã là mặc định của ABP.
     /// </summary>
     private void ConfigureCatalogErrorStatusCodes()
@@ -41,6 +42,9 @@ public class CoreServiceHttpApiModule : AbpModule
             options.Map(CatalogErrorCodes.CarModelArchived, HttpStatusCode.UnprocessableEntity);
             options.Map(CatalogErrorCodes.ImageLimitReached, HttpStatusCode.UnprocessableEntity);
             options.Map(CatalogErrorCodes.StorageUnavailable, HttpStatusCode.ServiceUnavailable);
+            options.Map(ShowroomErrorCodes.Duplicate, HttpStatusCode.Conflict);
+            options.Map(ShowroomErrorCodes.HasUpcomingTestDrives, HttpStatusCode.UnprocessableEntity);
+            options.Map(ShowroomErrorCodes.ScopeUserNotSalesStaff, HttpStatusCode.UnprocessableEntity);
         });
     }
 

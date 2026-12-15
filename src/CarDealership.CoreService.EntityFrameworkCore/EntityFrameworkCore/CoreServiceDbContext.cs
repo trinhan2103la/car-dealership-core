@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Volo.Abp;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.Data;
@@ -22,6 +23,8 @@ using CarDealership.CoreService.EntityFrameworkCore.Leads;
 using CarDealership.CoreService.EntityFrameworkCore.Identity;
 using CarDealership.CoreService.Identity.Login;
 using CarDealership.CoreService.Identity.Sessions;
+using CarDealership.CoreService.Settings;
+using CarDealership.CoreService.Showrooms;
 using CarDealership.CoreService.EntityFrameworkCore.Settings;
 using CarDealership.CoreService.EntityFrameworkCore.Audit;
 using CarDealership.CoreService.EntityFrameworkCore.Analytics;
@@ -67,6 +70,13 @@ public class CoreServiceDbContext :
     public DbSet<CarModel> CarModels { get; set; }
     public DbSet<SlugHistory> SlugHistories { get; set; }
 
+    //Module Showrooms (shr_*)
+    public DbSet<Showroom> Showrooms { get; set; }
+    public DbSet<UserShowroom> UserShowrooms { get; set; }
+
+    //Module Settings (set_*): Website_Setting, một dòng
+    public DbSet<SiteSettingsDocument> SiteSettings { get; set; }
+
     #endregion
 
     public CoreServiceDbContext(DbContextOptions<CoreServiceDbContext> options)
@@ -76,7 +86,7 @@ public class CoreServiceDbContext :
     }
 
     /// <summary>
-    /// Dịch vi phạm UNIQUE của Catalog (tên/Slug trùng, kể cả đồng thời) sang lỗi 409 theo trường.
+    /// Dịch vi phạm UNIQUE của Catalog và Showrooms (tên/Slug trùng, kể cả đồng thời) sang lỗi 409 theo trường.
     /// Lệch ConcurrencyStamp đã được ABP đổi thành <c>AbpDbConcurrencyException</c> trong <c>base</c> (cũng là 409).
     /// </summary>
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -86,11 +96,14 @@ public class CoreServiceDbContext :
             return await base.SaveChangesAsync(cancellationToken);
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException pg
-                                           && CatalogUniqueViolations.TryTranslate(pg) is not null)
+                                           && TranslateUniqueViolation(pg) is not null)
         {
-            throw CatalogUniqueViolations.TryTranslate(pg)!;
+            throw TranslateUniqueViolation(pg)!;
         }
     }
+
+    private static BusinessException? TranslateUniqueViolation(PostgresException pg) =>
+        CatalogUniqueViolations.TryTranslate(pg) ?? ShowroomUniqueViolations.TryTranslate(pg);
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

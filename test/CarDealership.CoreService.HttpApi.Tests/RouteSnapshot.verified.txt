@@ -9,6 +9,8 @@
 # P2 Catalog (Ngày 61-84): Brand, CarModel, CarVariant (lồng dưới CarModel), transitions, publish-check, public.
 # Ngày 88: POST /api/catalog/car-models/{carModelId}/images (upload ảnh, VehicleImageController).
 # Ngày 90: PUT …/images/order, PUT và DELETE …/images/{imageId}.
+# P3 (Ngày 100-110): Showrooms (quản trị + public), Showroom_Scope của Admin_User (admin-users/{id}/showrooms), Website_Setting (quản trị + public).
+/api/app/admin-users/{id:guid}/showrooms
 /api/app/auth/sessions
 /api/app/auth/sessions/current
 /api/app/auth/sessions/refresh
@@ -31,4 +33,10 @@
 /api/catalog/public/car-models/by-slug
 /api/catalog/public/home-cars
 /api/catalog/public/sitemap
+/api/settings/site
+/api/settings/site/public
+/api/showrooms
+/api/showrooms/public
+/api/showrooms/{id:guid}
+/api/showrooms/{id:guid}/status
 /health/ready
