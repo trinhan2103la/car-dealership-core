@@ -1,4 +1,4 @@
-﻿# car-dealership-core
+# car-dealership-core
 
 Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform** — tầng duy nhất thực thi quy tắc nghiệp vụ, truy cập PostgreSQL qua EF Core. Repo này cũng chứa Docker Compose (PostgreSQL, migrator, Core_API) để chạy local.
 
@@ -14,9 +14,9 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - Render free ngủ sau 15 phút không có request: lần đầu mở có thể chậm 30–60 giây. Nếu đăng nhập báo "Dịch vụ phản hồi quá chậm", chờ rồi thử lại.
 - Tài khoản demo không công khai.
 
-## Trạng thái (mốc M1, 2026-11-06)
+## Trạng thái (P3 xong local, 2026-12-15)
 
-**Đã xong (P0–P1):**
+**Đã xong (P0–P3):**
 
 - 3 repo, CI mỗi repo (build, test, gitleaks, audit dependency, allowlist package ABP, OpenAPI, commitlint), branch protection.
 - ABP layered không UI, đã cắt OpenIddict/Account/multi-tenancy; route khai báo tường minh, Swagger chỉ ở Development.
@@ -24,16 +24,15 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - Identity: chính sách mật khẩu, khóa theo email sau 5 lần sai, 4 role × 9 permission (Req 15.4) seed bằng chế độ `--migrate` của host, SuperAdmin lấy từ biến môi trường.
 - Đăng nhập admin bằng access token (10 phút) + refresh token xoay vòng trong cookie HttpOnly (ADR-012).
 - Bảo mật BFF → Core: `X-Edge-Key` + JWT dịch vụ ES256 60 giây theo scope `bff`/`jobs` (Req 28.12).
-- Admin SPA tối giản (đăng nhập/đăng xuất) trên demo; nghiệm thu P1 7/7.
+- P2 Catalog: hãng, mẫu xe, phiên bản, thông số, ảnh (upload qua BFF), tìm kiếm, xuất bản, Slug history, Audit_Log, seed Demo_Data.
+- P3 Showrooms và Website_Setting: Showroom (giờ mở cửa 7 ngày, Normalized_Phone, chặn Inactive qua hợp đồng Leads), Showroom_Scope của SalesStaff,
+  Website_Setting theo schema cố định (toàn bộ hoặc không gì, chỉ khóa công khai ra Public_Website), seed demo, endpoint công khai.
 
 **Chưa xong:**
 
-- P2 Catalog (hãng, mẫu xe, phiên bản, thông số, ảnh, tìm kiếm, xuất bản, audit).
-- P3 Showroom và cấu hình website.
-- P4 Public website (Next.js), SEO, sitemap, revalidation.
-- P5 Admin portal đầy đủ; P6 Lead và lái thử; P7 Analytics; P8 backup/restore, rollback drill, hardening.
+- P4 Public website (Next.js), SEO, sitemap, revalidation phía Next.js (BFF đã gọi sẵn khi có `PUBLIC_WEB_URL`).
+- P5 Admin portal đầy đủ; P6 Lead và lái thử (thay `NullUpcomingTestDriveCounter` bằng bản đếm thật); P7 Analytics; P8 backup/restore, rollback drill, hardening.
 - Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công.
-
 ## Hệ 3 repo
 
 Clone cả ba repo **ngang hàng (sibling)** trong cùng một thư mục cha:
@@ -173,6 +172,22 @@ Endpoint dưới `/api/jobs/*` tự động dùng policy `ServiceJobs` (conventi
 
 Sai 5 lần liên tiếp trong 15 phút thì email đó bị khóa 15 phút (kể cả khi đúng mật khẩu). Phiên hết hạn sau 3 ngày không dùng, tối đa 7 ngày kể từ lúc đăng nhập, hoặc khi user bị Inactive.
 
+### Showroom và Website_Setting (P3)
+
+Mọi route dưới đây cũng cần Edge key + service JWT scope `bff`. Quyền kiểm ở app service (Core_API là nơi quyết định cuối).
+
+| Method   | Route                                                         | Quyền                                       | Ghi chú                                                                                          |
+| -------- | ------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| GET      | `/api/showrooms`, `/api/showrooms/{id}`                       | `Showrooms.Manage` hoặc `Leads.View`        | Lọc `keyword`, `status`, `province`, phân trang                                                  |
+| POST/PUT | `/api/showrooms`, `/api/showrooms/{id}`                       | `Showrooms.Manage`                          | 400 lỗi theo trường (kể cả `openingHours.<ngày>`), 409 trùng tên hoặc lệch `concurrencyStamp`      |
+| POST     | `/api/showrooms/{id}/status`                                  | `Showrooms.Manage`                          | 422 `Showroom:HasUpcomingTestDrives` kèm `upcomingTestDriveCount` khi chuyển Inactive            |
+| GET      | `/api/showrooms/public`                                       | service (không cần phiên Admin)             | Chỉ Showroom Active, lọc `province`                                                              |
+| GET/PUT  | `/api/app/admin-users/{id}/showrooms`                         | `Users.Manage`                              | PUT thay thế toàn bộ Showroom_Scope; 422 nếu user không có Role SalesStaff                       |
+| GET/PUT  | `/api/settings/site`                                          | `Settings.Manage`                           | PUT `{ values, concurrencyStamp }`: toàn bộ hoặc không gì, 400 liệt kê từng khóa lỗi             |
+| GET      | `/api/settings/site/public`                                   | service                                     | Chỉ khóa công khai (mọi khóa trừ `contactEmail`); khóa ẩn vắng mặt hoàn toàn                     |
+
+Seed demo (`SEED_ENVIRONMENT=dev|demo`, đọc `seed/demo/showrooms.json` và `settings.json`): `demo` tạo 3 Showroom và cấu hình mẫu,
+`dev` thêm 5 Showroom giả, `prod` không tạo gì. Chạy lại không tạo thêm bản ghi và không đè lên chỉnh sửa của admin.
 ### Chạy test
 
 ```powershell

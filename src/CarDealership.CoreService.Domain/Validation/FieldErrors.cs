@@ -1,13 +1,13 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Volo.Abp.Validation;
 
-namespace CarDealership.CoreService.Catalog;
+namespace CarDealership.CoreService;
 
 /// <summary>
 /// Gom lỗi validation theo từng trường rồi ném MỘT <see cref="AbpValidationException"/> (HTTP 400, liệt kê đủ mọi
-/// trường lỗi trong một phản hồi, Req 7.2 và 8.9). Tên trường dùng camelCase như JSON của DTO
+/// trường lỗi trong một phản hồi, Req 7.2, 8.9, 11.4, 16.4). Tên trường dùng camelCase như JSON của DTO
 /// (<c>name</c>, <c>referencePrice</c>, <c>extraSpecs[3].name</c>).
 /// </summary>
 public sealed class FieldErrors

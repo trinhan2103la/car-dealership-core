@@ -1,0 +1,43 @@
+﻿{
+  // Demo_Data Showroom (Ngày 111). Mọi dữ liệu là GIẢ để minh họa: tên, địa chỉ, số điện thoại (0900 000 xxx), email example.com.
+  // Giờ mở cửa dạng gọn: "HH:mm-HH:mm" hoặc "closed"; đủ 7 ngày. Seed chỉ chạy ở dev/demo, tạo theo tên (chạy lại không tạo thêm).
+  "showrooms": [
+    {
+      "name": "Showroom Demo Cầu Giấy",
+      "address": "123 Xuân Thủy, Cầu Giấy",
+      "province": "Hà Nội",
+      "phone": "0900 000 101",
+      "email": "caugiay@example.com",
+      "latitude": 21.036,
+      "longitude": 105.783,
+      "openingHours": {
+        "monday": "08:00-17:30", "tuesday": "08:00-17:30", "wednesday": "08:00-17:30", "thursday": "08:00-17:30",
+        "friday": "08:00-17:30", "saturday": "08:00-12:00", "sunday": "closed"
+      }
+    },
+    {
+      "name": "Showroom Demo Quận 1",
+      "address": "45 Nguyễn Huệ, Quận 1",
+      "province": "TP. Hồ Chí Minh",
+      "phone": "0900 000 102",
+      "email": "quan1@example.com",
+      "latitude": 10.774,
+      "longitude": 106.703,
+      "openingHours": {
+        "monday": "08:30-18:00", "tuesday": "08:30-18:00", "wednesday": "08:30-18:00", "thursday": "08:30-18:00",
+        "friday": "08:30-18:00", "saturday": "08:30-18:00", "sunday": "09:00-16:00"
+      }
+    },
+    {
+      "name": "Showroom Demo Hải Châu",
+      "address": "78 Bạch Đằng, Hải Châu",
+      "province": "Đà Nẵng",
+      "phone": "0900 000 103",
+      "email": "haichau@example.com",
+      "openingHours": {
+        "monday": "08:00-17:00", "tuesday": "08:00-17:00", "wednesday": "08:00-17:00", "thursday": "08:00-17:00",
+        "friday": "08:00-17:00", "saturday": "08:00-17:00", "sunday": "closed"
+      }
+    }
+  ]
+}
