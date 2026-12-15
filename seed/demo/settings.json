@@ -1,0 +1,14 @@
+﻿{
+  // Demo_Data Website_Setting (Ngày 111). Nội dung giả cho demo. Khóa theo schema cố định (Req 16.1); logo/favicon/banner để trống
+  // nên Public_Website hiển thị tên đại lý dạng chữ và ẩn khu vực banner. contactEmail KHÔNG công khai.
+  "homeTitle": "Car Dealership Demo",
+  "homeDescription": "Đại lý ô tô demo: xem mẫu xe, thông số và liên hệ showroom gần bạn.",
+  "hotline": "0900 000 100",
+  "contactEmail": "lienhe@example.com",
+  "companyAddress": "123 Xuân Thủy, Cầu Giấy, Hà Nội",
+  "socialLinks": [
+    { "network": "facebook", "url": "https://www.facebook.com/" }
+  ],
+  "seoTitle": "Car Dealership Demo - Mẫu xe và showroom",
+  "seoDescription": "Trang demo đại lý ô tô: danh mục mẫu xe, giá tham khảo và thông tin showroom."
+}
