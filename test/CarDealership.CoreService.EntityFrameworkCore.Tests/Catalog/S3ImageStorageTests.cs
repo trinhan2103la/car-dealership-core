@@ -90,6 +90,23 @@ public class S3ImageStorageTests : IClassFixture<S3MockFixture>
     }
 
     [Fact]
+    public async Task Put_sets_immutable_cache_control()
+    {
+        using var storage = Storage(_fixture.ServiceUrl);
+        var key = ImageStorageKeys.ObjectKey(Guid.NewGuid(), ImageStorageKeys.NewBaseKey(), "sm");
+        await using var content = new MemoryStream(Encoding.UTF8.GetBytes("RIFF....WEBPVP8 fake"));
+        await storage.PutAsync(key, content, "image/webp");
+
+        using var client = new AmazonS3Client(
+            new BasicAWSCredentials(S3MockFixture.AccessKey, S3MockFixture.SecretKey),
+            new AmazonS3Config { ServiceURL = _fixture.ServiceUrl, ForcePathStyle = true, AuthenticationRegion = "us-east-1" });
+        var metadata = await client.GetObjectMetadataAsync(S3MockFixture.Bucket, key);
+
+        metadata.Headers.CacheControl.ShouldBe(S3ImageStorage.ImmutableCacheControl);
+        await storage.DeleteAsync(key);
+    }
+
+    [Fact]
     public async Task Unreachable_storage_raises_a_retryable_error_without_leaking_credentials()
     {
         using var storage = Storage("http://127.0.0.1:1");
