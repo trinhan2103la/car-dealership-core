@@ -50,6 +50,14 @@ public class S3ImageStorage : IImageStorage, ISingletonDependency, IDisposable
         _client = new Lazy<IAmazonS3>(CreateClient, LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
+    /// <summary>
+    /// Cache-Control của mọi object ảnh. Khóa ảnh do <see cref="ImageStorageKeys.NewBaseKey"/> sinh ngẫu nhiên cho mỗi lần
+    /// upload và không bao giờ ghi đè nội dung khác vào cùng khóa (đổi ảnh = khóa mới), nên trình duyệt và CDN được giữ
+    /// 1 năm mà không cần hỏi lại. Không đặt thì Supabase trả <c>no-cache</c>: mỗi lượt xem đều phải hỏi lại máy chủ,
+    /// tốn egress và CDN cache lúc được lúc không.
+    /// </summary>
+    public const string ImmutableCacheControl = "public, max-age=31536000, immutable";
+
     private string Bucket => _options.Value.Bucket;
 
     public async Task PutAsync(string key, Stream content, string contentType, CancellationToken cancellationToken = default)
@@ -60,6 +68,7 @@ public class S3ImageStorage : IImageStorage, ISingletonDependency, IDisposable
             Key = key,
             InputStream = content,
             ContentType = contentType,
+            Headers = { CacheControl = ImmutableCacheControl },
             AutoCloseStream = false,
             // S3-compatible (Supabase, S3Mock) không hỗ trợ đủ checksum trailer mặc định của SDK v4.
             UseChunkEncoding = false,
