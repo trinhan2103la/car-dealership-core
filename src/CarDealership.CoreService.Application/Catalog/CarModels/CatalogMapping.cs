@@ -33,6 +33,7 @@ internal static class CatalogMapping
         dto.MaxPublishedPrice = m.MaxPublishedPrice;
         dto.PublishedAt = m.PublishedAt;
         dto.ConcurrencyStamp = m.ConcurrencyStamp;
+        dto.UpdatedAt = m.LastModificationTime ?? m.CreationTime;
         return dto;
     }
 

@@ -22,17 +22,20 @@ namespace CarDealership.CoreService.Catalog.Brands;
 public class BrandAppService : CoreServiceAppService, IBrandAppService
 {
     private readonly IRepository<Brand, Guid> _brands;
+    private readonly IRepository<CarModels.CarModel, Guid> _carModels;
     private readonly IAuditTrail _audit;
     private readonly SlugChangeManager _slugChanges;
     private readonly BrandStatusManager _statusManager;
 
     public BrandAppService(
         IRepository<Brand, Guid> brands,
+        IRepository<CarModels.CarModel, Guid> carModels,
         IAuditTrail audit,
         SlugChangeManager slugChanges,
         BrandStatusManager statusManager)
     {
         _brands = brands;
+        _carModels = carModels;
         _audit = audit;
         _slugChanges = slugChanges;
         _statusManager = statusManager;
@@ -53,9 +56,22 @@ public class BrandAppService : CoreServiceAppService, IBrandAppService
             .ThenBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+        var page = filtered.Skip(skip).Take(take).ToList();
+        var pageIds = page.Select(b => b.Id).ToList();
+        var counts = (await AsyncExecuter.ToListAsync(
+                (await _carModels.GetQueryableAsync())
+                    .Where(m => pageIds.Contains(m.BrandId))
+                    .GroupBy(m => m.BrandId)
+                    .Select(g => new { BrandId = g.Key, Count = g.Count() })))
+            .ToDictionary(x => x.BrandId, x => x.Count);
         return new PagedResultDto<BrandDto>(
             filtered.Count,
-            filtered.Skip(skip).Take(take).Select(ToDto).ToList());
+            page.Select(b =>
+            {
+                var dto = ToDto(b);
+                dto.CarModelCount = counts.GetValueOrDefault(b.Id);
+                return dto;
+            }).ToList());
     }
 
     public virtual async Task<BrandDto> GetAsync(Guid id) => ToDto(await _brands.GetAsync(id));

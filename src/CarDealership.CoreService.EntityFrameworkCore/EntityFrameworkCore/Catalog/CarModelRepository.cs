@@ -87,6 +87,27 @@ public class CarModelRepository : EfCoreRepository<CoreServiceDbContext, CarMode
             cancellationToken);
     }
 
+    public virtual async Task<Dictionary<Guid, CarModelListExtras>> GetListExtrasAsync(
+        IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default)
+    {
+        if (ids.Count == 0)
+        {
+            return new Dictionary<Guid, CarModelListExtras>();
+        }
+
+        var db = await GetDbContextAsync();
+        var rows = await db.CarModels.AsNoTracking()
+            .Where(m => ids.Contains(m.Id))
+            .Select(m => new
+            {
+                m.Id,
+                VariantCount = m.Variants.Count,
+                Cover = m.Images.Where(i => i.IsCover).Select(i => i.StorageKey).FirstOrDefault(),
+            })
+            .ToListAsync(cancellationToken);
+        return rows.ToDictionary(r => r.Id, r => new CarModelListExtras(r.VariantCount, r.Cover));
+    }
+
     public virtual async Task<(List<CarModel> Items, long Total)> GetAdminListAsync(
         AdminCarModelFilter filter, CancellationToken cancellationToken = default)
     {

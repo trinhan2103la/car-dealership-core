@@ -7,6 +7,8 @@ namespace CarDealership.CoreService.Catalog.Brands;
 
 public class BrandDto
 {
+    /// <summary>Số mẫu xe của hãng (chỉ có ở danh sách; null ở các phản hồi khác).</summary>
+    public int? CarModelCount { get; set; }
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Slug { get; set; } = string.Empty;

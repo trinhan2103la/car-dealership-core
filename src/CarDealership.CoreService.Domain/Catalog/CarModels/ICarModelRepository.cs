@@ -7,6 +7,9 @@ using Volo.Abp.Domain.Repositories;
 
 namespace CarDealership.CoreService.Catalog.CarModels;
 
+/// <summary>Số liệu phụ của một dòng danh sách quản trị: số phiên bản và khóa ảnh cover.</summary>
+public sealed record CarModelListExtras(int VariantCount, string? CoverStorageKey);
+
 /// <summary>Bộ lọc danh sách quản trị (Admin_Portal). Tìm theo tên không dấu trên <c>search_text</c>.</summary>
 public sealed record AdminCarModelFilter(Guid? BrandId, CatalogStatus? Status, string? Keyword, int Skip, int Take);
 
@@ -35,6 +38,8 @@ public interface ICarModelRepository : IRepository<CarModel, Guid>
     Task<bool> SlugExistsInBrandAsync(Guid brandId, string slug, Guid? exceptId, CancellationToken cancellationToken = default);
 
     Task<(List<CarModel> Items, long Total)> GetAdminListAsync(AdminCarModelFilter filter, CancellationToken cancellationToken = default);
+    /// <summary>Số phiên bản và ảnh cover của các CarModel đã cho (1 truy vấn), không tracked.</summary>
+    Task<Dictionary<Guid, CarModelListExtras>> GetListExtrasAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Tra CarModel Published theo cặp (brandSlug, modelSlug) với Slug hiện tại hoặc Slug cũ (3 bước của design).
