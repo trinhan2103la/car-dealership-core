@@ -10,11 +10,19 @@
 # Ngày 88: POST /api/catalog/car-models/{carModelId}/images (upload ảnh, VehicleImageController).
 # Ngày 90: PUT …/images/order, PUT và DELETE …/images/{imageId}.
 # P3 (Ngày 100-110): Showrooms (quản trị + public), Showroom_Scope của Admin_User (admin-users/{id}/showrooms), Website_Setting (quản trị + public).
+# P5 (Ngày 159-161): quản trị Admin_User, truy vấn Audit_Log (chỉ đọc), ma trận Role × Permission (chỉ đọc).
+/api/app/admin-users
+/api/app/admin-users/{id:guid}
+/api/app/admin-users/{id:guid}/activate
+/api/app/admin-users/{id:guid}/deactivate
+/api/app/admin-users/{id:guid}/roles
 /api/app/admin-users/{id:guid}/showrooms
+/api/app/audit-entries
 /api/app/auth/sessions
 /api/app/auth/sessions/current
 /api/app/auth/sessions/refresh
 /api/app/auth/sessions/revoke
+/api/app/roles/matrix
 /api/catalog/brands
 /api/catalog/brands/{id:guid}
 /api/catalog/brands/{id:guid}/status
@@ -36,7 +44,7 @@
 /api/settings/site
 /api/settings/site/public
 /api/showrooms
-/api/showrooms/public
 /api/showrooms/{id:guid}
 /api/showrooms/{id:guid}/status
+/api/showrooms/public
 /health/ready
