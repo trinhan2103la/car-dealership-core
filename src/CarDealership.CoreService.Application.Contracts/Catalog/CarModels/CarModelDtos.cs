@@ -55,6 +55,12 @@ public class CarModelSummaryDto
     public long? MinPublishedPrice { get; set; }
     public long? MaxPublishedPrice { get; set; }
     public DateTime? PublishedAt { get; set; }
+    /// <summary>Khóa ảnh cover (chỉ có ở danh sách quản trị; trống nếu chưa có cover).</summary>
+    public string? CoverStorageKey { get; set; }
+    /// <summary>Số phiên bản (chỉ có ở danh sách quản trị).</summary>
+    public int VariantCount { get; set; }
+    /// <summary>Lần sửa gần nhất, hoặc ngày tạo nếu chưa sửa lần nào (UTC).</summary>
+    public DateTime UpdatedAt { get; set; }
     public string ConcurrencyStamp { get; set; } = string.Empty;
 }
 

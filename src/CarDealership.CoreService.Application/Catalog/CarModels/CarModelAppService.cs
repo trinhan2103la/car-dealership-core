@@ -44,7 +44,18 @@ public class CarModelAppService : CoreServiceAppService, ICarModelAppService
         var (items, total) = await _carModels.GetAdminListAsync(
             new AdminCarModelFilter(input.BrandId, input.Status, input.Keyword, skip, take));
 
-        return new PagedResultDto<CarModelSummaryDto>(total, items.Select(CatalogMapping.ToSummaryDto).ToList());
+        var extras = await _carModels.GetListExtrasAsync(items.Select(i => i.Id).ToList());
+        var dtos = items.Select(CatalogMapping.ToSummaryDto).ToList();
+        foreach (var dto in dtos)
+        {
+            if (extras.TryGetValue(dto.Id, out var x))
+            {
+                dto.VariantCount = x.VariantCount;
+                dto.CoverStorageKey = x.CoverStorageKey;
+            }
+        }
+
+        return new PagedResultDto<CarModelSummaryDto>(total, dtos);
     }
 
     [Authorize(AppPermissions.CatalogEdit)]
