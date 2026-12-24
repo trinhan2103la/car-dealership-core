@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -15,6 +15,7 @@ using Volo.Abp.EntityFrameworkCore;
 using Volo.Abp.Identity;
 using Volo.Abp.Modularity;
 using Volo.Abp.Security.Claims;
+using Volo.Abp.Timing;
 using Volo.Abp.Tracing;
 using Volo.Abp.Uow;
 using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
@@ -45,6 +46,8 @@ public class CoreServiceAdminTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
+        context.Services.AddSingleton<FakeClock>();
+        context.Services.Replace(ServiceDescriptor.Singleton<IClock>(sp => sp.GetRequiredService<FakeClock>()));
         context.Services.AddSingleton<UpcomingTestDriveSwitch>();
         context.Services.Replace(ServiceDescriptor.Transient<IUpcomingTestDriveCounter>(
             sp => new SwitchableUpcomingTestDriveCounter(sp.GetRequiredService<UpcomingTestDriveSwitch>())));

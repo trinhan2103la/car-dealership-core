@@ -2,6 +2,7 @@ using System.Net;
 using Localization.Resources.AbpUi;
 using CarDealership.CoreService.Catalog;
 using CarDealership.CoreService.Identity;
+using CarDealership.CoreService.Leads;
 using CarDealership.CoreService.Localization;
 using CarDealership.CoreService.Showrooms;
 using Volo.Abp.AspNetCore.ExceptionHandling;
@@ -48,6 +49,8 @@ public class CoreServiceHttpApiModule : AbpModule
             options.Map(ShowroomErrorCodes.ScopeUserNotSalesStaff, HttpStatusCode.UnprocessableEntity);
             options.Map(AdminUserErrorCodes.LastSuperAdmin, HttpStatusCode.UnprocessableEntity);
             options.Map(AdminUserErrorCodes.DuplicateEmail, HttpStatusCode.Conflict);
+            options.Map(LeadErrorCodes.InvalidTransition, HttpStatusCode.UnprocessableEntity);
+            options.Map(LeadErrorCodes.TestDriveRule, HttpStatusCode.UnprocessableEntity);
         });
     }
 

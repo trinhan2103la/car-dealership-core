@@ -11,6 +11,7 @@
 # Ngày 90: PUT …/images/order, PUT và DELETE …/images/{imageId}.
 # P3 (Ngày 100-110): Showrooms (quản trị + public), Showroom_Scope của Admin_User (admin-users/{id}/showrooms), Website_Setting (quản trị + public).
 # P5 (Ngày 159-161): quản trị Admin_User, truy vấn Audit_Log (chỉ đọc), ma trận Role × Permission (chỉ đọc).
+# P6 (Ngày 173-207): Leads (gửi công khai, truy vấn, đổi trạng thái, ghi chú) và lịch lái thử (truy vấn, chuyển trạng thái).
 /api/app/admin-users
 /api/app/admin-users/{id:guid}
 /api/app/admin-users/{id:guid}/activate
@@ -41,6 +42,14 @@
 /api/catalog/public/car-models/by-slug
 /api/catalog/public/home-cars
 /api/catalog/public/sitemap
+/api/leads
+/api/leads/{id:guid}
+/api/leads/{id:guid}/notes
+/api/leads/{id:guid}/transitions
+/api/leads/public
+/api/leads/test-drives
+/api/leads/test-drives/{id:guid}
+/api/leads/test-drives/{id:guid}/transitions
 /api/settings/site
 /api/settings/site/public
 /api/showrooms
