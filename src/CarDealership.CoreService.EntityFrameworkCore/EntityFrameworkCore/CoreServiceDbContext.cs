@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -22,6 +22,7 @@ using CarDealership.CoreService.EntityFrameworkCore.Showrooms;
 using CarDealership.CoreService.EntityFrameworkCore.Leads;
 using CarDealership.CoreService.EntityFrameworkCore.Identity;
 using CarDealership.CoreService.Identity.Login;
+using CarDealership.CoreService.Leads;
 using CarDealership.CoreService.Identity.Sessions;
 using CarDealership.CoreService.Settings;
 using CarDealership.CoreService.Showrooms;
@@ -73,6 +74,8 @@ public class CoreServiceDbContext :
     //Module Showrooms (shr_*)
     public DbSet<Showroom> Showrooms { get; set; }
     public DbSet<UserShowroom> UserShowrooms { get; set; }
+    public DbSet<Lead> Leads { get; set; }
+    public DbSet<LeadHistory> LeadHistories { get; set; }
 
     //Module Settings (set_*): Website_Setting, một dòng
     public DbSet<SiteSettingsDocument> SiteSettings { get; set; }

@@ -548,6 +548,215 @@ namespace CarDealership.CoreService.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CarDealership.CoreService.Leads.Lead", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CancelSource")
+                        .HasColumnType("text")
+                        .HasColumnName("cancel_source");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("cancelled_at");
+
+                    b.Property<Guid?>("CarModelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("car_model_id");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("concurrency_stamp");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("confirmed_at");
+
+                    b.Property<DateTime?>("ConfirmedSlotAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("confirmed_slot_at");
+
+                    b.Property<DateTime>("ConsentAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("consent_at");
+
+                    b.Property<string>("ConsentVersion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("consent_version");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creation_time");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("creator_id");
+
+                    b.Property<Guid?>("DuplicateOfId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("duplicate_of_id");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("text")
+                        .HasColumnName("email");
+
+                    b.Property<string>("ExtraProperties")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("extra_properties");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("full_name");
+
+                    b.Property<bool>("IsDemo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_demo");
+
+                    b.Property<bool>("IsPossibleDuplicate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_possible_duplicate");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_modification_time");
+
+                    b.Property<Guid?>("LastModifierId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("last_modifier_id");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("text")
+                        .HasColumnName("message");
+
+                    b.Property<string>("PhoneNormalized")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("phone_normalized");
+
+                    b.Property<DateTime?>("PreferredAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("preferred_at");
+
+                    b.Property<string>("ReferenceCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reference_code");
+
+                    b.Property<DateTime?>("RegisteredAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("registered_at");
+
+                    b.Property<Guid?>("ShowroomId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("showroom_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DuplicateOfId");
+
+                    b.HasIndex("ReferenceCode")
+                        .IsUnique()
+                        .HasDatabaseName("ux_led_leads_reference_code");
+
+                    b.HasIndex("ShowroomId", "CreationTime")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("ix_led_leads_showroom");
+
+                    b.HasIndex("Type", "Status")
+                        .HasDatabaseName("ix_led_leads_type_status");
+
+                    b.HasIndex("PhoneNormalized", "Type", "CarModelId", "CreationTime")
+                        .IsDescending(false, false, false, true)
+                        .HasDatabaseName("ix_led_leads_duplicate")
+                        .HasFilter("status <> 'Spam'");
+
+                    b.ToTable("led_leads", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_led_leads_cancel_source", "cancel_source IS NULL OR cancel_source IN ('Customer', 'Showroom')");
+
+                            t.HasCheckConstraint("ck_led_leads_email", "email IS NULL OR length(email) <= 254");
+
+                            t.HasCheckConstraint("ck_led_leads_full_name", "length(full_name) BETWEEN 2 AND 100");
+
+                            t.HasCheckConstraint("ck_led_leads_message", "message IS NULL OR length(message) <= 1000");
+
+                            t.HasCheckConstraint("ck_led_leads_phone", "phone_normalized ~ '^\\+84[0-9]{9}$'");
+
+                            t.HasCheckConstraint("ck_led_leads_status", "status IN ('New', 'Contacted', 'Closed', 'Spam', 'Registered', 'Confirmed', 'Completed', 'Cancelled')");
+
+                            t.HasCheckConstraint("ck_led_leads_test_drive_status", "(type = 'TestDrive') = (status IN ('Registered', 'Confirmed', 'Completed', 'Cancelled')) OR status = 'Spam' OR status = 'Closed'");
+
+                            t.HasCheckConstraint("ck_led_leads_type", "type IN ('Consultation', 'TestDrive', 'ShowroomContact')");
+                        });
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Leads.LeadHistory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("ActorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("actor_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("FromStatus")
+                        .HasColumnType("text")
+                        .HasColumnName("from_status");
+
+                    b.Property<Guid>("LeadId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lead_id");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text")
+                        .HasColumnName("note");
+
+                    b.Property<string>("ToStatus")
+                        .HasColumnType("text")
+                        .HasColumnName("to_status");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LeadId", "CreatedAt")
+                        .HasDatabaseName("ix_led_lead_history_lead");
+
+                    b.ToTable("led_lead_history", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_led_lead_history_note", "note IS NULL OR length(note) <= 2000");
+                        });
+                });
+
             modelBuilder.Entity("CarDealership.CoreService.Settings.SiteSettingsDocument", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2128,6 +2337,23 @@ namespace CarDealership.CoreService.Migrations
                         .WithMany()
                         .HasForeignKey("CarVariantId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Leads.Lead", b =>
+                {
+                    b.HasOne("CarDealership.CoreService.Leads.Lead", null)
+                        .WithMany()
+                        .HasForeignKey("DuplicateOfId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Leads.LeadHistory", b =>
+                {
+                    b.HasOne("CarDealership.CoreService.Leads.Lead", null)
+                        .WithMany()
+                        .HasForeignKey("LeadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("CarDealership.CoreService.Showrooms.UserShowroom", b =>
