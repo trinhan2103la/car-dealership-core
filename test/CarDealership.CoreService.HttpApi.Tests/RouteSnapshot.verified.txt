@@ -13,7 +13,10 @@
 # P5 (Ngày 159-161): quản trị Admin_User, truy vấn Audit_Log (chỉ đọc), ma trận Role × Permission (chỉ đọc).
 # P6 (Ngày 173-207): Leads (gửi công khai, truy vấn, đổi trạng thái, ghi chú) và lịch lái thử (truy vấn, chuyển trạng thái).
 # P7 (Ngày 208-): Analytics. Ngày 216: POST /api/analytics/events (BFF gửi batch event đã lọc + dropped).
+# Ngày 224: POST /api/jobs/analytics-aggregate và /api/jobs/analytics-retention (chỉ JWT scope=jobs, policy ServiceJobs).
 /api/analytics/events
+/api/jobs/analytics-aggregate
+/api/jobs/analytics-retention
 /api/app/admin-users
 /api/app/admin-users/{id:guid}
 /api/app/admin-users/{id:guid}/activate

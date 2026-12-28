@@ -36,6 +36,9 @@ public static class AnalyticsTime
     /// <summary>Ngày lịch giờ VN của một thời điểm UTC.</summary>
     public static DateOnly DayOf(DateTime utc) => DateOnly.FromDateTime(utc.ToUniversalTime() + LocalOffset);
 
+    /// <summary>Giờ (0-23) theo giờ VN của một thời điểm UTC.</summary>
+    public static int LocalHour(DateTime utc) => (utc.ToUniversalTime() + LocalOffset).Hour;
+
     /// <summary>00:00 giờ VN của <paramref name="day"/>, quy ra UTC.</summary>
     public static DateTime StartOfDayUtc(DateOnly day) =>
         DateTime.SpecifyKind(day.ToDateTime(TimeOnly.MinValue) - LocalOffset, DateTimeKind.Utc);
