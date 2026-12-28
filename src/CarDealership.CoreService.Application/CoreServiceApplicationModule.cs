@@ -1,4 +1,7 @@
-﻿using Volo.Abp.Mapperly;
+using System.Threading.Tasks;
+using Volo.Abp;
+using Volo.Abp.BackgroundWorkers;
+using Volo.Abp.Mapperly;
 using Volo.Abp.Identity;
 using Volo.Abp.Modularity;
 using Volo.Abp.PermissionManagement;
@@ -12,7 +15,8 @@ namespace CarDealership.CoreService;
     typeof(CoreServiceApplicationContractsModule),
     typeof(AbpIdentityApplicationModule),
     typeof(AbpPermissionManagementApplicationModule),
-    typeof(AbpSettingManagementApplicationModule)
+    typeof(AbpSettingManagementApplicationModule),
+    typeof(AbpBackgroundWorkersModule)
     )]
 public class CoreServiceApplicationModule : AbpModule
 {
@@ -23,5 +27,11 @@ public class CoreServiceApplicationModule : AbpModule
         // Object_Storage cho ảnh xe: đọc mục "ObjectStorage" (biến môi trường ObjectStorage__*). Thiếu cấu hình chỉ lỗi khi dùng.
         Configure<CarDealership.CoreService.Catalog.Images.ImageStorageOptions>(
             context.Services.GetConfiguration().GetSection(CarDealership.CoreService.Catalog.Images.ImageStorageOptions.Section));
+    }
+
+    public override async Task OnApplicationInitializationAsync(ApplicationInitializationContext context)
+    {
+        // Aggregation_Job chạy khi Core_API đang thức (ADR-009); cron GitHub Actions lo phần còn lại. Tắt được bằng Abp BackgroundWorkers:IsEnabled.
+        await context.AddBackgroundWorkerAsync<CarDealership.CoreService.Analytics.AnalyticsAggregationWorker>();
     }
 }
