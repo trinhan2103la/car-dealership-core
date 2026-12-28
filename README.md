@@ -14,9 +14,9 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - Render free ngủ sau 15 phút không có request: lần đầu mở có thể chậm 30–60 giây. Nếu đăng nhập báo "Dịch vụ phản hồi quá chậm", chờ rồi thử lại.
 - Tài khoản demo không công khai.
 
-## Trạng thái (P3 xong local, 2026-12-15)
+## Trạng thái (P7 xong phần tự động, local, 2026-12-30)
 
-**Đã xong (P0–P3):**
+**Đã xong (P0–P7):**
 
 - 3 repo, CI mỗi repo (build, test, gitleaks, audit dependency, allowlist package ABP, OpenAPI, commitlint), branch protection.
 - ABP layered không UI, đã cắt OpenIddict/Account/multi-tenancy; route khai báo tường minh, Swagger chỉ ở Development.
@@ -27,12 +27,15 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - P2 Catalog: hãng, mẫu xe, phiên bản, thông số, ảnh (upload qua BFF), tìm kiếm, xuất bản, Slug history, Audit_Log, seed Demo_Data.
 - P3 Showrooms và Website_Setting: Showroom (giờ mở cửa 7 ngày, Normalized_Phone, chặn Inactive qua hợp đồng Leads), Showroom_Scope của SalesStaff,
   Website_Setting theo schema cố định (toàn bộ hoặc không gì, chỉ khóa công khai ra Public_Website), seed demo, endpoint công khai.
+- P4 Public website (Next.js), P5 Admin portal, P6 Lead và lái thử (đã thay `NullUpcomingTestDriveCounter` bằng bản đếm thật): xem repo web, repo bff và biên bản `acceptance/p5.md`, `p6.md` trong tài liệu dự án.
+- P7 Analytics (Req 18–20): thu thập `page_view` và `car_detail_view` (BFF lọc bot, phiên admin, rate limit 60 event/60 giây; Core kiểm lại và lưu `ana_events`, đếm event bị loại ở `ana_drop_counters`); Aggregation*Job tính `ana_daily*\*`cho hôm nay, hôm qua và ngày thiếu hoặc Failed trong 90 ngày (cron 30 phút qua BFF`/internal/jobs/:name`, ABP worker, khóa advisory chống chạy chồng); Retention_Job xóa event thô quá 90 ngày đã aggregate; Dashboard `GET /api/analytics/dashboard`(ngày/tuần/tháng, Unique_Visitor tính từ raw, Conversion_Rate, Showroom_Scope, nhãn Demo_Data, p95 366 ngày ≈ 104 ms ở tầng Core); seed event giả 60 ngày cho`demo`/`dev` (`seed/demo/analytics.json`, `is_demo = true`, idempotent, chạy aggregate ngay sau seed). Công thức: `analytics/metrics.md`trong tài liệu dự án; nghiệm thu:`acceptance/p7.md`.
 
 **Chưa xong:**
 
-- P4 Public website (Next.js), SEO, sitemap, revalidation phía Next.js (BFF đã gọi sẵn khi có `PUBLIC_WEB_URL`).
-- P5 Admin portal đầy đủ; P6 Lead và lái thử (thay `NullUpcomingTestDriveCounter` bằng bản đếm thật); P7 Analytics; P8 backup/restore, rollback drill, hardening.
+- P7 còn các mục cần trình duyệt hoặc demo thật (axe và bàn phím trên dashboard, event thật vào dashboard ≤ 60 phút, ảnh chụp, chạy `analytics-cron` trên GitHub); xem `acceptance/p7.md`.
+- P8 backup/restore, rollback drill, hardening.
 - Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công.
+
 ## Hệ 3 repo
 
 Clone cả ba repo **ngang hàng (sibling)** trong cùng một thư mục cha:
@@ -72,6 +75,7 @@ dotnet tool install --global dotnet-ef --version 10.0.11   # một lần
 dotnet ef migrations add <Ten> -p host/CarDealership.CoreService.HttpApi.Host -s host/CarDealership.CoreService.HttpApi.Host
 dotnet ef migrations has-pending-model-changes -p host/CarDealership.CoreService.HttpApi.Host -s host/CarDealership.CoreService.HttpApi.Host
 ```
+
 ## Chạy local
 
 Yêu cầu: Docker Desktop đang chạy, .NET 10 SDK, psql.
@@ -176,18 +180,21 @@ Sai 5 lần liên tiếp trong 15 phút thì email đó bị khóa 15 phút (k�
 
 Mọi route dưới đây cũng cần Edge key + service JWT scope `bff`. Quyền kiểm ở app service (Core_API là nơi quyết định cuối).
 
-| Method   | Route                                                         | Quyền                                       | Ghi chú                                                                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| GET      | `/api/showrooms`, `/api/showrooms/{id}`                       | `Showrooms.Manage` hoặc `Leads.View`        | Lọc `keyword`, `status`, `province`, phân trang                                                  |
-| POST/PUT | `/api/showrooms`, `/api/showrooms/{id}`                       | `Showrooms.Manage`                          | 400 lỗi theo trường (kể cả `openingHours.<ngày>`), 409 trùng tên hoặc lệch `concurrencyStamp`      |
-| POST     | `/api/showrooms/{id}/status`                                  | `Showrooms.Manage`                          | 422 `Showroom:HasUpcomingTestDrives` kèm `upcomingTestDriveCount` khi chuyển Inactive            |
-| GET      | `/api/showrooms/public`                                       | service (không cần phiên Admin)             | Chỉ Showroom Active, lọc `province`                                                              |
-| GET/PUT  | `/api/app/admin-users/{id}/showrooms`                         | `Users.Manage`                              | PUT thay thế toàn bộ Showroom_Scope; 422 nếu user không có Role SalesStaff                       |
-| GET/PUT  | `/api/settings/site`                                          | `Settings.Manage`                           | PUT `{ values, concurrencyStamp }`: toàn bộ hoặc không gì, 400 liệt kê từng khóa lỗi             |
-| GET      | `/api/settings/site/public`                                   | service                                     | Chỉ khóa công khai (mọi khóa trừ `contactEmail`); khóa ẩn vắng mặt hoàn toàn                     |
+| Method   | Route                                   | Quyền                                | Ghi chú                                                                                       |
+| -------- | --------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| GET      | `/api/showrooms`, `/api/showrooms/{id}` | `Showrooms.Manage` hoặc `Leads.View` | Lọc `keyword`, `status`, `province`, phân trang                                               |
+| POST/PUT | `/api/showrooms`, `/api/showrooms/{id}` | `Showrooms.Manage`                   | 400 lỗi theo trường (kể cả `openingHours.<ngày>`), 409 trùng tên hoặc lệch `concurrencyStamp` |
+| POST     | `/api/showrooms/{id}/status`            | `Showrooms.Manage`                   | 422 `Showroom:HasUpcomingTestDrives` kèm `upcomingTestDriveCount` khi chuyển Inactive         |
+| GET      | `/api/showrooms/public`                 | service (không cần phiên Admin)      | Chỉ Showroom Active, lọc `province`                                                           |
+| GET/PUT  | `/api/app/admin-users/{id}/showrooms`   | `Users.Manage`                       | PUT thay thế toàn bộ Showroom_Scope; 422 nếu user không có Role SalesStaff                    |
+| GET/PUT  | `/api/settings/site`                    | `Settings.Manage`                    | PUT `{ values, concurrencyStamp }`: toàn bộ hoặc không gì, 400 liệt kê từng khóa lỗi          |
+| GET      | `/api/settings/site/public`             | service                              | Chỉ khóa công khai (mọi khóa trừ `contactEmail`); khóa ẩn vắng mặt hoàn toàn                  |
 
 Seed demo (`SEED_ENVIRONMENT=dev|demo`, đọc `seed/demo/showrooms.json` và `settings.json`): `demo` tạo 3 Showroom và cấu hình mẫu,
 `dev` thêm 5 Showroom giả, `prod` không tạo gì. Chạy lại không tạo thêm bản ghi và không đè lên chỉnh sửa của admin.
+
+Seed event analytics (`seed/demo/analytics.json`, cùng biến `SEED_ENVIRONMENT`): `demo` tạo event giả cho 60 ngày lịch giờ VN kết thúc hôm qua, `dev` thêm lô 30 ngày nhiều khách hơn, `prod` không tạo event. Mọi event có `is_demo = true`, sinh tất định nên chạy lại không tăng số dòng, và seed chạy Aggregation_Job ngay sau khi ghi để dashboard có số. `car_detail_view` chỉ có khi catalog đã seed (chạy lại seed sau khi có catalog sẽ bổ sung).
+
 ### Chạy test
 
 ```powershell
