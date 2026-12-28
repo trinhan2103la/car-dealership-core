@@ -24,6 +24,243 @@ namespace CarDealership.CoreService.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.AggregationRun", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<DateTime>("ComputedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("computed_at");
+
+                    b.Property<string>("Error")
+                        .HasColumnType("text")
+                        .HasColumnName("error");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.HasKey("Day");
+
+                    b.ToTable("ana_aggregation_runs", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_ana_aggregation_runs_status", "status IN ('Succeeded', 'Failed')");
+                        });
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.AnalyticsEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid?>("CarModelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("car_model_id");
+
+                    b.Property<DateTime>("ClientAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("client_at");
+
+                    b.Property<string>("Device")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("device");
+
+                    b.Property<bool>("IsDemo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_demo");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("text")
+                        .HasColumnName("path");
+
+                    b.Property<DateTime>("ReceivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_at");
+
+                    b.Property<string>("ReferrerDomain")
+                        .IsRequired()
+                        .HasMaxLength(253)
+                        .HasColumnType("text")
+                        .HasColumnName("referrer_domain");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type");
+
+                    b.Property<Guid>("VisitorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("visitor_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReceivedAt")
+                        .HasDatabaseName("ix_ana_events_received_at");
+
+                    b.HasIndex("VisitorId", "ClientAt")
+                        .HasDatabaseName("ix_ana_events_visitor_client_at");
+
+                    b.ToTable("ana_events", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_ana_events_device", "device IN ('mobile', 'tablet', 'desktop')");
+
+                            t.HasCheckConstraint("ck_ana_events_type", "type IN ('page_view', 'car_detail_view')");
+                        });
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.DailyCarViews", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<Guid>("CarModelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("car_model_id");
+
+                    b.Property<bool>("IsDemo")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_demo");
+
+                    b.Property<int>("UniqueViewers")
+                        .HasColumnType("integer")
+                        .HasColumnName("unique_viewers");
+
+                    b.Property<int>("Views")
+                        .HasColumnType("integer")
+                        .HasColumnName("views");
+
+                    b.HasKey("Day", "CarModelId", "IsDemo");
+
+                    b.ToTable("ana_daily_car_views", (string)null);
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.DailyLeads", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("LeadType")
+                        .HasColumnType("text")
+                        .HasColumnName("lead_type");
+
+                    b.Property<Guid>("ShowroomId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("showroom_id");
+
+                    b.Property<Guid>("CarModelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("car_model_id");
+
+                    b.Property<bool>("IsDemo")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_demo");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer")
+                        .HasColumnName("count");
+
+                    b.HasKey("Day", "LeadType", "ShowroomId", "CarModelId", "IsDemo");
+
+                    b.ToTable("ana_daily_leads", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_ana_daily_leads_type", "lead_type IN ('Consultation', 'TestDrive', 'ShowroomContact')");
+                        });
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.DailyTestDrives", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("Status")
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("ShowroomId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("showroom_id");
+
+                    b.Property<Guid>("CarModelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("car_model_id");
+
+                    b.Property<bool>("IsDemo")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_demo");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer")
+                        .HasColumnName("count");
+
+                    b.HasKey("Day", "Status", "ShowroomId", "CarModelId", "IsDemo");
+
+                    b.ToTable("ana_daily_test_drives", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_ana_daily_test_drives_status", "status IN ('Registered', 'Confirmed', 'Completed', 'Cancelled')");
+                        });
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.DailyTraffic", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<bool>("IsDemo")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_demo");
+
+                    b.Property<int>("PageViews")
+                        .HasColumnType("integer")
+                        .HasColumnName("page_views");
+
+                    b.Property<int>("UniqueVisitors")
+                        .HasColumnType("integer")
+                        .HasColumnName("unique_visitors");
+
+                    b.Property<int>("Visits")
+                        .HasColumnType("integer")
+                        .HasColumnName("visits");
+
+                    b.HasKey("Day", "IsDemo");
+
+                    b.ToTable("ana_daily_traffic", (string)null);
+                });
+
+            modelBuilder.Entity("CarDealership.CoreService.Analytics.DropCounter", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<long>("Count")
+                        .HasColumnType("bigint")
+                        .HasColumnName("count");
+
+                    b.HasKey("Day", "Reason");
+
+                    b.ToTable("ana_drop_counters", (string)null);
+                });
+
             modelBuilder.Entity("CarDealership.CoreService.Audit.AuditEntry", b =>
                 {
                     b.Property<Guid>("Id")

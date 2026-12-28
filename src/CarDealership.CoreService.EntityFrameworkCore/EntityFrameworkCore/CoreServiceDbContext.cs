@@ -12,6 +12,7 @@ using Volo.Abp.Identity;
 using Volo.Abp.Identity.EntityFrameworkCore;
 using Volo.Abp.PermissionManagement.EntityFrameworkCore;
 using Volo.Abp.SettingManagement.EntityFrameworkCore;
+using CarDealership.CoreService.Analytics;
 using CarDealership.CoreService.Audit;
 using CarDealership.CoreService.Catalog;
 using CarDealership.CoreService.Catalog.Brands;
@@ -80,6 +81,13 @@ public class CoreServiceDbContext :
     //Module Settings (set_*): Website_Setting, một dòng
     public DbSet<SiteSettingsDocument> SiteSettings { get; set; }
 
+    public DbSet<AnalyticsEvent> AnalyticsEvents { get; set; }
+    public DbSet<DailyTraffic> DailyTraffic { get; set; }
+    public DbSet<DailyCarViews> DailyCarViews { get; set; }
+    public DbSet<DailyLeads> DailyLeads { get; set; }
+    public DbSet<DailyTestDrives> DailyTestDrives { get; set; }
+    public DbSet<DropCounter> DropCounters { get; set; }
+    public DbSet<AggregationRun> AggregationRuns { get; set; }
     #endregion
 
     public CoreServiceDbContext(DbContextOptions<CoreServiceDbContext> options)
