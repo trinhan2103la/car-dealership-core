@@ -41,9 +41,9 @@ flow: `.kiro/docs/car-dealership-platform/architecture/` trong tài liệu dự 
 - Render free ngủ sau 15 phút không có request: lần đầu mở có thể chậm 30–60 giây. Nếu đăng nhập báo "Dịch vụ phản hồi quá chậm", chờ rồi thử lại.
 - Tài khoản demo không công khai.
 
-## Trạng thái (P7 xong phần tự động, local, 2026-12-30)
+## Trạng thái (MVP P0–P8 đã nghiệm thu, 2026-12-29)
 
-**Đã xong (P0–P7):**
+**Đã xong (P0–P8):**
 
 - 3 repo, CI mỗi repo (build, test, gitleaks, audit dependency, allowlist package ABP, OpenAPI, commitlint), branch protection.
 - ABP layered không UI, đã cắt OpenIddict/Account/multi-tenancy; route khai báo tường minh, Swagger chỉ ở Development.
@@ -57,15 +57,12 @@ flow: `.kiro/docs/car-dealership-platform/architecture/` trong tài liệu dự 
 - P4 Public website (Next.js), P5 Admin portal, P6 Lead và lái thử (đã thay `NullUpcomingTestDriveCounter` bằng bản đếm thật): xem repo web, repo bff và biên bản `acceptance/p5.md`, `p6.md` trong tài liệu dự án.
 - P7 Analytics (Req 18–20): thu thập `page_view` và `car_detail_view` (BFF lọc bot, phiên admin, rate limit 60 event/60 giây; Core kiểm lại và lưu `ana_events`, đếm event bị loại ở `ana_drop_counters`); Aggregation*Job tính `ana_daily*\*`cho hôm nay, hôm qua và ngày thiếu hoặc Failed trong 90 ngày (cron 30 phút qua BFF`/internal/jobs/:name`, ABP worker, khóa advisory chống chạy chồng); Retention_Job xóa event thô quá 90 ngày đã aggregate; Dashboard `GET /api/analytics/dashboard`(ngày/tuần/tháng, Unique_Visitor tính từ raw, Conversion_Rate, Showroom_Scope, nhãn Demo_Data, p95 366 ngày ≈ 104 ms ở tầng Core); seed event giả 60 ngày cho`demo`/`dev` (`seed/demo/analytics.json`, `is_demo = true`, idempotent, chạy aggregate ngay sau seed). Công thức: `analytics/metrics.md`trong tài liệu dự án; nghiệm thu:`acceptance/p7.md`.
 
-**Chưa xong:**
+**P8 (Req 21–27, đã nghiệm thu 2026-12-29):** giới hạn body JSON 1 MiB → 413 ở BFF và Core, helmet ở BFF, header bảo mật Public_Website,
+quét PII/secret trong log, k6 danh sách xe (p95 43,8 ms local), backup hằng tuần (`backup.yml`, `deploy/scripts/backup.sh`) và restore
+(`restore.sh`, `compare-counts.sh`), kiểm N-1 trên schema N (`deploy/scripts/check-compat.sh`, job `compat`), kiểm header
+(`deploy/scripts/check-headers.sh`). Biên bản P6, P7 và rà Req 1–29: `acceptance/` trong tài liệu dự án.
 
-- P7 còn các mục cần trình duyệt hoặc demo thật (axe và bàn phím trên dashboard, event thật vào dashboard ≤ 60 phút, ảnh chụp, chạy `analytics-cron` trên GitHub); xem `acceptance/p7.md`.
-- P8: phần code và diễn tập local đã xong (2026-12-29): giới hạn body JSON 1 MiB → 413 ở BFF và Core, helmet ở BFF, header
-  bảo mật Public_Website, quét PII/secret trong log (test), k6 danh sách xe (p95 43,8 ms local), backup/restore
-  (`backup.yml`, `deploy/scripts/backup.sh`, `restore.sh`, `compare-counts.sh`, diễn tập local khớp 50/50 bảng), kiểm N-1 trên
-  schema N (`deploy/scripts/check-compat.sh`, job `compat` trong `ci.yml`), kiểm header (`deploy/scripts/check-headers.sh`).
-  Còn chờ demo thật: secret và bucket cho `backup.yml`, diễn tập restore/rollback trên demo, Lighthouse/axe trên trình duyệt.
-- Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công (quyết định Ngày 52–53).
+**Lưu ý vận hành:** không có smoke test hay monitor tự động sau deploy (quyết định Ngày 52–53, giới hạn 750 giờ Render); kiểm tra thủ công.
 
 ## Hệ 3 repo
 
