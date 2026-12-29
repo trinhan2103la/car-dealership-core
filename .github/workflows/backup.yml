@@ -1,0 +1,39 @@
+name: backup
+
+# Backup hằng tuần DB demo (Req 25.10, 25.11; task 9.8). Chạy thứ Hai 19:00 UTC (02:00 giờ VN thứ Ba) và chạy tay được.
+on:
+  schedule:
+    - cron: '0 19 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Client pg_dump phải cùng major với server (PostgreSQL 18).
+    container: postgres:18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài age và AWS CLI
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq age awscli > /dev/null
+      - name: Backup
+        env:
+          # Kết nối direct hoặc Session pooler (cổng 5432) của Supabase, không dùng Transaction pooler cho pg_dump.
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+          BACKUP_S3_ENDPOINT: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          BACKUP_S3_REGION: ${{ secrets.BACKUP_S3_REGION }}
+          BACKUP_S3_BUCKET: cdp-backups
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          BACKUP_KEEP: '6'
+        run: bash deploy/scripts/backup.sh

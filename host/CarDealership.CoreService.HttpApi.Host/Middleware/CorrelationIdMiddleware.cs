@@ -33,6 +33,9 @@ public class CorrelationIdMiddleware
             ? incoming
             : GenerateId();
 
+        // Middleware sau (vd. JsonBodyLimitMiddleware) đọc lại để ghi vào ProblemDetails.
+        context.Items[HeaderName] = correlationId;
+
         // Trả lại cho client (set trước khi response bắt đầu gửi).
         context.Response.OnStarting(() =>
         {

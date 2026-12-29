@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
@@ -126,6 +126,8 @@ public class CoreServiceHttpApiHostModule : AbpModule
         // Edge key là middleware kế tiếp, trước log request/health/localization/routing/Swagger.
         // Sai/thiếu -> 404 rỗng; chỉ GET /health/live được miễn.
         app.UseMiddleware<CarDealership.CoreService.Middleware.EdgeKeyMiddleware>();
+        // Body không phải multipart tối đa 1 MiB (Req 21.10): vượt -> 413 ProblemDetails, trước mọi lần đọc body.
+        app.UseMiddleware<CarDealership.CoreService.Middleware.JsonBodyLimitMiddleware>();
         // Một dòng log JSON cho mỗi request HTTP hoàn tất.
         // CompactJsonFormatter cho @t (ISO 8601 có offset) và @l (level).
         // Serilog request logging tự thêm StatusCode, Elapsed (ms); ta thêm path.

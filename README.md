@@ -2,6 +2,33 @@
 
 Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform** — tầng duy nhất thực thi quy tắc nghiệp vụ, truy cập PostgreSQL qua EF Core. Repo này cũng chứa Docker Compose (PostgreSQL, migrator, Core_API) để chạy local.
 
+## Mục đích
+
+Website đại lý ô tô: khách xem danh mục xe, showroom, gửi yêu cầu tư vấn và đặt lái thử (Public_Website); nhân viên quản lý
+danh mục, showroom, Lead, lịch lái thử, người dùng và xem dashboard analytics (Admin_Portal). MVP chạy trên các gói miễn phí.
+
+## Kiến trúc
+
+```
+Trình duyệt ─► Public_Website (Next.js, Vercel) ─┐
+Trình duyệt ─► Admin_Portal (Vite SPA, Vercel) ──┼─► BFF (NestJS, Render) ─► Core_API (repo này, Render) ─► PostgreSQL (Supabase)
+GitHub Actions cron ─► BFF /internal/jobs/:name ─┘                         └─► Object_Storage (Supabase Storage S3)
+```
+
+Chỉ BFF gọi Core_API (`X-Edge-Key` + Service JWT ES256 60 giây); Core_API là nơi duy nhất ghi DB. Sơ đồ container và request
+flow: `.kiro/docs/car-dealership-platform/architecture/` trong tài liệu dự án; quyết định kiến trúc: `adr/`.
+
+## Công nghệ và lý do
+
+| Công nghệ                           | Lý do                                                                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ABP 10.7 (open-source) trên .NET 10 | Có sẵn Identity, Permission, Setting, Audit, UoW, module system cho modular monolith; chỉ dùng package miễn phí (CI chặn `.Pro.`/Commercial) |
+| PostgreSQL 18 + EF Core (Npgsql)    | Free tier Supabase; một DB cho mọi module, tiền tố bảng theo module (`cat_`, `shr_`, `led_`, `ana_`…)                                        |
+| NestJS 12 (BFF, repo riêng)         | Tách phiên admin (access token + refresh cookie), rate limit, lọc bot, ProblemDetails khỏi Core; Core không phơi ra Internet                 |
+| Next.js 16 / Vite React (repo web)  | SSR + ISR cho SEO của Public_Website; SPA đơn giản cho Admin_Portal                                                                          |
+| Serilog JSON + `Correlation_Id`     | Một dòng log/request có cấu trúc, lần theo được BFF → Core                                                                                   |
+| Docker Compose                      | Clone mới chạy được bằng một lệnh, cùng image với Render                                                                                     |
+
 ## Demo
 
 | Thành phần   | URL                                        | Nền tảng (free, Singapore) |
@@ -33,8 +60,12 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 **Chưa xong:**
 
 - P7 còn các mục cần trình duyệt hoặc demo thật (axe và bàn phím trên dashboard, event thật vào dashboard ≤ 60 phút, ảnh chụp, chạy `analytics-cron` trên GitHub); xem `acceptance/p7.md`.
-- P8 backup/restore, rollback drill, hardening.
-- Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công.
+- P8: phần code và diễn tập local đã xong (2026-12-29): giới hạn body JSON 1 MiB → 413 ở BFF và Core, helmet ở BFF, header
+  bảo mật Public_Website, quét PII/secret trong log (test), k6 danh sách xe (p95 43,8 ms local), backup/restore
+  (`backup.yml`, `deploy/scripts/backup.sh`, `restore.sh`, `compare-counts.sh`, diễn tập local khớp 50/50 bảng), kiểm N-1 trên
+  schema N (`deploy/scripts/check-compat.sh`, job `compat` trong `ci.yml`), kiểm header (`deploy/scripts/check-headers.sh`).
+  Còn chờ demo thật: secret và bucket cho `backup.yml`, diễn tập restore/rollback trên demo, Lighthouse/axe trên trình duyệt.
+- Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công (quyết định Ngày 52–53).
 
 ## Hệ 3 repo
 

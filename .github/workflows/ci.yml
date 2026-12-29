@@ -119,6 +119,26 @@ jobs:
               run: bash deploy/scripts/export-openapi.sh
             - name: openapi.json phải được commit và khớp mã nguồn
               run: git diff --exit-code -- openapi/openapi.json
+    # Tương thích N-1 trên schema N (Req 24.9): image của nhánh đích (bản đang chạy) phải chạy được trên schema của PR
+    # sau khi migrate. Migration chỉ được "expand" (thêm bảng/cột/index), không drop/rename trong cùng bản phát hành.
+    compat:
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - name: Build image N (PR)
+              run: docker build -q -t cdp-core-api:n -f host/CarDealership.CoreService.HttpApi.Host/Dockerfile .
+            - name: Build image N-1 (nhánh đích)
+              run: |
+                  git worktree add --detach ../n-1 "${{ github.event.pull_request.base.sha }}"
+                  docker build -q -t cdp-core-api:n-1 -f ../n-1/host/CarDealership.CoreService.HttpApi.Host/Dockerfile ../n-1
+            - name: N-1 trên schema N
+              env:
+                  OLD_IMAGE: cdp-core-api:n-1
+                  NEW_IMAGE: cdp-core-api:n
+              run: bash deploy/scripts/check-compat.sh
     commitlint:
         runs-on: ubuntu-latest
         steps:
