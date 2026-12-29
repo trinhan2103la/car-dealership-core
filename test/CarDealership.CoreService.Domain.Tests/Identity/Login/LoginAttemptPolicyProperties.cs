@@ -9,10 +9,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Identity.Login;
 
 /// <summary>
-/// Property 16 (task 2.10, Req 14.1, 14.4, 14.5): với mọi chuỗi lần đăng nhập có thời điểm (khoảng cách sinh quanh các biên
-/// 15:00 của cửa sổ sai và thời gian khóa), <see cref="LoginAttemptPolicy.Evaluate"/> bằng một mô hình tham chiếu viết theo
-/// cách khác (đếm lại các lần sai kể từ lần đặt lại cuối trong 15 phút tính đến lần sai hiện tại, thay vì cửa sổ trượt).
-/// Thêm các tính chất: đang khóa thì đúng mật khẩu cũng không mở khóa; thêm lần đăng nhập trong lúc khóa không đổi kết quả.
+/// Property 16 (Req 14.1, 14.4, 14.5): với mọi chuỗi lần đăng nhập, <see cref="LoginAttemptPolicy.Evaluate"/> bằng một mô hình tham chiếu viết theo cách khác (đếm lại lần sai từ lần đặt lại cuối, không dùng cửa sổ trượt).
+/// Thêm: đang khóa thì đúng mật khẩu cũng không mở khóa; thêm lần đăng nhập lúc khóa không đổi kết quả.
 /// </summary>
 public class LoginAttemptPolicyProperties
 {

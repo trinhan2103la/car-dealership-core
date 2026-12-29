@@ -8,8 +8,7 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.19 (Req 19.10): <see cref="AnalyticsRetentionService"/> trên PostgreSQL thật. Chỉ xóa <c>ana_events</c> cũ hơn
-/// 90 ngày lịch giờ VN mà ngày nhận và ngày <c>client_at</c> đều có run Succeeded, theo lô 5.000 dòng; aggregate giữ nguyên.
+/// <see cref="AnalyticsRetentionService"/> trên PostgreSQL thật (Req 19.10): chỉ xóa <c>ana_events</c> cũ hơn 90 ngày lịch giờ VN mà ngày nhận và ngày <c>client_at</c> đều có run Succeeded, theo lô 5.000 dòng; aggregate giữ nguyên.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

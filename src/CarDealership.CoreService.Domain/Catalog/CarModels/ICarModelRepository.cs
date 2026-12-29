@@ -20,9 +20,8 @@ public sealed record AdminCarModelFilter(Guid? BrandId, CatalogStatus? Status, s
 public interface ICarModelRepository : IRepository<CarModel, Guid>
 {
     /// <summary>
-    /// Load aggregate đầy đủ (variant + ảnh), tracked. <paramref name="lockForUpdate"/> = true thì khóa hàng CarModel
-    /// (<c>SELECT … FOR UPDATE</c>) trước khi đọc, để các thao tác đồng thời trên cùng model (đếm 30 ảnh) được tuần tự hóa.
-    /// Chỉ có tác dụng trong transaction.
+    /// Load aggregate đầy đủ (variant + ảnh), tracked. <paramref name="lockForUpdate"/> = true thì khóa hàng CarModel (<c>SELECT … FOR UPDATE</c>)
+    /// để tuần tự hóa thao tác đồng thời (đếm 30 ảnh); chỉ có tác dụng trong transaction.
     /// </summary>
     Task<CarModel?> FindWithDetailsAsync(Guid id, bool lockForUpdate = false, CancellationToken cancellationToken = default);
 
@@ -42,8 +41,7 @@ public interface ICarModelRepository : IRepository<CarModel, Guid>
     Task<Dictionary<Guid, CarModelListExtras>> GetListExtrasAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Tra CarModel Published theo cặp (brandSlug, modelSlug) với Slug hiện tại hoặc Slug cũ (3 bước của design).
-    /// Trả null nếu không tồn tại hoặc không Published (không tiết lộ trạng thái). Không có tra cứu chỉ bằng modelSlug.
+    /// Tra CarModel Published theo cặp (brandSlug, modelSlug) với Slug hiện tại hoặc Slug cũ; null nếu không tồn tại hoặc không Published.
     /// </summary>
     Task<SlugResolution?> FindPublishedBySlugsAsync(string brandSlug, string modelSlug, CancellationToken cancellationToken = default);
 

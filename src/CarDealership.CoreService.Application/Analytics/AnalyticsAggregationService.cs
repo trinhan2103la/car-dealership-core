@@ -17,14 +17,8 @@ public sealed record AnalyticsAggregationResult(bool Skipped, IReadOnlyList<Date
 }
 
 /// <summary>
-/// Aggregation_Job (Req 19.1, 19.6, 19.11, 19.12; ADR-009): gọi bởi <c>POST /api/jobs/analytics-aggregate</c> và ABP worker.
-/// <list type="bullet">
-/// <item><c>pg_try_advisory_lock</c> thất bại → ghi log "skipped" và trả ngay, không đụng dữ liệu.</item>
-/// <item>Ngày cần tính: hôm nay và hôm qua (giờ VN), cộng ngày <c>Failed</c> hoặc chưa có run trong <see cref="WindowDays"/> ngày.</item>
-/// <item>Mỗi ngày là MỘT transaction (xóa hàng của ngày + chèn + ghi run Succeeded). Lỗi ở một ngày thì ngày đó giữ dữ liệu
-/// cũ, run ghi Failed kèm lỗi, và các ngày còn lại vẫn được tính; lần chạy sau tính bù (Req 19.11).</item>
-/// </list>
-/// Service tự mở unit of work riêng KHÔNG transaction và giữ một kết nối suốt lần chạy (khóa advisory gắn với kết nối).
+/// Aggregation_Job (Req 19.1, 19.6, 19.11, 19.12; ADR-009), gọi bởi <c>POST /api/jobs/analytics-aggregate</c> và ABP worker.
+/// Mỗi ngày là MỘT transaction; ngày lỗi giữ dữ liệu cũ, run ghi Failed và lần sau tính bù. Mở unit of work riêng KHÔNG transaction vì khóa advisory gắn với kết nối.
 /// </summary>
 public class AnalyticsAggregationService : ITransientDependency
 {

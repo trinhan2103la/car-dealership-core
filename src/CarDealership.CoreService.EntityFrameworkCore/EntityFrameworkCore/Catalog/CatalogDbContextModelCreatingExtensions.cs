@@ -14,9 +14,8 @@ using Volo.Abp.EntityFrameworkCore.Modeling;
 namespace CarDealership.CoreService.EntityFrameworkCore.Catalog;
 
 /// <summary>
-/// Cáº¥u hĂ¬nh EF Core cho module Catalog. Báº£ng dĂ¹ng tiá»n tá»‘ "cat_", tĂªn báº£ng/cá»™t snake_case ghi TÆ¯á»œNG MINH
-/// (khĂ´ng dĂ¹ng naming convention toĂ n DbContext Ä‘á»ƒ khĂ´ng Ä‘á»•i tĂªn báº£ng cá»§a ABP).
-/// Index theo biá»ƒu thá»©c (<c>lower(name)</c>) vĂ  extension PostgreSQL náº±m trong migration (SQL thĂ´) vĂ¬ EF khĂ´ng mĂ´ táº£ Ä‘Æ°á»£c.
+/// Cấu hình EF Core cho module Catalog: bảng tiền tố "cat_", tên snake_case ghi TƯỜNG MINH (không dùng naming convention toàn DbContext để khỏi đổi tên bảng của ABP).
+/// Index theo biểu thức (<c>lower(name)</c>) và extension PostgreSQL nằm trong migration (SQL thô) vì EF không mô tả được.
 /// </summary>
 public static class CatalogDbContextModelCreatingExtensions
 {
@@ -144,8 +143,7 @@ public static class CatalogDbContextModelCreatingExtensions
             b.Property(x => x.IsDemo).HasColumnName("is_demo").HasDefaultValue(false).IsRequired();
             b.Property(x => x.ConcurrencyStamp).HasColumnName("concurrency_stamp");
 
-            // Extra_Spec: máº£ng JSON trong jsonb. Danh sĂ¡ch bá»‹ THAY NGUYĂN khá»‘i khi sá»­a (record báº¥t biáº¿n), nhÆ°ng EF cáº§n
-            // ValueComparer theo ná»™i dung Ä‘á»ƒ biáº¿t khi nĂ o "Ä‘Ă£ Ä‘á»•i"; converter tá»± viáº¿t mĂ  thiáº¿u comparer thĂ¬ sá»­a khĂ´ng Ä‘Æ°á»£c lÆ°u.
+            // Extra_Spec lưu jsonb và bị thay nguyên khối khi sửa: cần ValueComparer theo nội dung, thiếu thì sửa không được lưu.
             b.Property(x => x.ExtraSpecs)
                 .HasColumnName("extra_specs")
                 .HasColumnType("jsonb")

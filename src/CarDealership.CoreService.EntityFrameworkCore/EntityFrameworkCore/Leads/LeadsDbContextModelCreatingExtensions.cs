@@ -7,9 +7,8 @@ using Volo.Abp.EntityFrameworkCore.Modeling;
 namespace CarDealership.CoreService.EntityFrameworkCore.Leads;
 
 /// <summary>
-/// Cấu hình EF Core cho module Leads. Bảng tiền tố "led_", tên bảng/cột snake_case ghi TƯỜNG MINH, enum lưu chuỗi có CHECK.
-/// <c>car_model_id</c>, <c>showroom_id</c>, <c>actor_id</c> khác module nên không FK. Index duplicate là index MỘT PHẦN
-/// (loại Spam) để truy vấn Possible_Duplicate không quét Lead rác (Req 5.10, 5.13).
+/// Cấu hình EF Core cho module Leads: bảng tiền tố "led_", snake_case tường minh, enum lưu chuỗi có CHECK, <c>car_model_id</c>/<c>showroom_id</c>/<c>actor_id</c> không FK.
+/// Index duplicate là index MỘT PHẦN (loại Spam) để truy vấn Possible_Duplicate không quét Lead rác (Req 5.10, 5.13).
 /// </summary>
 public static class LeadsDbContextModelCreatingExtensions
 {

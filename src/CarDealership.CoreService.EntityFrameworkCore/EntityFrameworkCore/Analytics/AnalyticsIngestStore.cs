@@ -10,9 +10,8 @@ using Volo.Abp.EntityFrameworkCore;
 namespace CarDealership.CoreService.EntityFrameworkCore.Analytics;
 
 /// <summary>
-/// Ghi ingest bằng DbContext của unit of work hiện tại: <c>AddRange</c> + <c>SaveChanges</c> cho event, SQL tham số hóa
-/// <c>INSERT … ON CONFLICT (day, reason) DO UPDATE SET count = count + EXCLUDED.count</c> cho drop counter. Cả hai cùng một
-/// transaction của unit of work nên không bao giờ ghi dở (Req 18.7).
+/// Ghi ingest bằng DbContext của unit of work hiện tại: event qua <c>AddRange</c> + <c>SaveChanges</c>, drop counter qua <c>INSERT … ON CONFLICT (day, reason) DO UPDATE</c>.
+/// Cùng một transaction nên không bao giờ ghi dở (Req 18.7).
 /// </summary>
 public class AnalyticsIngestStore : IAnalyticsIngestStore, ITransientDependency
 {

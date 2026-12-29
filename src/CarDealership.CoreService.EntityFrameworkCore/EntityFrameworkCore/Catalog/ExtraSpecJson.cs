@@ -7,9 +7,7 @@ using CarDealership.CoreService.Catalog.CarModels;
 namespace CarDealership.CoreService.EntityFrameworkCore.Catalog;
 
 /// <summary>
-/// Chuyển <c>IReadOnlyList&lt;ExtraSpec&gt;</c> ↔ mảng JSON của cột <c>extra_specs jsonb</c> và cung cấp các hàm so sánh cho
-/// <c>ValueComparer</c> (EF phải so sánh theo NỘI DUNG, nếu không sẽ không phát hiện danh sách đã đổi).
-/// Khóa JSON camelCase: <c>[{"group":"Kích thước","name":"Dài","value":"4425","unit":"mm"}]</c>.
+/// Chuyển <c>IReadOnlyList&lt;ExtraSpec&gt;</c> ↔ mảng JSON của cột <c>extra_specs jsonb</c> (khóa camelCase) và cung cấp hàm so sánh theo NỘI DUNG cho <c>ValueComparer</c>.
 /// </summary>
 internal static class ExtraSpecJson
 {

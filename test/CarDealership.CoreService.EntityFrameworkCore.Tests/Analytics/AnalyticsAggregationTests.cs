@@ -12,8 +12,7 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.16 (Req 19.1, 19.6, 19.11, 19.12): <see cref="AnalyticsAggregationService"/> trên PostgreSQL thật. Khóa advisory,
-/// ghi nguyên ngày trong một transaction (lỗi giả bằng trigger PostgreSQL ở ngày thứ hai), run log và tính bù.
+/// <see cref="AnalyticsAggregationService"/> trên PostgreSQL thật (Req 19.1, 19.6, 19.11, 19.12): khóa advisory, ghi nguyên ngày trong một transaction (lỗi giả bằng trigger ở ngày thứ hai), run log và tính bù.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

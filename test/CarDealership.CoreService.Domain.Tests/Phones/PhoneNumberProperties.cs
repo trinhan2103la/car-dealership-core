@@ -8,9 +8,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Phones;
 
 /// <summary>
-/// Property 4 (task 7.3, Req 5.2, 11.1), phía C#: 9 chữ số + tiền tố <c>0</c>/<c>84</c>/<c>+84</c>, chèn ngẫu nhiên dấu cách,
-/// chấm, gạch nối → luôn ra <c>+84</c> + đúng 9 chữ số đó; idempotent; phần sau tiền tố không đúng 9 chữ số hoặc có ký tự lạ thì
-/// bị từ chối. Cùng luật với <c>phone-normalizer.property.spec.ts</c> của BFF.
+/// Property 4 (Req 5.2, 11.1), phía C#: 9 chữ số + tiền tố <c>0</c>/<c>84</c>/<c>+84</c> chèn ngẫu nhiên dấu cách, chấm, gạch nối → luôn ra <c>+84</c> + đúng 9 chữ số; idempotent; sai thì bị từ chối.
+/// Cùng luật với <c>phone-normalizer.property.spec.ts</c> của BFF.
 /// </summary>
 public class PhoneNumberProperties
 {

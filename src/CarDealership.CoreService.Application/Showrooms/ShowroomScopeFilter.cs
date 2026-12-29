@@ -10,9 +10,8 @@ using Volo.Abp.Users;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Áp Showroom_Scope của Admin_User hiện tại lên Lead và Test_Drive (Req 12.8, 12.9, 13.10, 15.8). User CÓ scope chỉ thấy
-/// Lead thuộc scope cộng Lead không gắn Showroom; user không có scope (SuperAdmin...) thấy tất cả. Lead ngoài scope bị coi như
-/// không tồn tại (404 giống hệt), kể cả khi đọc, đổi trạng thái hay ghi chú, để không lộ sự tồn tại của Lead.
+/// Áp Showroom_Scope lên Lead và Test_Drive (Req 12.8, 12.9, 13.10, 15.8): user có scope chỉ thấy Lead trong scope cộng Lead không gắn Showroom; không có scope thì thấy tất cả.
+/// Lead ngoài scope bị coi như không tồn tại (404) để không lộ sự tồn tại.
 /// </summary>
 public class ShowroomScopeFilter : ITransientDependency
 {

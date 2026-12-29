@@ -4,11 +4,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace CarDealership.CoreService.Middleware;
 
-/// <summary>
-/// Sau <c>UseAuthentication</c>: Service JWT có <c>sub</c>/<c>sid</c> thì tra phiên và gắn danh tính ABP (user id, Role) vào
-/// <see cref="HttpContext.User"/> qua <see cref="AdminPrincipalEnricher"/>. Phiên không dùng được thì 401 ngay với cùng một
-/// body chung (<see cref="SessionFailureDto"/>), không chạm controller. Không có sub/sid thì đi tiếp nguyên trạng.
-/// </summary>
+/// <summary>Sau <c>UseAuthentication</c>: JWT có <c>sub</c>/<c>sid</c> thì tra phiên và gắn danh tính ABP; phiên không dùng được thì 401, không có sub/sid thì đi tiếp.</summary>
 public class AdminPrincipalMiddleware
 {
     private readonly RequestDelegate _next;

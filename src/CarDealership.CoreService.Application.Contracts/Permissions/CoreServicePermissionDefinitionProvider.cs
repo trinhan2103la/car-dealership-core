@@ -6,8 +6,7 @@ namespace CarDealership.CoreService.Permissions;
 
 /// <summary>
 /// Khai báo đúng 9 Permission bằng permission system của ABP.
-/// Tên hiển thị là chuỗi cố định (tiếng Anh) vì chưa có UI quản lý Permission; thêm khóa localization
-/// khi một UI thật sự cần hiển thị.
+/// Tên hiển thị là chuỗi cố định (tiếng Anh) vì chưa có UI quản lý Permission.
 /// </summary>
 public class CoreServicePermissionDefinitionProvider : PermissionDefinitionProvider
 {

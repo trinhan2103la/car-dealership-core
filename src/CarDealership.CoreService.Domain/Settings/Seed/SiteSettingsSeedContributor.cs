@@ -24,9 +24,8 @@ public class SiteSettingsSeedOptions
 }
 
 /// <summary>
-/// Seed Website_Setting demo (Req 25) từ <c>seed/demo/settings.json</c>, qua CHÍNH validator của Settings (nên seed cũng phải
-/// đúng schema). Chỉ <c>dev</c>/<c>demo</c>; <c>prod</c> hoặc thiếu biến thì không tạo gì. Đã có dòng cấu hình thì GIỮ NGUYÊN
-/// (không đè lên chỉnh sửa của ContentEditor), nên chạy lại không đổi gì.
+/// Seed Website_Setting demo (Req 25) từ <c>seed/demo/settings.json</c> qua CHÍNH validator của Settings, chỉ <c>dev</c>/<c>demo</c>.
+/// Đã có dòng cấu hình thì GIỮ NGUYÊN (không đè chỉnh sửa của ContentEditor), nên chạy lại không đổi gì.
 /// </summary>
 public class SiteSettingsSeedContributor : IDataSeedContributor, ITransientDependency
 {

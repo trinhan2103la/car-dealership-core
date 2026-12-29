@@ -5,9 +5,8 @@ using Volo.Abp.Domain.Values;
 namespace CarDealership.CoreService.Catalog.Slugs;
 
 /// <summary>
-/// Value object Slug (Req 7.1, 8.2): 1–100 ký tự, chỉ <c>[a-z0-9-]</c>, không bắt đầu hoặc kết thúc bằng <c>-</c>.
-/// Đầu vào được trim và đổi sang chữ thường TRƯỚC khi kiểm, nên <c>" Toyota "</c> thành <c>toyota</c> và việc trùng Slug
-/// không phân biệt hoa thường. Entity lưu <c>string</c>; lớp này là nơi duy nhất định nghĩa thế nào là Slug hợp lệ.
+/// Value object Slug (Req 7.1, 8.2): 1–100 ký tự, chỉ <c>[a-z0-9-]</c>, không bắt đầu/kết thúc bằng <c>-</c>.
+/// Đầu vào được trim và đổi chữ thường TRƯỚC khi kiểm nên trùng Slug không phân biệt hoa thường; đây là nơi duy nhất định nghĩa Slug hợp lệ.
 /// </summary>
 public sealed class Slug : ValueObject
 {

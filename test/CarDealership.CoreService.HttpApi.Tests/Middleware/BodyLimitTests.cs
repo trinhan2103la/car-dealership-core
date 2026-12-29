@@ -17,8 +17,7 @@ using Xunit;
 namespace CarDealership.CoreService.Middleware.Tests;
 
 /// <summary>
-/// Giới hạn body 1 MiB (Req 21.10, Ngày 240). Biên chính xác kiểm trên pipeline tối giản (TestServer, không DB);
-/// ca 413 kiểm thêm trên host thật để chắc middleware đã được đăng ký đúng chỗ.
+/// Giới hạn body 1 MiB (Req 21.10): biên chính xác kiểm trên pipeline tối giản (không DB), ca 413 kiểm thêm trên host thật để chắc middleware đăng ký đúng chỗ.
 /// </summary>
 public class BodyLimitTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

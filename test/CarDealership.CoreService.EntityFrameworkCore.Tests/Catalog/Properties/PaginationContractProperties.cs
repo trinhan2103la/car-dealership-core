@@ -11,15 +11,8 @@ using Xunit;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 9 (task 9.5, Req 2.5, 2.6, 2.7): hợp đồng phân trang của danh sách xe công khai trên PostgreSQL THẬT.
-/// Với <c>totalItems ≥ 0</c>, <c>pageSize ∈ [1, 48]</c>, <c>page ≥ 1</c>:
-/// <c>totalPages = ceil(totalItems / pageSize)</c>; số mục = <c>clamp(totalItems − (page − 1) × pageSize, 0, pageSize)</c>;
-/// <c>page &gt; totalPages</c> trả rỗng nhưng vẫn đúng <c>totalItems</c>; ghép mọi trang ra đúng tập kết quả, không trùng, không sót.
-///
-/// Lệch kế hoạch: kế hoạch đặt test ở <c>packages/contracts</c> (fast-check) cho "helper phân trang", nhưng phân trang chỉ
-/// được tính ở Core_API (<see cref="PublicCatalogAppService"/>), web không có helper nào; nên property chạy trên code thật.
-/// Một lần seed (Brand A 25 mẫu, Brand B 7 mẫu); <c>totalItems</c> thay đổi qua bộ lọc Brand/từ khóa: 0, 7, 25, 32.
-/// FsCheck chỉ dùng để SINH (page, pageSize, bộ lọc); khi lệch, thông báo in đủ kịch bản để tái hiện.
+/// Property 9 (Req 2.5, 2.6, 2.7): hợp đồng phân trang của danh sách xe công khai trên PostgreSQL THẬT: <c>totalPages = ceil(totalItems / pageSize)</c>; số mục = <c>clamp(totalItems − (page − 1) × pageSize, 0, pageSize)</c>;
+/// <c>page &gt; totalPages</c> trả rỗng nhưng đúng <c>totalItems</c>; ghép mọi trang ra đúng tập kết quả, không trùng, không sót. Một lần seed (Brand A 25 mẫu, Brand B 7 mẫu); FsCheck chỉ SINH (page, pageSize, bộ lọc).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

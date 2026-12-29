@@ -7,10 +7,8 @@ using Microsoft.Extensions.Options;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Nhận batch Analytics_Event đã lọc từ BFF (Req 18.6, 18.7, 18.11). Chỉ BFF gọi (fallback policy ServiceBff: JWT scope=bff).
-/// Core tự loại <c>unknown_car_model</c> (CarModel không tồn tại) và <c>clock_skew</c> (<c>client_at</c> lệch quá 24 giờ so với
-/// giờ server), cộng số đếm <c>dropped</c> do BFF gửi, rồi ghi event và drop counter trong cùng một transaction.
-/// Ngày của drop counter là ngày nhận theo Asia/Ho_Chi_Minh (không dùng giờ máy).
+/// Nhận batch Analytics_Event đã lọc từ BFF (Req 18.6, 18.7, 18.11); chỉ BFF gọi (scope=bff).
+/// Core loại <c>unknown_car_model</c> và <c>clock_skew</c> (lệch quá 24 giờ), cộng <c>dropped</c> của BFF, ghi trong một transaction; ngày drop counter theo Asia/Ho_Chi_Minh.
 /// </summary>
 public class AnalyticsIngestAppService : CoreServiceAppService, IAnalyticsIngestAppService
 {

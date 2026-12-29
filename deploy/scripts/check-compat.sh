@@ -1,13 +1,9 @@
 #!/usr/bin/env bash
-# Kiểm tương thích N-1 trên schema N (Req 24.9; task 9.11).
-#
-#   OLD_IMAGE=<image Core_API bản đang chạy (N-1)> NEW_IMAGE=<image Core_API bản mới (N)> deploy/scripts/check-compat.sh
-#
-# 1. Dựng PostgreSQL 18 trống, chạy `NEW_IMAGE --migrate` (schema N + seed).
-# 2. Chạy OLD_IMAGE trên schema đó, gọi qua Edge key + Service JWT ES256 (khóa sinh mới mỗi lần):
-#    /health/live, /health/ready, danh sách xe công khai, home-cars, showroom, website settings, POST /api/leads/public.
-# 3. Mọi kiểm phải 2xx. Migration chỉ "expand" (thêm bảng/cột/index) thì bản N-1 vẫn chạy được trên schema N.
-# Cần: docker, openssl, xxd (curl chạy trong container curlimages/curl). Không in khóa/mật khẩu nào.
+# Kiểm tương thích N-1 trên schema N (Req 24.9).
+#   OLD_IMAGE=<image Core_API N-1> NEW_IMAGE=<image Core_API N> deploy/scripts/check-compat.sh
+# 1. Dựng PostgreSQL 18 trống, chạy `NEW_IMAGE --migrate`.
+# 2. Chạy OLD_IMAGE trên schema đó, gọi qua Edge key + Service JWT ES256 (khóa sinh mới mỗi lần); mọi kiểm phải 2xx.
+# Cần: docker, openssl, xxd. Không in khóa/mật khẩu nào.
 set -euo pipefail
 : "${OLD_IMAGE:?thiếu OLD_IMAGE}"
 : "${NEW_IMAGE:?thiếu NEW_IMAGE}"
@@ -43,7 +39,7 @@ docker run --rm "${common[@]}" -e SEED_SUPERADMIN_EMAIL=compat@example.com -e "S
 
 echo "[2/3] chạy bản N-1: $OLD_IMAGE"
 docker run -d --name "$api" "${common[@]}" -e App__SelfUrl=http://localhost:8080 "$OLD_IMAGE" > /dev/null
-# curl chạy trong container cùng network (không cần publish cổng, chạy được cả trên CI lẫn Docker Desktop).
+# curl chạy trong container cùng network (không cần publish cổng).
 curl_net() { docker run --rm --network "$net" curlimages/curl:8.11.1 "$@"; }
 base="http://$api:8080"
 for _ in $(seq 1 90); do curl_net -fsS -o /dev/null "$base/health/live" 2> /dev/null && break; sleep 1; done

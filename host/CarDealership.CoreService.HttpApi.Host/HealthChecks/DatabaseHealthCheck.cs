@@ -10,10 +10,7 @@ using Volo.Abp.Uow;
 
 namespace CarDealership.CoreService.HealthChecks;
 
-/// <summary>
-/// Kiểm kết nối PostgreSQL cho /health/ready.
-/// Không dùng package health-check bên thứ ba; gọi thẳng DbContext.CanConnectAsync.
-/// </summary>
+/// <summary>Kiểm kết nối PostgreSQL cho /health/ready bằng DbContext.CanConnectAsync.</summary>
 public class DatabaseHealthCheck : IHealthCheck, ITransientDependency
 {
     private readonly IUnitOfWorkManager _uowManager;

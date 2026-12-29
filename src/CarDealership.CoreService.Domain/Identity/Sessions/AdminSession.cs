@@ -21,10 +21,8 @@ public enum RefreshTokenMatch
 }
 
 /// <summary>
-/// Bảng <c>idn_admin_sessions</c>: MỘT phiên đăng nhập của Admin_User = một family refresh token.
-/// <see cref="Entity{TKey}.Id"/> là mã family, đi trong claim <c>sid</c> của access token (BFF ký) và Service_Credential.
-/// Chỉ lưu SHA-256 của refresh token hiện hành và của token ngay trước đó (để nhận ra grace / dùng lại).
-/// <see cref="UserId"/> không có FK vì khác module với AbpUsers. Mọi thời điểm là UTC.
+/// Bảng <c>idn_admin_sessions</c>: một phiên đăng nhập = một family refresh token; <see cref="Entity{TKey}.Id"/> là mã family (claim <c>sid</c>).
+/// Chỉ lưu SHA-256 của refresh token hiện hành và token ngay trước đó (để nhận ra grace / dùng lại); <see cref="UserId"/> không FK vì khác module.
 /// </summary>
 public class AdminSession : Entity<Guid>
 {
@@ -141,8 +139,7 @@ public class AdminSession : Entity<Guid>
 
         TokenHash = tokenHash;
         UserId = userId;
-        // PostgreSQL lưu timestamptz tới micro giây; .NET giữ tới 100 ns. Làm tròn ngay từ đầu để mốc hết hạn tuyệt đối
-        // (CreatedAt + 7 ngày) trả lúc đăng nhập khớp đúng giá trị đọc lại từ DB lúc refresh.
+        // PostgreSQL lưu timestamptz tới micro giây, .NET tới 100 ns: làm tròn từ đầu để mốc hết hạn trả lúc đăng nhập khớp giá trị đọc lại từ DB.
         CreatedAt = TruncateToMicroseconds(nowUtc);
         LastSeenAt = CreatedAt;
     }

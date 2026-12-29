@@ -19,11 +19,8 @@ public sealed record LeadInput(
     DateTime? PreferredAtUtc);
 
 /// <summary>
-/// Aggregate root Lead (bảng <c>led_leads</c>, Req 5, 12, 13): Consultation_Request, Showroom_Contact và
-/// Test_Drive_Appointment dùng chung một bảng; cột lái thử để null với hai loại đầu. <c>car_model_id</c>/<c>showroom_id</c>
-/// khác module nên không FK (kiểm qua hợp đồng ở tầng Application). Mọi timestamp lái thử chỉ ghi MỘT lần (Req 13.7);
-/// <see cref="Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot{TKey}.ConcurrencyStamp"/> bảo đảm hai chuyển trạng thái
-/// đồng thời chỉ một thắng (Req 13.9).
+/// Aggregate root Lead (bảng <c>led_leads</c>, Req 5, 12, 13): Consultation_Request, Showroom_Contact và Test_Drive_Appointment dùng chung một bảng; <c>car_model_id</c>/<c>showroom_id</c> khác module nên không FK.
+/// Timestamp lái thử chỉ ghi MỘT lần (Req 13.7); ConcurrencyStamp bảo đảm hai chuyển trạng thái đồng thời chỉ một thắng (Req 13.9).
 /// </summary>
 public class Lead : AuditedAggregateRoot<Guid>
 {

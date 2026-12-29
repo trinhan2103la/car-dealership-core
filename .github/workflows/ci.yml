@@ -1,6 +1,6 @@
 name: ci
 
-# CI riêng cho repo core-api. Chạy trên PR vào main và push lên main.
+# CI cho repo core-api: chạy trên PR vào main và push lên main.
 on:
     pull_request:
         branches: [main]
@@ -11,7 +11,7 @@ permissions:
     contents: read
 
 jobs:
-    # Build + test .NET. Cấp PostgreSQL service để EF Core/Host integration test chạy đầy đủ.
+    # Build + test .NET, có PostgreSQL service cho integration test.
     dotnet-build-test:
         runs-on: ubuntu-latest
         services:
@@ -30,7 +30,7 @@ jobs:
                     --health-retries 10
         env:
             ConnectionStrings__Default: 'Host=localhost;Port=5432;Database=cdp;User ID=cdp;Password=cdp_dev_pw;'
-            # Test Host cần DB thật: trên CI thiếu DB phải đỏ, không được tự bỏ qua (xanh giả).
+            # Test Host cần DB thật: thiếu DB trên CI phải đỏ, không được tự bỏ qua.
             REQUIRE_DB_TESTS: 'true'
         steps:
             - uses: actions/checkout@v4
@@ -41,22 +41,21 @@ jobs:
               run: dotnet restore CarDealership.CoreService.sln
             - name: Build
               run: dotnet build CarDealership.CoreService.sln -c Release --no-restore
-            # Service container Postgres bắt đầu RỖNG. Các test cần DB (route 404, /health/ready, Swagger)
-            # đòi schema vì AbpRequestLocalizationMiddleware đọc bảng AbpSettings trước mọi request.
-            # Chạy host với tham số --migrate như compose để test chạy trên DB giống thật (chuỗi kết nối lấy từ env của job).
+            # Postgres bắt đầu RỖNG; AbpRequestLocalizationMiddleware đọc AbpSettings trước mọi request nên cần schema.
+            # Chạy host với --migrate như compose để test chạy trên DB giống thật.
             - name: Apply migrations (host --migrate)
               env:
                   SEED_SUPERADMIN_EMAIL: ci-superadmin@example.com
               run: |
-                  # Không có mật khẩu mặc định trong mã nguồn. Sinh ngẫu nhiên mỗi lần chạy, chỉ sống trong job.
-                  # Tiền tố Aa1! đảm bảo đủ hoa/thường/số/ký tự đặc biệt; hex 32 ký tự đảm bảo độ dài.
+                  # Mật khẩu sinh ngẫu nhiên mỗi lần chạy, không có mặc định trong mã nguồn.
+                  # Tiền tố Aa1! đủ hoa/thường/số/ký tự đặc biệt; hex 32 ký tự đủ độ dài.
                   SEED_SUPERADMIN_PASSWORD="Aa1!$(openssl rand -hex 16)"
                   export SEED_SUPERADMIN_PASSWORD
                   dotnet run --project host/CarDealership.CoreService.HttpApi.Host -c Release --no-build -- --migrate
             - name: Test
               run: dotnet test CarDealership.CoreService.sln -c Release --no-build --verbosity normal
 
-    # Không có package .Pro./Commercial, mọi Volo.* nằm trong allowlist.
+    # Không có package .Pro./Commercial; mọi Volo.* nằm trong allowlist.
     check-abp-packages:
         runs-on: ubuntu-latest
         steps:
@@ -82,7 +81,7 @@ jobs:
             - uses: actions/checkout@v4
               with:
                   fetch-depth: 0
-            # Repo thuộc tài khoản cá nhân nên gitleaks-action không cần license key.
+            # Repo cá nhân nên gitleaks-action không cần license key.
             - name: Gitleaks
               uses: gitleaks/gitleaks-action@v2
               env:
@@ -103,7 +102,7 @@ jobs:
                   fi
                   echo "Khong co lo hong NuGet muc High/Critical."
 
-    # openapi/openapi.json phải khớp DTO/endpoint thật. Đổi API mà quên xuất lại -> đỏ.
+    # openapi/openapi.json phải khớp API thật; đổi API mà quên xuất lại thì đỏ.
     openapi-export:
         runs-on: ubuntu-latest
         steps:
@@ -119,8 +118,8 @@ jobs:
               run: bash deploy/scripts/export-openapi.sh
             - name: openapi.json phải được commit và khớp mã nguồn
               run: git diff --exit-code -- openapi/openapi.json
-    # Tương thích N-1 trên schema N (Req 24.9): image của nhánh đích (bản đang chạy) phải chạy được trên schema của PR
-    # sau khi migrate. Migration chỉ được "expand" (thêm bảng/cột/index), không drop/rename trong cùng bản phát hành.
+    # Tương thích N-1 trên schema N (Req 24.9): image bản đang chạy phải chạy được trên schema của PR.
+    # Migration chỉ được "expand" (thêm bảng/cột/index), không drop/rename trong cùng bản phát hành.
     compat:
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest

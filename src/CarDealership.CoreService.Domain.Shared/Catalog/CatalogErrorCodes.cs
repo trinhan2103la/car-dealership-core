@@ -1,9 +1,8 @@
 namespace CarDealership.CoreService.Catalog;
 
 /// <summary>
-/// Mã lỗi nghiệp vụ của Catalog (BusinessException.Code). Ánh xạ HTTP ở <c>CoreServiceHttpApiModule</c>:
-/// trùng → 409, còn lại → 422. Lỗi validation theo trường là 400 (AbpValidationException), không tồn tại là 404,
-/// lệch ConcurrencyStamp là 409 (AbpDbConcurrencyException).
+/// Mã lỗi nghiệp vụ của Catalog (BusinessException.Code), ánh xạ ở <c>CoreServiceHttpApiModule</c>: trùng → 409, còn lại → 422.
+/// Lỗi validation theo trường là 400, không tồn tại là 404, lệch ConcurrencyStamp là 409.
 /// </summary>
 public static class CatalogErrorCodes
 {

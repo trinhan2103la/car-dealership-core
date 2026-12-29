@@ -9,7 +9,7 @@ public class CatalogDomainModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        // Seed Demo_Data catalog: môi trường và thư mục dữ liệu lấy từ biến môi trường (Ngày 92).
+        // Seed Demo_Data catalog: môi trường và thư mục dữ liệu lấy từ biến môi trường.
         var configuration = context.Services.GetConfiguration();
         Configure<CatalogDemoSeedOptions>(options =>
         {

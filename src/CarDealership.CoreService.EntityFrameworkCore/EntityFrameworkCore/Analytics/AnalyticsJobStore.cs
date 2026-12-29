@@ -12,11 +12,8 @@ using Volo.Abp.EntityFrameworkCore;
 namespace CarDealership.CoreService.EntityFrameworkCore.Analytics;
 
 /// <summary>
-/// Phiên job analytics. Gọi <see cref="TryBeginAsync"/> bên trong một unit of work KHÔNG transaction đang mở (chủ phiên mở nó):
-/// store lấy DbContext của unit of work đó, mở và GIỮ kết nối, rồi <c>pg_try_advisory_lock(hashtextextended(name, 0))</c>.
-/// Khóa advisory ở mức session nên gắn với kết nối; nếu kết nối đi qua pooler chế độ transaction, khóa sẽ mất, vì vậy
-/// Core_API phải nối PostgreSQL trực tiếp hoặc qua pooler chế độ session. Mỗi ngày aggregate là một transaction riêng
-/// trên cùng kết nối.
+/// Phiên job analytics: <see cref="TryBeginAsync"/> chạy trong unit of work KHÔNG transaction, GIỮ kết nối và lấy <c>pg_try_advisory_lock(hashtextextended(name, 0))</c>.
+/// Khóa gắn với kết nối nên Core_API phải nối PostgreSQL trực tiếp hoặc qua pooler chế độ session (pooler transaction làm mất khóa).
 /// </summary>
 public class AnalyticsJobStore : IAnalyticsJobStore, ITransientDependency
 {

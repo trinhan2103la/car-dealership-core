@@ -1,13 +1,8 @@
 #!/bin/sh
-# Tạo role DB RIÊNG cho ứng dụng (core-api), tách khỏi role migrator ($POSTGRES_USER).
-# Vì sao: owner của bảng luôn có mọi quyền, nên nếu app dùng chung role với migrator thì
-# REVOKE UPDATE, DELETE trên aud_entries vô tác dụng. Migration AddAuditEntries thu quyền
-# trên chính role này (biến DB_APP_ROLE của service migrator).
-#
-# Postgres chỉ chạy script trong /docker-entrypoint-initdb.d khi volume còn TRỐNG.
-# Volume đã có dữ liệu: chạy tay bằng
+# Tạo role DB riêng cho core-api, tách khỏi role migrator ($POSTGRES_USER).
+# Owner bảng luôn có mọi quyền, nên dùng chung role thì REVOKE UPDATE, DELETE trên aud_entries vô tác dụng.
+# Postgres chỉ chạy script này khi volume còn TRỐNG. Volume đã có dữ liệu: chạy tay
 #   docker exec -i cdp-postgres sh < deploy/postgres/init-app-role.sh
-# hoặc `docker compose down -v` (xóa dữ liệu dev).
 set -eu
 
 : "${DB_APP_USER:?DB_APP_USER chua dat}"

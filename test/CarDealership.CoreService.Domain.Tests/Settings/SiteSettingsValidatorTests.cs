@@ -8,7 +8,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Settings;
 
-/// <summary>Task 4.9 (Req 16.1–16.4): schema cố định, validator có kiểu gom mọi lỗi theo từng khóa.</summary>
+/// <summary>Req 16.1–16.4: schema cố định, validator có kiểu gom mọi lỗi theo từng khóa.</summary>
 public class SiteSettingsValidatorTests
 {
     private static JsonElement Json(string json) => JsonDocument.Parse(json).RootElement.Clone();

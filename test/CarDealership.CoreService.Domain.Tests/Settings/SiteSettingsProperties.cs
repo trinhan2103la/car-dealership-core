@@ -11,9 +11,8 @@ using Xunit;
 namespace CarDealership.CoreService.Settings.Properties;
 
 /// <summary>
-/// Property 20 (task 4.11, Req 16.1–16.4), phần thuần: payload Website_Setting được chấp nhận KHI VÀ CHỈ KHI mọi khóa thuộc schema
-/// và mọi giá trị hợp lệ; tập khóa lỗi đúng bằng tập khóa sai. Dữ liệu sinh THEO CẤU TRÚC (biết trước khóa nào sai) nên đặc tả độc
-/// lập với validator. Phần "giá trị đang lưu không đổi khi bị từ chối" chạy trên DB thật: <c>SiteSettingsStoredValueProperties</c>.
+/// Property 20 (Req 16.1–16.4), phần thuần: payload được chấp nhận KHI VÀ CHỈ KHI mọi khóa thuộc schema và mọi giá trị hợp lệ; tập khóa lỗi đúng bằng tập khóa sai (dữ liệu sinh theo cấu trúc nên độc lập với validator).
+/// Phần "giá trị đang lưu không đổi khi bị từ chối" chạy trên DB thật: <c>SiteSettingsStoredValueProperties</c>.
 /// </summary>
 public class SiteSettingsProperties
 {

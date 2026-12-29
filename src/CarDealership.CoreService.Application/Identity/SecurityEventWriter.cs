@@ -61,8 +61,7 @@ public class SecurityEventWriter : ISecurityEventWriter, ITransientDependency
             // KHÔNG bao giờ đưa mật khẩu, session id hay hash vào đây.
         });
 
-        // Audit_Log (Req 17.10): UoW riêng, commit ngay. Chỉ ghi mã hành động, user id và lý do (không email, không
-        // mật khẩu). ABP security log ở trên vẫn giữ tên đăng nhập đã nhập để truy vết.
+        // Audit_Log (Req 17.10): UoW riêng, commit ngay; chỉ ghi mã hành động, user id và lý do (không email, mật khẩu).
         await _auditTrail.WriteSecurityEventAsync(action, userId, reason);
     }
 

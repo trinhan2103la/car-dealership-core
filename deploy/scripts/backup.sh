@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
-# Backup hằng tuần (Req 25.10, 25.11; task 9.8).
-#
-# pg_dump --format=custom -> counts.json (count(*) mọi bảng) -> tar -> mã hóa age -> upload bucket riêng tư.
-# Giữ KEEP bản mới nhất (mặc định 6, Req yêu cầu ≥ 4). CHỈ xóa bản cũ sau khi bản mới đã upload và đọc lại được kích thước > 0.
-# Bất kỳ bước nào lỗi: thoát khác 0 trước bước xóa, nên không bản cũ nào bị xóa.
-#
+# Backup hằng tuần (Req 25.10, 25.11).
+# pg_dump --format=custom -> counts.json -> tar -> mã hóa age -> upload bucket riêng tư.
+# Giữ KEEP bản mới nhất (mặc định 6). Chỉ xóa bản cũ sau khi bản mới đã upload và đọc lại được kích thước > 0.
 # Biến môi trường (không in giá trị nào ra log):
-#   BACKUP_DATABASE_URL   chuỗi kết nối libpq/URI tới DB (dùng kết nối direct hoặc session pooler, KHÔNG transaction pooler)
-#   BACKUP_AGE_RECIPIENT  khóa công khai age (age1...) để mã hóa; khóa riêng không bao giờ ở CI
-#   BACKUP_S3_ENDPOINT    endpoint S3 (Supabase Storage S3: https://<ref>.supabase.co/storage/v1/s3)
+#   BACKUP_DATABASE_URL   chuỗi kết nối tới DB (direct hoặc session pooler, KHÔNG transaction pooler)
+#   BACKUP_AGE_RECIPIENT  khóa công khai age để mã hóa; khóa riêng không bao giờ ở CI
+#   BACKUP_S3_ENDPOINT    endpoint S3
 #   BACKUP_S3_BUCKET      bucket riêng tư (mặc định cdp-backups)
 #   BACKUP_S3_REGION      region S3 (mặc định us-east-1)
 #   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY  khóa S3 của bucket
@@ -40,7 +37,7 @@ pg_dump --format=custom --no-owner --no-privileges --dbname="$BACKUP_DATABASE_UR
 [[ -s "$work/db.dump" ]] || { echo "dump rỗng" >&2; exit 1; }
 
 echo "[2/5] counts.json"
-# count(*) chính xác từng bảng của schema public (mỗi bảng một truy vấn, gộp thành một object JSON).
+# count(*) từng bảng của schema public, gộp thành một object JSON.
 tables="$(psql "$BACKUP_DATABASE_URL" -At -v ON_ERROR_STOP=1 -c \
   "select quote_ident(table_name) from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by 1")"
 {

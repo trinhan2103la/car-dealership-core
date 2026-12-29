@@ -9,9 +9,8 @@ using Volo.Abp.Domain.Repositories;
 namespace CarDealership.CoreService.Settings;
 
 /// <summary>
-/// Website_Setting (Req 16). Lưu TOÀN BỘ HOẶC KHÔNG GÌ: validate xong mới chạm DB, nên bị từ chối thì giá trị cũ giữ nguyên
-/// (Req 16.4). Lưu có thay đổi ghi ĐÚNG MỘT Audit_Log trong cùng UoW (Req 16.10); lưu y hệt hoặc bị từ chối thì không ghi
-/// (Req 16.11). Đọc bản công khai không cần phiên Admin (vẫn cần Edge key + Service_Credential ở Host).
+/// Website_Setting (Req 16): lưu TOÀN BỘ HOẶC KHÔNG GÌ (validate xong mới chạm DB, Req 16.4); lưu có thay đổi ghi đúng một Audit_Log (Req 16.10-16.11).
+/// Đọc bản công khai không cần phiên Admin.
 /// </summary>
 public class SiteSettingsAppService : CoreServiceAppService, ISiteSettingsAppService
 {

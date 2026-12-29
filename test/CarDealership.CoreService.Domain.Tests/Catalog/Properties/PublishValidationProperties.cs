@@ -13,9 +13,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 3 (task 3.18, Req 10.3–10.5, 10.7, 10.10): với CarModel/CarVariant sinh ngẫu nhiên, tập lỗi bằng đúng tập quy tắc
-/// bị vi phạm khi đánh giá từng quy tắc ĐỘC LẬP; publish thành công khi và chỉ khi tập đó rỗng; sau mọi chuỗi thao tác được
-/// chấp nhận, CarModel Published luôn thỏa toàn bộ quy tắc.
+/// Property 3 (Req 10.3–10.5, 10.7, 10.10): tập lỗi bằng đúng tập quy tắc bị vi phạm (đánh giá ĐỘC LẬP); publish thành công khi và chỉ khi tập đó rỗng;
+/// sau mọi chuỗi thao tác được chấp nhận, CarModel Published luôn thỏa toàn bộ quy tắc.
 /// </summary>
 public class PublishValidationProperties
 {
@@ -255,9 +254,7 @@ public class PublishValidationProperties
     {
         Check.One(Runs(500), Prop.ForAll(Scenarios, scenario =>
         {
-            // Mỗi thao tác là một request: bị từ chối thì UoW rollback, thay đổi dở dang trên aggregate bị bỏ
-            // (CarModel.Update/UpdateImageAlt/RemoveImage sửa rồi mới revalidate, dựa vào rollback đó).
-            // Mô phỏng bằng cách dựng lại aggregate từ cấu hình đầu + các thao tác ĐÃ được chấp nhận.
+            // Mỗi thao tác là một request: bị từ chối thì UoW rollback, nên mô phỏng bằng cách dựng lại aggregate từ cấu hình đầu + các thao tác ĐÃ được chấp nhận.
             var accepted = new List<Op>();
             CarModel Replay()
             {

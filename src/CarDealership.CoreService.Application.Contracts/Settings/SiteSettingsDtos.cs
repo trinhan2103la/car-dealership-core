@@ -116,8 +116,8 @@ public interface ISiteSettingsAppService : IApplicationService
     Task<SiteSettingsDto> GetAsync();
 
     /// <summary>
-    /// Toàn bộ hoặc không gì: 400 liệt kê MỌI khóa lỗi (khóa ngoài schema, URL không https, vượt độ dài, quá 5 banner/10 liên kết...)
-    /// và giữ nguyên giá trị cũ; 403 thiếu quyền; 409 lệch phiên bản. Lưu có thay đổi ghi đúng một Audit_Log; không đổi thì không ghi.
+    /// Toàn bộ hoặc không gì: 400 liệt kê MỌI khóa lỗi và giữ giá trị cũ; 403 thiếu quyền; 409 lệch phiên bản.
+    /// Lưu có thay đổi ghi đúng một Audit_Log; không đổi thì không ghi.
     /// </summary>
     Task<SiteSettingsDto> UpdateAsync(SaveSiteSettingsInput input);
 

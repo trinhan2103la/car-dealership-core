@@ -13,12 +13,8 @@ using AbpIdentityRole = Volo.Abp.Identity.IdentityRole;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Seed 4 Role cố định, grant theo ma trận, rồi SuperAdmin đầu tiên.
-/// - Idempotent: chạy lại không tạo thêm bản ghi (khóa tự nhiên là tên Role / tên Permission / email).
-/// - CHỈ THÊM grant còn thiếu, không bao giờ gỡ grant khác: không ghi đè chỉnh sửa tay.
-/// - Kiểm cấu hình SuperAdmin TRƯỚC khi ghi gì; cả lần chạy nằm trong một unit of work để
-///   lỗi giữa chừng rollback toàn bộ.
-/// Gom vào một contributor để không phụ thuộc thứ tự chạy giữa các contributor.
+/// Seed 4 Role cố định, grant theo ma trận, rồi SuperAdmin đầu tiên; idempotent, CHỈ THÊM grant còn thiếu (không ghi đè chỉnh sửa tay).
+/// Kiểm cấu hình SuperAdmin TRƯỚC khi ghi gì; một unit of work nên lỗi thì rollback toàn bộ.
 /// </summary>
 public class RoleSeedContributor : IDataSeedContributor, ITransientDependency
 {

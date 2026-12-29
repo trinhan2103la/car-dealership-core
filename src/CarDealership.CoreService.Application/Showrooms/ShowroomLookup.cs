@@ -7,9 +7,7 @@ using Volo.Abp.Domain.Repositories;
 
 namespace CarDealership.CoreService.Showrooms;
 
-/// <summary>
-/// Hợp đồng Showrooms → module khác (Leads ở P6): tra Showroom và Showroom_Scope, không lộ entity (Req 28.8).
-/// </summary>
+/// <summary>Hợp đồng Showrooms → module khác (Leads): tra Showroom và Showroom_Scope, không lộ entity (Req 28.8).</summary>
 public class ShowroomLookup : IShowroomLookup, ITransientDependency
 {
     private readonly IRepository<Showroom, Guid> _showrooms;

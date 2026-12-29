@@ -12,10 +12,8 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Property 27 (task 8.18, Req 19.6, 19.11): chạy aggregate cùng một ngày hai lần trên cùng dữ liệu cho CÙNG tập dòng
-/// <c>ana_daily_*</c>, không trùng tổ hợp khóa chính, và tập dòng đó khớp hàm thuần <see cref="DayAggregator"/>. Event ngẫu
-/// nhiên (nhiều visitor, hai CarModel, demo lẫn thật, quanh mốc 30 phút và nửa đêm, gồm ngày trước) cộng Lead cố định, chạy qua
-/// <see cref="AnalyticsAggregationService"/> thật trên PostgreSQL. Dùng DB thật nên số vòng giảm còn 20 (Testing Strategy).
+/// Property 27 (Req 19.6, 19.11): chạy aggregate cùng một ngày hai lần cho CÙNG tập dòng <c>ana_daily_*</c>, không trùng khóa chính, và khớp hàm thuần <see cref="DayAggregator"/>.
+/// Chạy <see cref="AnalyticsAggregationService"/> thật trên PostgreSQL nên số vòng giảm còn 20.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

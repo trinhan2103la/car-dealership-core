@@ -16,7 +16,7 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 
 namespace CarDealership.CoreService.Identity;
 
-/// <summary>Task 6.20 (Req 15.5, 15.6, 17.1): quản trị Admin_User, SuperAdmin cuối cùng, thu hồi session, audit.</summary>
+/// <summary>Req 15.5, 15.6, 17.1: quản trị Admin_User, SuperAdmin cuối cùng, thu hồi session, audit.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class AdminUserAppServiceTests : AdminTestBase

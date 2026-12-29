@@ -9,8 +9,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Property 26 (task 8.15, Req 19.5, 19.7): với mọi tập event của một ngày, Unique ≤ Visit ≤ PageView; tổng Car_Detail_View theo mọi
-/// CarModel ≤ số <c>car_detail_view</c> thô của ngày; chèn bản sao trong 30 phút sau một view đã được tính không làm tăng số đếm.
+/// Property 26 (Req 19.5, 19.7): với mọi tập event của một ngày, Unique ≤ Visit ≤ PageView; tổng Car_Detail_View ≤ số <c>car_detail_view</c> thô;
+/// chèn bản sao trong 30 phút sau một view đã tính không làm tăng số đếm.
 /// </summary>
 public class AggregateInvariantProperties
 {

@@ -14,10 +14,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CarDealership.CoreService.Auth;
 
-/// <summary>
-/// Service_Credential = JWT ngắn hạn do BFF ký ES256; Core_API chỉ giữ
-/// KHÓA CÔNG KHAI nên không thể giả mạo token. Hằng số dùng chung cho cấu hình, policy và test.
-/// </summary>
+/// <summary>Service_Credential = JWT ngắn hạn do BFF ký ES256; Core_API chỉ giữ khóa công khai nên không thể giả mạo token.</summary>
 public static class ServiceCredential
 {
     public const string PublicKeyVariable = "SERVICE_JWT_PUBLIC_KEY";
@@ -41,7 +38,7 @@ public static class ServiceCredential
     /// <summary>Token sống tối đa 60 giây: <c>exp − iat</c> lớn hơn là bị từ chối dù chữ ký đúng.</summary>
     public static readonly TimeSpan MaxLifetime = TimeSpan.FromSeconds(60);
 
-    /// <summary>Lệch đồng hồ cho phép. Mặc định của JwtBearer là 5 phút, sẽ kéo token 60 giây sống tới 6 phút.</summary>
+    /// <summary>Lệch đồng hồ cho phép (mặc định 5 phút của JwtBearer sẽ kéo token 60 giây sống tới 6 phút).</summary>
     public static readonly TimeSpan ClockSkew = TimeSpan.FromSeconds(5);
 
     public const int MaxJtiLength = 128;
@@ -50,13 +47,8 @@ public static class ServiceCredential
 /// <summary>Nạp và kiểm khóa công khai ES256 từ biến môi trường (PEM hoặc base64 của SubjectPublicKeyInfo).</summary>
 public static class ServiceCredentialKey
 {
-    /// <summary>
-    /// Phân tích giá trị cấu hình. Chấp nhận PEM (xuống dòng thật hoặc ký tự "\n" literal, vì biến môi trường khó chứa
-    /// nhiều dòng) hoặc base64 một dòng của SubjectPublicKeyInfo (DER).
-    /// </summary>
-    /// <returns>
-    /// Khóa công khai P-256 hợp lệ, hoặc null kèm <paramref name="problem"/>. Thông báo lỗi KHÔNG bao giờ chứa nội dung khóa.
-    /// </returns>
+    /// <summary>Chấp nhận PEM (xuống dòng thật hoặc "\n" literal) hoặc base64 một dòng của SubjectPublicKeyInfo (DER).</summary>
+    /// <returns>Khóa P-256 hợp lệ, hoặc null kèm <paramref name="problem"/> (không bao giờ chứa nội dung khóa).</returns>
     public static ECDsa? TryParse(string? value, out string? problem)
     {
         problem = null;
@@ -112,10 +104,7 @@ public static class ServiceCredentialKey
 
 public static class ServiceCredentialSetup
 {
-    /// <summary>
-    /// Đăng ký xác thực JWT cho request từ BFF và hai policy theo scope. Khóa công khai được nạp LƯỜI (lúc dùng lần đầu) từ
-    /// <see cref="IConfiguration"/> cuối cùng; thiếu/sai khóa đã bị chặn từ lúc khởi động bởi <c>RequiredConfiguration</c>.
-    /// </summary>
+    /// <summary>Đăng ký xác thực JWT cho request từ BFF và hai policy theo scope; khóa công khai được nạp lười từ <see cref="IConfiguration"/>.</summary>
     public static IServiceCollection AddServiceCredential(this IServiceCollection services)
     {
         services
@@ -137,8 +126,7 @@ public static class ServiceCredentialSetup
                 .RequireAuthenticatedUser()
                 .RequireClaim(ServiceCredential.ScopeClaim, ServiceCredential.JobsScope));
 
-            // Mặc định đóng: endpoint nào KHÔNG khai báo [Authorize]/[AllowAnonymous] đều cần JWT scope=bff
-            // (gồm cả /health/ready, controller quên gắn attribute...). Muốn mở công khai phải ghi [AllowAnonymous] có chủ đích.
+            // Mặc định đóng: endpoint không khai báo [Authorize]/[AllowAnonymous] đều cần JWT scope=bff (gồm cả /health/ready).
             options.FallbackPolicy = options.GetPolicy(ServiceCredential.PolicyBff);
         });
 
@@ -151,9 +139,9 @@ public static class ServiceCredentialSetup
 
         var key = ServiceCredentialKey.TryParse(configuration[ServiceCredential.PublicKeyVariable], out _);
 
-        options.MapInboundClaims = false;            // giữ nguyên tên claim (scope, jti, cid), không đổi sang tên .NET
+        options.MapInboundClaims = false;            // giữ nguyên tên claim (scope, jti, cid)
         options.RequireHttpsMetadata = false;        // không dùng metadata/discovery
-        options.IncludeErrorDetails = false;         // 401 không kèm lý do chi tiết trong WWW-Authenticate
+        options.IncludeErrorDetails = false;         // 401 không kèm lý do chi tiết
         options.SaveToken = false;
 
         options.TokenValidationParameters = new TokenValidationParameters
@@ -166,7 +154,7 @@ public static class ServiceCredentialSetup
             RequireExpirationTime = true,
             RequireSignedTokens = true,
             ValidateIssuerSigningKey = true,
-            // Chỉ ES256: chặn "none", HS256 (nhầm khóa công khai làm khóa HMAC), RS256... dù chữ ký có hợp lệ về mặt kỹ thuật.
+            // Chỉ ES256: chặn "none", HS256 (nhầm khóa công khai làm khóa HMAC), RS256...
             ValidAlgorithms = new[] { SecurityAlgorithms.EcdsaSha256 },
             IssuerSigningKey = key is null ? null : new ECDsaSecurityKey(key),
             ClockSkew = ServiceCredential.ClockSkew,
@@ -235,15 +223,14 @@ public static class ServiceCredentialSetup
             return "MissingOrInvalidJti";
         }
 
-        // Nhiều giá trị scope trong một token sẽ qua được CẢ HAI policy (ServiceBff lẫn ServiceJobs) nên bị loại ngay ở bước
-        // xác thực (401). Thiếu scope hoặc scope lạ thì vẫn là token hợp lệ nhưng không đủ quyền: policy trả 403.
+        // Nhiều scope trong một token qua được CẢ HAI policy nên bị loại ở bước xác thực (401).
+        // Thiếu scope hoặc scope lạ thì token hợp lệ nhưng thiếu quyền: policy trả 403.
         if (principal.FindAll(ServiceCredential.ScopeClaim).Count() > 1)
         {
             return "MultipleScopes";
         }
 
-        // Danh tính Admin_User (sub + sid) do BFF lấy từ access token đã kiểm. Hoặc có đủ cả hai, mỗi loại đúng
-        // một giá trị GUID, hoặc không có cái nào (request không gắn user, ví dụ đăng nhập/refresh).
+        // Danh tính Admin_User (sub + sid): hoặc có đủ cả hai (mỗi loại một GUID), hoặc không có cái nào.
         var subs = principal.FindAll(ServiceCredential.SubjectClaim).ToList();
         var sids = principal.FindAll(ServiceCredential.SessionClaim).ToList();
         if (subs.Count > 1 || sids.Count > 1 || subs.Count != sids.Count)
@@ -260,10 +247,7 @@ public static class ServiceCredentialSetup
     }
 }
 
-/// <summary>
-/// Mọi action có route bắt đầu bằng <c>api/jobs</c> phải dùng policy <see cref="ServiceCredential.PolicyJobs"/>
-/// (JWT scope=jobs). Nhờ vậy JWT scope=bff không gọi được job và JWT scope=jobs không gọi được endpoint nghiệp vụ.
-/// </summary>
+/// <summary>Mọi action có route bắt đầu bằng <c>api/jobs</c> phải dùng policy <see cref="ServiceCredential.PolicyJobs"/> (scope=jobs).</summary>
 public sealed class JobsRouteAuthorizationConvention : IApplicationModelConvention
 {
     public void Apply(ApplicationModel application)
@@ -277,8 +261,7 @@ public sealed class JobsRouteAuthorizationConvention : IApplicationModelConventi
                     continue;
                 }
 
-                // Phải là METADATA của endpoint: một AuthorizeFilter của MVC không được UseAuthorization (middleware) nhìn thấy, nên
-                // fallback ServiceBff vẫn áp dụng và chặn nhầm scope=jobs. Một action có MỘT selector thuộc /api/jobs thì cả action bị ràng buộc.
+                // Phải là METADATA của endpoint: AuthorizeFilter của MVC không được UseAuthorization nhìn thấy nên fallback ServiceBff vẫn chặn nhầm scope=jobs.
                 foreach (var selector in action.Selectors)
                 {
                     selector.EndpointMetadata.Add(new AuthorizeAttribute(ServiceCredential.PolicyJobs));

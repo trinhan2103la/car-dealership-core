@@ -7,8 +7,7 @@ using Xunit;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 10 (task 3.25, Req 2.8): với mọi chuỗi tiếng Việt s và mọi chuỗi con t của s, Normalize(s) chứa Normalize(t);
-/// bỏ dấu hoặc đổi hoa/thường của t không làm đổi Normalize(t); Normalize idempotent.
+/// Property 10 (Req 2.8): với mọi chuỗi tiếng Việt s và chuỗi con t của s, Normalize(s) chứa Normalize(t); bỏ dấu/đổi hoa thường của t không đổi Normalize(t); Normalize idempotent.
 /// </summary>
 public class VietnameseTextProperties
 {

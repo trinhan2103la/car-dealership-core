@@ -10,9 +10,8 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.29 (Ngày 236; Req 25.1-25.3, 25.13): seed event analytics giả chạy trên dữ liệu THẬT trong <c>seed/demo/analytics.json</c>:
-/// <c>demo</c> 60 ngày <c>is_demo = true</c> idempotent và có aggregate ngay sau seed, <c>dev</c> thêm lô giả, <c>prod</c> không tạo event.
-/// Đồng hồ giả: hôm nay = 2026-12-01 (giờ VN), nên khoảng seed là 2026-10-02 .. 2026-11-30.
+/// Req 25.1-25.3, 25.13: seed event analytics giả chạy trên dữ liệu THẬT trong <c>seed/demo/analytics.json</c>: <c>demo</c> 60 ngày <c>is_demo = true</c> idempotent và có aggregate ngay, <c>dev</c> thêm lô giả, <c>prod</c> không tạo event.
+/// Đồng hồ giả: hôm nay = 2026-12-01 (giờ VN).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

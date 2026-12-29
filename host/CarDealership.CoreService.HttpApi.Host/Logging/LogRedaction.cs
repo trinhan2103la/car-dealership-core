@@ -4,11 +4,7 @@ using System.Linq;
 
 namespace CarDealership.CoreService.Logging;
 
-/// <summary>
-/// Che dữ liệu nhạy cảm trước khi đưa vào log.
-/// Dùng cho path/query và tên header, tránh ghi mật khẩu, cookie, Edge key, JWT ra log.
-/// Thuần (pure) để unit test dễ.
-/// </summary>
+/// <summary>Che dữ liệu nhạy cảm (mật khẩu, cookie, Edge key, JWT) trước khi đưa vào log. Thuần để unit test.</summary>
 public static class LogRedaction
 {
     public const string Mask = "***";
@@ -26,10 +22,7 @@ public static class LogRedaction
     public static bool IsSensitiveHeader(string headerName)
         => !string.IsNullOrEmpty(headerName) && SensitiveKeys.Contains(headerName);
 
-    /// <summary>
-    /// Che phần query string nhạy cảm nhưng vẫn giữ path để chẩn đoán.
-    /// Ví dụ: /api/app/auth?token=abc&amp;page=2 -> /api/app/auth?token=***&amp;page=2
-    /// </summary>
+    /// <summary>Che query string nhạy cảm, giữ path: /api/app/auth?token=abc -> /api/app/auth?token=***</summary>
     public static string RedactPathAndQuery(string? pathAndQuery)
     {
         if (string.IsNullOrEmpty(pathAndQuery))

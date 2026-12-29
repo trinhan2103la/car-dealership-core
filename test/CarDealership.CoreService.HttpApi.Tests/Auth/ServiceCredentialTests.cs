@@ -319,8 +319,7 @@ public class ServiceCredentialTests
     [Fact]
     public async Task Validation_parameters_pin_es256_issuer_audience_and_signature_requirements()
     {
-        // Thuật toán khác ES256 không thể qua được vì kiểu khóa (EC P-256) đã loại hết; ValidAlgorithms là lớp phòng thủ thứ hai
-        // nên các ca tấn công ở trên không tự chứng minh được nó còn đó. Khóa cứng cấu hình ở đây để mutant bỏ nó bị bắt.
+        // Thuật toán khác ES256 bị loại vì kiểu khóa (EC P-256); ValidAlgorithms là lớp phòng thủ thứ hai, nên khóa cứng cấu hình ở đây để mutant bỏ nó bị bắt.
         using var probe = await StartAsync();
 
         var options = probe.Host.Services

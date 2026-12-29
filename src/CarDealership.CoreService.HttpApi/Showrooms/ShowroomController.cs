@@ -7,10 +7,8 @@ using Volo.Abp.Application.Dtos;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Quản trị Showroom (chỉ BFF gọi, Service_Credential scope=bff). Quyền kiểm ở <see cref="ShowroomAppService"/>:
-/// ghi cần <c>Showrooms.Manage</c>, đọc cần <c>Showrooms.Manage</c> hoặc <c>Leads.View</c>.
-/// 400 lỗi theo trường (kể cả từng ngày giờ mở cửa), 403 thiếu quyền, 404 không tồn tại, 409 trùng tên hoặc lệch phiên bản,
-/// 422 chuyển Inactive khi còn lịch lái thử tương lai.
+/// Quản trị Showroom (chỉ BFF gọi, scope=bff), quyền kiểm ở <see cref="ShowroomAppService"/>: ghi cần <c>Showrooms.Manage</c>, đọc cần <c>Showrooms.Manage</c> hoặc <c>Leads.View</c>.
+/// Lỗi: 400 theo trường, 403 thiếu quyền, 404 không tồn tại, 409 trùng tên hoặc lệch phiên bản, 422 chuyển Inactive khi còn lịch lái thử tương lai.
 /// </summary>
 [Route("api/showrooms")]
 public class ShowroomController : CoreServiceController

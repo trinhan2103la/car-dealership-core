@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# So count(*) từng bảng của DB với counts.json do backup.sh ghi (task 9.9).
+# So count(*) từng bảng của DB với counts.json do backup.sh ghi.
 #   compare-counts.sh <database-url> <counts.json>
-# Mã thoát 0 khi mọi bảng trong counts.json tồn tại và khớp số dòng; 1 khi có bảng lệch hoặc thiếu.
+# Thoát 0 khi mọi bảng khớp số dòng; 1 khi có bảng lệch hoặc thiếu.
 set -euo pipefail
 db="${1:?thiếu database-url}"
 file="${2:?thiếu counts.json}"

@@ -11,7 +11,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.9 (Req 18.6, 18.7, 18.11): ingest event từ BFF vào <c>ana_events</c> + upsert <c>ana_drop_counters</c> trên PostgreSQL thật.</summary>
+/// <summary>Req 18.6, 18.7, 18.11: ingest event từ BFF vào <c>ana_events</c> + upsert <c>ana_drop_counters</c> trên PostgreSQL thật.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class AnalyticsIngestTests : LeadTestBase

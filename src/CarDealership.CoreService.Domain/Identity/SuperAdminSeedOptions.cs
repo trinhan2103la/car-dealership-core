@@ -1,9 +1,6 @@
 namespace CarDealership.CoreService.Identity;
 
-/// <summary>
-/// Email và mật khẩu SuperAdmin ban đầu lấy từ BIẾN MÔI TRƯỜNG, không có giá trị mặc định
-/// trong mã nguồn hay file seed. Được gán từ IConfiguration ở <see cref="IdentityDomainModule"/>.
-/// </summary>
+/// <summary>Email và mật khẩu SuperAdmin ban đầu lấy từ BIẾN MÔI TRƯỜNG, không có giá trị mặc định trong mã nguồn hay file seed.</summary>
 public class SuperAdminSeedOptions
 {
     public const string EmailVariable = "SEED_SUPERADMIN_EMAIL";

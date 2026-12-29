@@ -13,9 +13,8 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Data của <see cref="Volo.Abp.BusinessException"/> phải ra tới client trong <c>error.data</c> (lệch A): BFF đọc
-/// <c>rules</c>, <c>currentState</c>, <c>allowedTargets</c>, <c>field</c>, <c>items</c> từ đó. Dùng converter THẬT của host
-/// (cùng cấu hình AbpExceptionHandlingOptions), không cần DB.
+/// Data của <see cref="Volo.Abp.BusinessException"/> phải ra tới client trong <c>error.data</c> (BFF đọc <c>rules</c>, <c>currentState</c>, <c>allowedTargets</c>, <c>field</c>, <c>items</c>).
+/// Dùng converter THẬT của host, không cần DB.
 /// </summary>
 public class CatalogErrorShapeTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

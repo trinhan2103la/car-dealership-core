@@ -6,7 +6,7 @@ using Volo.Abp;
 using Volo.Abp.Data;
 using Xunit;
 namespace CarDealership.CoreService.Leads;
-/// <summary>Task 7.13–7.15 (Req 13.1–13.9): chuyển trạng thái lịch lái thử, guard thời điểm, giờ mở cửa, hủy, đồng thời.</summary>
+/// <summary>Req 13.1–13.9: chuyển trạng thái lịch lái thử, guard thời điểm, giờ mở cửa, hủy, đồng thời.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class TestDriveAdminTests : LeadTestBase

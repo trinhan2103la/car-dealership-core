@@ -3,20 +3,12 @@ using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
 namespace CarDealership.CoreService;
 
-/// <summary>
-/// Ẩn mọi controller do module ABP tự đăng ký
-/// (Identity, PermissionManagement, SettingManagement, lõi Abp...) khỏi routing,
-/// để các endpoint /api/identity/*, /api/permission-management/*, /api/setting-management/*,
-/// /api/abp/* trả 404. Controller của dự án (namespace CarDealership.CoreService.*)
-/// được giữ lại và phải viết tường minh.
-/// </summary>
+/// <summary>Ẩn mọi controller do module ABP đăng ký khỏi routing (trả 404); chỉ giữ controller của dự án (CarDealership.CoreService.*).</summary>
 public class HideAbpModuleControllersConvention : IApplicationModelConvention
 {
     public void Apply(ApplicationModel application)
     {
-        // Loại HẲN controller không thuộc dự án khỏi ApplicationModel.
-        // (Không dùng Selectors.Clear() vì nó để lại controller route rỗng -> va nhau
-        //  gây AmbiguousMatchException khi framework quét endpoint, ví dụ lúc mở Swagger.)
+        // Loại HẲN controller khỏi ApplicationModel: Selectors.Clear() để lại route rỗng, gây AmbiguousMatchException (ví dụ khi mở Swagger).
         var toRemove = application.Controllers
             .Where(c => !(c.ControllerType.Namespace ?? string.Empty)
                 .StartsWith("CarDealership.CoreService"))

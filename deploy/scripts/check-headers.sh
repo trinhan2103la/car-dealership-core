@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Kiểm header bảo mật và chuyển hướng HTTPS (Req 21.1, 21.9; task 9.1).
-#
+# Kiểm header bảo mật và chuyển hướng HTTPS (Req 21.1, 21.9).
 #   PUBLIC_URL=https://<public-web>  ADMIN_URL=https://<admin-portal>  BFF_URL=https://<bff> \
 #     deploy/scripts/check-headers.sh
-#
-# Biến nào để trống thì bỏ qua nhóm kiểm đó. Kiểm chuyển hướng http:// -> https:// chỉ chạy khi URL là https://
-# (local chạy http thì không có gì để chuyển). Không in header Set-Cookie hay giá trị bí mật nào; chỉ in tên kiểm và kết quả.
-# Mã thoát: 0 khi mọi kiểm đạt, 1 khi có ít nhất một kiểm hỏng.
+# Biến nào để trống thì bỏ qua nhóm kiểm đó. Kiểm chuyển hướng chỉ chạy khi URL là https://.
+# Không in Set-Cookie hay giá trị bí mật; thoát 0 khi mọi kiểm đạt, 1 khi có kiểm hỏng.
 set -euo pipefail
 
 fail=0

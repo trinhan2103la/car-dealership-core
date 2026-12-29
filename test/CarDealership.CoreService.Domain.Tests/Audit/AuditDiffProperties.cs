@@ -10,14 +10,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Audit;
 
 /// <summary>
-/// Property 22 (task 9.12, Req 17.1, 17.2, 17.5, 16.10, 16.11): với mọi cặp ảnh chụp trước/sau (kể cả tạo mới = trước null,
-/// xóa = sau null, và trường nhạy cảm viết hoa/thường lẫn lộn):
-/// 1. diff rỗng ⇔ không trường nào đổi (thiếu khóa và giá trị null là như nhau);
-/// 2. tập trường trong diff = tập trường đổi, mỗi trường đúng một lần;
-/// 3. trường thường mang đúng before/after; trường nhạy cảm chỉ có tên (before/after null, JSON chỉ có khóa <c>field</c>,
-///    giá trị không bao giờ xuất hiện trong JSON).
-/// Mô hình tham chiếu so sánh bằng <see cref="object.Equals(object?, object?)"/> trên miền giá trị nhỏ (int, string, bool, null)
-/// mà ở đó bằng nhau theo .NET trùng bằng nhau theo JSON.
+/// Property 22 (Req 17.1, 17.2, 17.5, 16.10, 16.11): với mọi cặp ảnh chụp trước/sau, diff rỗng ⇔ không trường nào đổi, tập trường trong diff = tập trường đổi (mỗi trường một lần),
+/// trường thường mang đúng before/after, trường nhạy cảm chỉ có tên (giá trị không bao giờ xuất hiện trong JSON).
 /// </summary>
 public class AuditDiffProperties
 {

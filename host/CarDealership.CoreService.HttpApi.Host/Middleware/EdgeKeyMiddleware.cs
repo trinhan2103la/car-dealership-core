@@ -8,10 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace CarDealership.CoreService.Middleware;
 
-/// <summary>
-/// Giá trị cấu hình của Edge key: lớp phòng thủ thứ hai, chặn quét host trước cả khi parse JWT.
-/// Khóa lấy từ biến môi trường <see cref="VariableName"/>, ngẫu nhiên 32 byte, không bao giờ nằm trong mã nguồn.
-/// </summary>
+/// <summary>Edge key: lớp phòng thủ thứ hai, lấy từ biến môi trường <see cref="VariableName"/> (32 byte ngẫu nhiên, không nằm trong mã nguồn).</summary>
 public class EdgeKeyOptions
 {
     public const string VariableName = "EDGE_KEY";
@@ -21,15 +18,8 @@ public class EdgeKeyOptions
 }
 
 /// <summary>
-/// Middleware ĐẦU TIÊN sau Correlation_Id.
-/// - Thiếu hoặc sai <c>X-Edge-Key</c> → 404, body rỗng, không header lạ (giống route không tồn tại, không lộ gì).
-/// - Ngoại lệ DUY NHẤT: đúng <c>GET /health/live</c> (so khớp nguyên path, không prefix) để health check của host
-///   (Koyeb) chạy không cần header. <c>/health/ready</c> vẫn cần key.
-/// - So sánh thời gian hằng: băm SHA-256 cả hai phía rồi <see cref="CryptographicOperations.FixedTimeEquals"/> trên 32 byte,
-///   nên không lộ độ dài khóa lẫn vị trí ký tự sai đầu tiên.
-/// - Log cảnh báo MỖI lần từ chối (lý do, method, path, không query) để thấy được việc quét; KHÔNG bao giờ log giá trị
-///   header (cả khóa đúng lẫn khóa người gọi gửi lên, vì người dùng có thể gửi nhầm khóa thật vào chỗ khác).
-/// - Đóng mặc định: chưa cấu hình khóa (không thể xảy ra vì khởi động đã kiểm) thì từ chối mọi thứ.
+/// Middleware ĐẦU TIÊN sau Correlation_Id. Thiếu/sai <c>X-Edge-Key</c> → 404 rỗng (giống route không tồn tại); chỉ <c>GET /health/live</c> được miễn.
+/// So sánh thời gian hằng (SHA-256 hai phía + <see cref="CryptographicOperations.FixedTimeEquals"/>); log cảnh báo mỗi lần từ chối, KHÔNG log giá trị header.
 /// </summary>
 public class EdgeKeyMiddleware
 {

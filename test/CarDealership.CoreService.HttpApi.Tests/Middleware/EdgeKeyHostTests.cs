@@ -86,8 +86,7 @@ public class EdgeKeyHostTests : IClassFixture<CoreServiceWebApplicationFactory>
     [Fact]
     public async Task With_the_key_the_request_reaches_the_application()
     {
-        // /health/live không phân biệt được; dùng route có thật nhưng sai method: tới được routing thì không còn là 404 "im lặng".
-        // Cần DB vì localization đọc Setting; không có DB thì bỏ qua như các test cùng loại.
+        // /health/live không phân biệt được nên dùng route có thật nhưng sai method (tới được routing thì không còn là 404 "im lặng"); cần DB vì localization đọc Setting.
         if (!DbProbe.IsMigratedDatabaseAvailable())
         {
             return;

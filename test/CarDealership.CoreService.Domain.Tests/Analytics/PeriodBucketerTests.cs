@@ -6,7 +6,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.21 (Req 19.8, 20.4): kỳ ngày/tuần/tháng theo lịch VN, tuần thứ Hai đến Chủ nhật, cắt theo khoảng đã chọn.</summary>
+/// <summary>Req 19.8, 20.4: kỳ ngày/tuần/tháng theo lịch VN, tuần thứ Hai đến Chủ nhật, cắt theo khoảng đã chọn.</summary>
 public class PeriodBucketerTests
 {
     private static DayMetrics Visits(long n) => DayMetrics.Zero with { Visits = n, PageViews = n * 2 };

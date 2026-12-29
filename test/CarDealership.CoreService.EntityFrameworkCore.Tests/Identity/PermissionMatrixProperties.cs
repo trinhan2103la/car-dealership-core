@@ -14,10 +14,8 @@ using Xunit;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// Property 17 (task 2.6, Req 15.4, 15.14): với một tập Role con bất kỳ (gồm Role lạ không được seed, Role lặp lại, viết sai
-/// hoa/thường) và một Permission bất kỳ (gồm tên không tồn tại), <see cref="PermissionChecker"/> THẬT trên PostgreSQL thật cho phép
-/// khi và chỉ khi Permission nằm trong HỢP các grant của các Role đã seed. Mô hình tham chiếu viết tay theo Req 15.4, không đọc
-/// <c>RolePermissionMatrix</c>. Số vòng giảm (DB): 200.
+/// Property 17 (Req 15.4, 15.14): với một tập Role con bất kỳ (gồm Role lạ, lặp, sai hoa/thường) và Permission bất kỳ, <see cref="PermissionChecker"/> THẬT cho phép khi và chỉ khi Permission nằm trong HỢP các grant của Role đã seed.
+/// Mô hình tham chiếu viết tay theo Req 15.4, không đọc <c>RolePermissionMatrix</c>; số vòng giảm: 200.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

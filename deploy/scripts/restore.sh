@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# Diễn tập restore (Req 25.12; task 9.9): tải bản backup mới nhất -> giải mã age -> pg_restore vào DB TRỐNG -> so count(*).
-#
+# Diễn tập restore (Req 25.12): tải bản backup mới nhất -> giải mã age -> pg_restore vào DB TRỐNG -> so count(*).
 # Biến môi trường:
-#   RESTORE_DATABASE_URL  DB đích, PHẢI trống (script từ chối nếu schema public đã có bảng)
-#   RESTORE_AGE_IDENTITY  đường dẫn file khóa riêng age (chỉ có trên máy người diễn tập, không ở CI)
+#   RESTORE_DATABASE_URL  DB đích, PHẢI trống (từ chối nếu schema public đã có bảng)
+#   RESTORE_AGE_IDENTITY  đường dẫn file khóa riêng age (chỉ có trên máy diễn tập)
 #   BACKUP_S3_ENDPOINT, BACKUP_S3_BUCKET (mặc định cdp-backups), BACKUP_S3_REGION, BACKUP_PREFIX (mặc định weekly/),
 #   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
 #   RESTORE_KEY           (tùy chọn) object cụ thể; mặc định bản mới nhất
-# Sau bước này: chạy host `--migrate` trỏ vào DB restore (không được còn migration chờ), rồi Core_API trỏ vào DB restore và
-# kiểm /health/ready (xem .kiro/docs/car-dealership-platform/deployment/restore.md).
+# Sau đó: chạy host `--migrate` trỏ vào DB restore, rồi Core_API trỏ vào đó và kiểm /health/ready.
 set -euo pipefail
 
 : "${RESTORE_DATABASE_URL:?thiếu RESTORE_DATABASE_URL}"

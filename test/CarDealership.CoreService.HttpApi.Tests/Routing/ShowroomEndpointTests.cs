@@ -17,9 +17,8 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Showrooms, Showroom_Scope và Website_Setting qua pipeline HTTP THẬT (Edge key → JWT → AdminPrincipalMiddleware →
-/// [Authorize(permission)] → ánh xạ mã lỗi). Cần PostgreSQL đã migrate (DbProbe). Phần đăng nhập thật chỉ chạy khi có
-/// SEED_SUPERADMIN_EMAIL/PASSWORD của DB đó. Phần hình dạng lỗi và ánh xạ mã → HTTP không cần DB.
+/// Showrooms, Showroom_Scope và Website_Setting qua pipeline HTTP THẬT (Edge key → JWT → AdminPrincipalMiddleware → [Authorize(permission)] → ánh xạ mã lỗi).
+/// Cần PostgreSQL đã migrate (DbProbe); đăng nhập thật chỉ chạy khi có SEED_SUPERADMIN_EMAIL/PASSWORD; hình dạng lỗi và ánh xạ mã → HTTP không cần DB.
 /// </summary>
 public class ShowroomEndpointTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

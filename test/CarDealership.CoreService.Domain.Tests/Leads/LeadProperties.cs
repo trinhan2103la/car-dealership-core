@@ -10,8 +10,7 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Property test cho Leads (task 7.10, 7.11, 7.13): hai bảng chuyển trạng thái khớp bảng tham chiếu viết độc lập; timestamp lái
-/// thử chỉ ghi một lần; cửa sổ thời gian và giờ mở cửa khớp mô hình tham chiếu.
+/// Property test cho Leads: hai bảng chuyển trạng thái khớp bảng tham chiếu độc lập; timestamp lái thử chỉ ghi một lần; cửa sổ thời gian và giờ mở cửa khớp mô hình tham chiếu.
 /// </summary>
 public class LeadProperties
 {

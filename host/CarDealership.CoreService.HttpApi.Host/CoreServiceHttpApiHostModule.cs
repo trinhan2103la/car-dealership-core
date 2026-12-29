@@ -31,39 +31,36 @@ namespace CarDealership.CoreService;
 )]
 public class CoreServiceHttpApiHostModule : AbpModule
 {
-    // Lưu ý: đã cắt Account + OpenIddict + LeptonX theme + AuthServer OAuth.
-    // Xác thực: Service_Credential (JWT ES256 do BFF ký), xem AddServiceCredential().
+    // Đã cắt Account + OpenIddict + LeptonX + AuthServer OAuth; xác thực bằng Service_Credential (xem AddServiceCredential()).
 
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         var configuration = context.Services.GetConfiguration();
 
-        // Health checks. /health/live không check dependency; /health/ready check DB.
+        // /health/live không check dependency; /health/ready check DB.
         context.Services.AddHealthChecks()
             .AddCheck<CarDealership.CoreService.HealthChecks.DatabaseHealthCheck>(
                 "postgresql", tags: new[] { "ready" });
 
-        // KHÔNG bật auto/conventional API controller.
-        // Controller được viết tường minh dưới prefix riêng (/api/catalog/*, /api/app/*...).
-        // Và ẩn mọi controller do module ABP tự đăng ký (Identity/Permission/Setting/Abp core)
-        // để /api/identity/*, /api/abp/*... trả 404.
+        // KHÔNG bật auto/conventional API controller: controller viết tường minh dưới prefix riêng,
+        // và ẩn controller do module ABP đăng ký để /api/identity/*, /api/abp/*... trả 404.
         Configure<MvcOptions>(options =>
         {
             options.Conventions.Add(new HideAbpModuleControllersConvention());
-            // Mọi action dưới /api/jobs tự động dùng policy ServiceJobs (JWT scope=jobs).
+            // Mọi action dưới /api/jobs dùng policy ServiceJobs (scope=jobs).
             options.Conventions.Add(new CarDealership.CoreService.Auth.JobsRouteAuthorizationConvention());
         });
 
-        // Xác thực JWT ES256 của BFF + policy ServiceBff (mặc định) / ServiceJobs.
+        // JWT ES256 của BFF + policy ServiceBff (mặc định) / ServiceJobs.
         CarDealership.CoreService.Auth.ServiceCredentialSetup.AddServiceCredential(context.Services);
 
-        // Giá trị Edge key chỉ từ biến môi trường EDGE_KEY (đọc lười để cấu hình thêm sau, ví dụ trong test, vẫn có hiệu lực).
+        // Edge key chỉ từ biến môi trường EDGE_KEY (đọc lười để cấu hình thêm sau, ví dụ trong test, vẫn có hiệu lực).
         Configure<CarDealership.CoreService.Middleware.EdgeKeyOptions>(options =>
         {
             options.Key = configuration[CarDealership.CoreService.Middleware.EdgeKeyOptions.VariableName];
         });
 
-        // Passphrase mã hóa của ABP chỉ từ biến môi trường STRING_ENCRYPTION_PASSPHRASE (không có giá trị trong mã nguồn).
+        // Passphrase mã hóa của ABP chỉ từ biến môi trường STRING_ENCRYPTION_PASSPHRASE.
         var passphrase = configuration[CarDealership.CoreService.Startup.StringEncryptionOptions.VariableName];
         if (!string.IsNullOrWhiteSpace(passphrase))
         {
@@ -108,8 +105,7 @@ public class CoreServiceHttpApiHostModule : AbpModule
 
     public override void OnApplicationInitialization(ApplicationInitializationContext context)
     {
-        // Thiếu biến môi trường bắt buộc thì dừng NGAY, trước khi nhận request. Ném exception ->
-        // Program.cs log Fatal (chỉ có TÊN biến) và trả mã thoát 1; /health/ready không bao giờ ở trạng thái sẵn sàng.
+        // Thiếu biến môi trường bắt buộc thì dừng NGAY trước khi nhận request; Program.cs log Fatal (chỉ TÊN biến) và thoát mã 1.
         RequiredConfiguration.EnsureValid(context.GetConfiguration());
 
         var app = context.GetApplicationBuilder();
@@ -120,46 +116,38 @@ public class CoreServiceHttpApiHostModule : AbpModule
             app.UseDeveloperExceptionPage();
         }
 
-        // Correlation_Id của ta (validate header, sinh mới nếu sai, đẩy vào LogContext).
-        // Đặt ĐẦU pipeline để mọi dòng log (kể cả /health/live) đều có Correlation_Id.
+        // Correlation_Id đặt ĐẦU pipeline để mọi dòng log (kể cả /health/live) đều có.
         app.UseMiddleware<CarDealership.CoreService.Middleware.CorrelationIdMiddleware>();
-        // Edge key là middleware kế tiếp, trước log request/health/localization/routing/Swagger.
-        // Sai/thiếu -> 404 rỗng; chỉ GET /health/live được miễn.
+        // Edge key: sai/thiếu -> 404 rỗng; chỉ GET /health/live được miễn.
         app.UseMiddleware<CarDealership.CoreService.Middleware.EdgeKeyMiddleware>();
-        // Body không phải multipart tối đa 1 MiB (Req 21.10): vượt -> 413 ProblemDetails, trước mọi lần đọc body.
+        // Body không phải multipart tối đa 1 MiB (Req 21.10): vượt -> 413 ProblemDetails.
         app.UseMiddleware<CarDealership.CoreService.Middleware.JsonBodyLimitMiddleware>();
-        // Một dòng log JSON cho mỗi request HTTP hoàn tất.
-        // CompactJsonFormatter cho @t (ISO 8601 có offset) và @l (level).
-        // Serilog request logging tự thêm StatusCode, Elapsed (ms); ta thêm path.
-        // service được enrich ở Program.cs; Correlation_Id do CorrelationIdMiddleware đẩy vào LogContext.
+        // Một dòng log JSON cho mỗi request hoàn tất (path đã che query nhạy cảm).
         app.UseSerilogRequestLogging(options =>
         {
             options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
             {
-                // Che query nhạy cảm (token/password...) trước khi log; giữ path.
                 var pathAndQuery = httpContext.Request.Path.Value + httpContext.Request.QueryString.Value;
                 diagnosticContext.Set("path", CarDealership.CoreService.Logging.LogRedaction.RedactPathAndQuery(pathAndQuery));
                 diagnosticContext.Set("statusCode", httpContext.Response.StatusCode);
-                // Lưu ý: KHÔNG set Authorization/Cookie/X-Edge-Key vào log (xem LogRedaction.IsSensitiveHeader).
+                // KHÔNG log Authorization/Cookie/X-Edge-Key (xem LogRedaction.IsSensitiveHeader).
             };
         });
 
-        // /health/live phải ĐỘC LẬP DB. Đặt TRƯỚC UseAbpRequestLocalization()
-        // vì localization đọc Setting từ Postgres; nếu đặt sau, DB sập sẽ khiến /health/live 500.
-        // predicate loại hết check -> chỉ xác nhận process còn sống, trả 200 body rỗng.
+        // /health/live phải ĐỘC LẬP DB nên đặt TRƯỚC UseAbpRequestLocalization(): localization đọc Postgres, đặt sau thì DB sập làm /health/live 500.
+        // Không check nào chạy: chỉ xác nhận process còn sống, 200 body rỗng.
         app.UseHealthChecks("/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
         {
             Predicate = _ => false,
-            // Body rỗng (mặc định health checks ghi "Healthy"). Chỉ cần 200.
             ResponseWriter = (context, _) => System.Threading.Tasks.Task.CompletedTask
         });
 
         app.UseAbpRequestLocalization();
         app.UseRouting();
         app.UseCors();
-        // Xác thực JWT dịch vụ (bật lại; trước đó để chờ JWT ES256). Đứng sau Edge key, trước authorization.
+        // Đứng sau Edge key, trước authorization.
         app.UseAuthentication();
-        // JWT có sub/sid: tra phiên + gắn user id và Role của ABP (ICurrentUser, [Authorize(permission)]). Phiên hỏng -> 401.
+        // JWT có sub/sid: tra phiên + gắn user id và Role của ABP. Phiên hỏng -> 401.
         app.UseMiddleware<CarDealership.CoreService.Middleware.AdminPrincipalMiddleware>();
 
         if (MultiTenancyConsts.IsEnabled)
@@ -169,8 +157,7 @@ public class CoreServiceHttpApiHostModule : AbpModule
         app.UseUnitOfWork();
         app.UseAuthorization();
 
-        // Swagger UI và swagger.json CHỈ bật ở Development. Môi trường khác (compose mặc định là Production)
-        // không phục vụ qua HTTP để không phơi bề mặt API; bản OpenAPI cho CI xuất bằng CLI ở build time.
+        // Swagger chỉ bật ở Development để không phơi bề mặt API; CI xuất OpenAPI bằng CLI lúc build.
         if (env.IsDevelopment())
         {
             app.UseSwagger();
@@ -183,17 +170,13 @@ public class CoreServiceHttpApiHostModule : AbpModule
         app.UseAuditing();
         app.UseAbpSerilogEnrichers();
 
-        // CHỈ map attribute routing ([Route] tường minh). Không dùng
-        // app.UseConfiguredEndpoints() vì ABP tự thêm route quy ước {controller=Home}/{action=Index}/{id?}
-        // (cả bản có {area}) và Razor Pages: controller nào quên [Route] sẽ tự lộ ra ở /Ten/Action.
-        // Nếu sau này module cần endpoint do ABP đăng ký (SignalR, dashboard...) thì thêm có chủ đích.
+        // CHỈ map attribute routing. Không dùng UseConfiguredEndpoints(): ABP thêm route quy ước {controller}/{action}
+        // và Razor Pages, controller quên [Route] sẽ lộ ra ở /Ten/Action.
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapControllers();
 
-            // /health/ready kiểm DB (check có tag "ready"). Lỗi -> 503.
-            // Chuyển từ middleware sang ENDPOINT để chịu fallback policy ServiceBff (/health/ready cần
-            // Edge key + JWT; chỉ /health/live được miễn). Vẫn nằm sau UoW nên DbContext sẵn sàng cho DatabaseHealthCheck.
+            // /health/ready check DB (tag "ready"), lỗi -> 503. Là ENDPOINT để chịu fallback policy ServiceBff; nằm sau UoW cho DatabaseHealthCheck.
             endpoints.MapHealthChecks("/health/ready", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
             {
                 Predicate = check => check.Tags.Contains("ready")

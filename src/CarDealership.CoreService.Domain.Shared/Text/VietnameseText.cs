@@ -10,9 +10,7 @@ namespace CarDealership.CoreService.Text;
 public static class VietnameseText
 {
     /// <summary>
-    /// Bỏ dấu: phân rã FormD rồi loại ký tự <see cref="UnicodeCategory.NonSpacingMark"/>.
-    /// <c>đ/Đ</c> KHÔNG phân rã bằng FormD nên được thay riêng thành <c>d/D</c>.
-    /// Giữ nguyên hoa/thường của các ký tự còn lại.
+    /// Bỏ dấu: phân rã FormD rồi loại <see cref="UnicodeCategory.NonSpacingMark"/>; <c>đ/Đ</c> không phân rã nên được thay riêng thành <c>d/D</c>.
     /// </summary>
     public static string RemoveDiacritics(string? value)
     {

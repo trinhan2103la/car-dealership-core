@@ -19,13 +19,8 @@ public class ConsoleCaptureCollection
 }
 
 /// <summary>
-/// Ngày 241 (Req 21.12, 22.13): chạy các kịch bản sinh log trên host THẬT (gửi Lead có PII, đăng nhập sai, lỗi 500 do
-/// exception ngoài MVC, request mang JWT/Edge key/cookie) rồi quét toàn bộ log Core_API; không được chứa PII, mật khẩu,
-/// JWT, connection string.
-///
-/// Log host đi ra Serilog Console sink (CompactJsonFormatter, cùng cấu hình Program.cs); sink ghi qua <see cref="Console.Out"/>
-/// mỗi event nên đổi <see cref="Console.SetOut"/> là bắt được mọi dòng. Chạy trong collection không song song vì Console là
-/// trạng thái toàn cục. Cần PostgreSQL đã migrate (DbProbe); không có DB thì bỏ qua (CI: REQUIRE_DB_TESTS=true thì thành lỗi).
+/// Req 21.12, 22.13: chạy các kịch bản sinh log trên host THẬT (Lead có PII, đăng nhập sai, lỗi 500, request mang JWT/Edge key/cookie) rồi quét toàn bộ log; không được chứa PII, mật khẩu, JWT, connection string.
+/// Bắt log qua <see cref="Console.SetOut"/> nên chạy không song song; cần PostgreSQL đã migrate (DbProbe, CI: REQUIRE_DB_TESTS=true thì thành lỗi).
 /// </summary>
 [Collection(ConsoleCaptureCollection.Name)]
 public class LogPiiTests

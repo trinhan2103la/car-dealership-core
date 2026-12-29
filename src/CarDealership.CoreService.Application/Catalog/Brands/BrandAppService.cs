@@ -14,9 +14,8 @@ using Volo.Abp.Domain.Repositories;
 namespace CarDealership.CoreService.Catalog.Brands;
 
 /// <summary>
-/// Quản trị Brand (Req 7). Mọi thao tác cần <c>Catalog.Edit</c>. Mỗi thay đổi ghi ĐÚNG MỘT Audit_Log trong cùng UoW.
-/// Insert/Update dùng <c>autoSave: true</c> để vi phạm UNIQUE của DB (tên/Slug trùng, kể cả đồng thời) nổ ra ngay tại đây
-/// dưới dạng 409, TRƯỚC khi ghi audit.
+/// Quản trị Brand (Req 7), cần <c>Catalog.Edit</c>; mỗi thay đổi ghi ĐÚNG MỘT Audit_Log trong cùng UoW.
+/// Insert/Update dùng <c>autoSave: true</c> để vi phạm UNIQUE (kể cả đồng thời) thành 409 trước khi ghi audit.
 /// </summary>
 [Authorize(AppPermissions.CatalogEdit)]
 public class BrandAppService : CoreServiceAppService, IBrandAppService

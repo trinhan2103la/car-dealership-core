@@ -7,9 +7,8 @@ using Volo.Abp.Domain.Services;
 namespace CarDealership.CoreService.Catalog.Slugs;
 
 /// <summary>
-/// Quản lý lịch sử Slug khi đổi Slug (Req 8.13, 3.9). Ghi trong cùng UoW với thay đổi Slug.
-/// Quy tắc phạm vi: Slug Brand duy nhất toàn hệ thống; Slug CarModel duy nhất trong Brand, nên hai Brand khác nhau
-/// vẫn cùng có CarModel <c>vios</c>.
+/// Quản lý lịch sử Slug khi đổi Slug (Req 8.13, 3.9), ghi trong cùng UoW.
+/// Slug Brand duy nhất toàn hệ thống; Slug CarModel duy nhất trong Brand.
 /// </summary>
 public class SlugChangeManager : DomainService
 {
@@ -21,8 +20,7 @@ public class SlugChangeManager : DomainService
     }
 
     /// <summary>
-    /// Slug MỚI không được trùng Slug CŨ của một entity KHÁC trong cùng phạm vi, nếu không URL cũ của entity đó sẽ bị
-    /// "chiếm" và chuyển hướng không còn xác định (409). Entity lấy lại Slug cũ của chính mình thì được phép.
+    /// Slug MỚI không được trùng Slug CŨ của entity KHÁC trong cùng phạm vi, nếu không URL cũ bị "chiếm" (409); lấy lại Slug cũ của chính mình thì được.
     /// </summary>
     public async Task EnsureAvailableAsync(string entityType, Guid entityId, Guid scopeId, string newSlug)
     {
@@ -39,8 +37,7 @@ public class SlugChangeManager : DomainService
     }
 
     /// <summary>
-    /// Ghi nhận <paramref name="oldSlug"/> sau khi đổi sang <paramref name="newSlug"/>. Nếu entity lấy lại một Slug cũ của
-    /// mình thì xóa dòng lịch sử đó (Slug hiện tại không được vừa là Slug cũ).
+    /// Ghi nhận <paramref name="oldSlug"/> sau khi đổi sang <paramref name="newSlug"/>; nếu lấy lại một Slug cũ của mình thì xóa dòng lịch sử đó.
     /// </summary>
     public async Task RecordChangeAsync(
         string entityType, Guid entityId, Guid scopeId, string oldSlug, string newSlug, DateTime nowUtc)

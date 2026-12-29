@@ -4,9 +4,7 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Identity.Login;
 
 /// <summary>
-/// Bảng <c>idn_login_attempts</c>: mỗi lần đăng nhập (đúng/sai) theo email đã chuẩn hóa. Email không tồn tại
-/// vẫn được ghi (<see cref="UserId"/> = null) để chống dò tài khoản (hai trường hợp không phân biệt được).
-/// Chỉ thêm, không sửa.
+/// Bảng <c>idn_login_attempts</c>: mỗi lần đăng nhập (đúng/sai) theo email đã chuẩn hóa, chỉ thêm; email không tồn tại vẫn được ghi (<see cref="UserId"/> = null) để chống dò tài khoản.
 /// </summary>
 public class LoginAttempt : Entity<Guid>
 {

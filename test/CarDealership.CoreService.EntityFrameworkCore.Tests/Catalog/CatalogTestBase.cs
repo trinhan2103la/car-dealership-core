@@ -22,17 +22,15 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Catalog;
 
 /// <summary>
-/// Module test cho Catalog: GIỮ nguyên mọi thứ của module EF Core test (PostgreSQL thật) nhưng BẬT lại transaction của UoW
-/// (module EF Core test tắt transaction cho nhanh). Rollback, khóa hàng <c>FOR UPDATE</c> và "audit lỗi thì nghiệp vụ mất"
-/// chỉ có nghĩa khi có transaction thật, giống request không phải GET trên production.
+/// Module test cho Catalog: giữ module EF Core test (PostgreSQL thật) nhưng BẬT lại transaction của UoW, vì rollback, khóa hàng <c>FOR UPDATE</c>
+/// và "audit lỗi thì nghiệp vụ mất" chỉ có nghĩa khi có transaction thật (như request không phải GET trên production).
 /// </summary>
 [DependsOn(typeof(CoreServiceEntityFrameworkCoreTestModule))]
 public class CoreServiceCatalogTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        // AddAlwaysDisableUnitOfWorkTransaction() của module EF Core test THAY IUnitOfWorkManager bằng
-        // AlwaysDisableTransactionsUnitOfWorkManager (ép IsTransactional = false). Trả lại UnitOfWorkManager mặc định.
+        // AddAlwaysDisableUnitOfWorkTransaction() của module EF Core test thay IUnitOfWorkManager bằng bản ép IsTransactional = false: trả lại UnitOfWorkManager mặc định.
         context.Services.Replace(ServiceDescriptor.Singleton<IUnitOfWorkManager, UnitOfWorkManager>());
 
         // IAuditTrail thật được bọc để test ép "ghi audit lỗi" (Req 17.4).

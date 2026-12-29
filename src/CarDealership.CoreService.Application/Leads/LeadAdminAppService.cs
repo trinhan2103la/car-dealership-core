@@ -13,9 +13,8 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Đổi trạng thái và ghi chú Lead (Req 12.3–12.7). Cần <c>Leads.Manage</c> (thiếu → 403, không đổi dữ liệu). Lead ngoài
-/// Showroom_Scope → 404 như không tồn tại. Mỗi thao tác thành công thêm ĐÚNG MỘT <see cref="LeadHistory"/> và một Audit_Log
-/// trong cùng UoW; thao tác bị từ chối không thêm gì. Lệch <c>ConcurrencyStamp</c> → 409.
+/// Đổi trạng thái và ghi chú Lead (Req 12.3–12.7), cần <c>Leads.Manage</c>; Lead ngoài Showroom_Scope → 404.
+/// Mỗi thao tác thành công thêm một <see cref="LeadHistory"/> và một Audit_Log trong cùng UoW; lệch <c>ConcurrencyStamp</c> → 409.
 /// </summary>
 [Authorize(AppPermissions.LeadsManage)]
 public class LeadAdminAppService : LeadAppServiceBase, ILeadAdminAppService

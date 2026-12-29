@@ -5,10 +5,8 @@ using System.Linq;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Ghép các hàm thuần (<see cref="TrafficAggregator"/>, <see cref="CarViewAggregator"/>, <see cref="LeadAggregator"/>) thành
-/// kết quả của MỘT ngày. Event được tách theo <c>is_demo</c> trước khi tính (hai nhóm không ảnh hưởng nhau); Lead luôn giữ cả
-/// Demo_Data và tách bằng khóa <c>is_demo</c> để dashboard lọc (task 8.12). Ngày không có traffic/xem xe thì không có dòng.
-/// Cùng đầu vào thì cùng kết quả, nên chạy lại ngày đó là idempotent (Req 19.6).
+/// Ghép <see cref="TrafficAggregator"/>, <see cref="CarViewAggregator"/>, <see cref="LeadAggregator"/> thành kết quả của MỘT ngày; event tách theo <c>is_demo</c> trước khi tính.
+/// Cùng đầu vào thì cùng kết quả nên chạy lại là idempotent (Req 19.6).
 /// </summary>
 public static class DayAggregator
 {

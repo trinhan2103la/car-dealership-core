@@ -5,7 +5,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Leads;
 
-/// <summary>Task 7.12 (Req 5.5): cửa sổ [now+24h, now+60 ngày] gồm hai biên và giờ mở cửa theo Asia/Ho_Chi_Minh (UTC+7).</summary>
+/// <summary>Req 5.5: cửa sổ [now+24h, now+60 ngày] gồm hai biên và giờ mở cửa theo Asia/Ho_Chi_Minh (UTC+7).</summary>
 public class TestDriveWindowTests
 {
     private static readonly DateTime Now = new(2026, 12, 1, 3, 0, 0, DateTimeKind.Utc);

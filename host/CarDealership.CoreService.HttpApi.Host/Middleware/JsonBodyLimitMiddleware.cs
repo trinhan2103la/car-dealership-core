@@ -8,11 +8,8 @@ using Microsoft.AspNetCore.Http.Features;
 namespace CarDealership.CoreService.Middleware;
 
 /// <summary>
-/// Giới hạn body 1 MiB (Req 21.10) cho mọi request không phải multipart.
-/// - Content-Length lớn hơn giới hạn: trả 413 ProblemDetails ngay, không đọc body.
-/// - Không có Content-Length (chunked): đọc tối đa giới hạn + 1 byte; vượt thì 413, không vượt thì thay body bằng bản đã đọc.
-/// - multipart/form-data (upload ảnh) bỏ qua; giới hạn riêng nằm ở <c>[RequestSizeLimit]</c> của endpoint upload.
-/// Kestrel mặc định cho 30 MB, nên lớp này là nơi duy nhất áp giới hạn 1 MiB.
+/// Giới hạn body 1 MiB (Req 21.10) cho request không phải multipart: Content-Length vượt thì 413 ngay; chunked thì đọc tối đa giới hạn + 1 byte.
+/// Kestrel mặc định 30 MB nên đây là nơi duy nhất áp giới hạn 1 MiB; upload ảnh dùng <c>[RequestSizeLimit]</c> riêng.
 /// </summary>
 public class JsonBodyLimitMiddleware
 {
@@ -45,7 +42,7 @@ public class JsonBodyLimitMiddleware
             return;
         }
 
-        // Chunked: đọc có giới hạn vào bộ nhớ (tối đa 1 MiB + 1 byte).
+        // Chunked: đọc có giới hạn vào bộ nhớ.
         var buffer = new MemoryStream();
         var chunk = new byte[16 * 1024];
         int read;

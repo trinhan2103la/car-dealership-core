@@ -13,18 +13,12 @@ public static class AuditActions
     public const string Delete = "Delete";
 }
 
-/// <summary>
-/// Ghi Audit_Log (module Audit, bảng <c>aud_entries</c> append-only).
-/// Người thực hiện lấy từ <c>ICurrentUser</c>, Correlation_Id từ <c>ICorrelationIdProvider</c>, thời điểm từ <c>IClock</c>;
-/// người gọi chỉ truyền hành động, thực thể và hai ảnh chụp trước/sau.
-/// </summary>
+/// <summary>Ghi Audit_Log (bảng <c>aud_entries</c> append-only); actor, Correlation_Id và thời điểm lấy từ ABP, người gọi chỉ truyền hành động, thực thể và ảnh chụp trước/sau.</summary>
 public interface IAuditTrail
 {
     /// <summary>
-    /// Ghi MỘT Audit_Log cho thay đổi nghiệp vụ, trong CÙNG Unit of Work hiện tại: thay đổi nghiệp vụ và audit
-    /// cùng commit hoặc cùng rollback (Req 17.3, 17.4). Không bao giờ dùng <c>requiresNew</c> ở đây.
-    /// <paramref name="before"/> = null là tạo mới; <paramref name="after"/> = null là xóa.
-    /// Trường nhạy cảm chỉ được ghi tên.
+    /// Ghi MỘT Audit_Log trong CÙNG Unit of Work hiện tại: audit và thay đổi nghiệp vụ cùng commit hoặc cùng rollback (Req 17.3, 17.4); không dùng <c>requiresNew</c>.
+    /// <paramref name="before"/> = null là tạo mới; <paramref name="after"/> = null là xóa; trường nhạy cảm chỉ ghi tên.
     /// </summary>
     /// <returns>false nếu hai ảnh chụp không khác nhau (không ghi gì, Req 17.2); ngược lại true.</returns>
     Task<bool> WriteAsync(

@@ -19,15 +19,8 @@ using Xunit;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// Property 31 (task 9.17, Req 25.1, 25.8): seed idempotent trên PostgreSQL THẬT.
-/// Mỗi vòng sinh một chuỗi thao tác seed ngẫu nhiên (role, SuperAdmin với mật khẩu cấu hình ngẫu nhiên, Showroom và
-/// Website_Setting theo môi trường demo/dev/prod) rồi áp lên trạng thái DB hiện có (tích lũy qua các vòng, nên trạng thái ban
-/// đầu cũng ngẫu nhiên). Áp lại cùng các thao tác theo thứ tự đảo ngẫu nhiên phải KHÔNG đổi gì: dấu vân tay của mọi bảng
-/// seed chạm tới (gồm cột thời gian sửa và concurrency stamp) giữ nguyên. SuperAdmin đã tồn tại không bao giờ bị đổi mật khẩu.
-///
-/// Lệch kế hoạch: kế hoạch nhắc <c>SeedPlanner.Plan</c> (lập kế hoạch rồi áp dụng), nhưng code seed là các contributor áp dụng
-/// trực tiếp, không có planner; "kế hoạch lần hai rỗng" được kiểm tương đương bằng "áp lần hai không đổi dữ liệu".
-/// Số vòng giảm (DB): 12. FsCheck chỉ dùng để SINH; khi lệch, thông báo in đủ kịch bản để tái hiện.
+/// Property 31 (Req 25.1, 25.8): seed idempotent trên PostgreSQL THẬT. Mỗi vòng sinh chuỗi thao tác seed ngẫu nhiên (role, SuperAdmin, Showroom, Website_Setting theo môi trường demo/dev/prod) rồi áp lên DB hiện có.
+/// Áp lại cùng các thao tác theo thứ tự đảo ngẫu nhiên phải KHÔNG đổi gì (dấu vân tay mọi bảng seed chạm tới giữ nguyên); SuperAdmin đã tồn tại không bao giờ bị đổi mật khẩu.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

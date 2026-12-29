@@ -89,8 +89,7 @@ public class PasswordPolicyTests : CoreServiceEntityFrameworkCoreTestBase
     [Fact]
     public async Task Policy_holds_when_abp_dynamic_options_are_overridden_by_a_lower_stored_setting()
     {
-        // Mô phỏng "lệch DB": ai đó đặt RequiredLength = 8 (khác mặc định để ABP không xóa hàng) trong AbpSettings,
-        // rồi một đường nào đó gọi AbpDynamicOptionsManager.SetAsync() (như app service Identity của ABP).
+        // Mô phỏng "lệch DB": ai đó đặt RequiredLength = 8 trong AbpSettings rồi gọi AbpDynamicOptionsManager.SetAsync() (như app service Identity của ABP).
         await WithUnitOfWorkAsync(async () =>
         {
             await GetRequiredService<ISettingManager>()

@@ -2,11 +2,7 @@ using Volo.Abp.Modularity;
 
 namespace CarDealership.CoreService.Audit;
 
-/// <summary>
-/// Module Audit (security event + audit trail của dự án).
-/// Skeleton rỗng, chưa có entity. Bảng dùng tiền tố "aud_".
-/// Lưu ý: KHÁC với module ABP AuditLogging có sẵn.
-/// </summary>
+/// <summary>Module Audit (security event + audit trail của dự án), bảng tiền tố "aud_"; khác module ABP AuditLogging.</summary>
 public class AuditDomainModule : AbpModule
 {
 }

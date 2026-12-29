@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Showrooms;
 
-/// <summary>Task 4.4 (Req 11.1, 11.2, 11.4): invariant của aggregate Showroom, lỗi theo từng trường.</summary>
+/// <summary>Req 11.1, 11.2, 11.4: invariant của aggregate Showroom, lỗi theo từng trường.</summary>
 public class ShowroomTests
 {
     internal static List<DayHoursInput> Hours() => new[] { "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" }

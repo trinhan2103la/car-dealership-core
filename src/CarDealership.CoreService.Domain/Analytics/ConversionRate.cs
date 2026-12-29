@@ -3,9 +3,8 @@ using System;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Conversion_Rate (Req 20.9): <c>Lead_Count / Visit_Count × 100</c>, làm tròn 2 chữ số thập phân half-away-from-zero, kiểu
-/// <c>decimal</c> (không dùng <c>double</c> để biên <c>.005</c> không sai). Mẫu số 0 thì "Không xác định" (<c>null</c>), không
-/// phải 0%.
+/// Conversion_Rate (Req 20.9): <c>Lead_Count / Visit_Count × 100</c>, làm tròn 2 chữ số half-away-from-zero, kiểu <c>decimal</c>.
+/// Mẫu số 0 thì "Không xác định" (<c>null</c>), không phải 0%.
 /// </summary>
 public static class ConversionRate
 {

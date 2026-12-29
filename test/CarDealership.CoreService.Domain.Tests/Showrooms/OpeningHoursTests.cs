@@ -6,7 +6,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Showrooms;
 
-/// <summary>Task 4.1 (Req 11.2, 11.3): giờ mở cửa đủ 7 ngày, lỗi liệt kê đúng từng ngày không hợp lệ.</summary>
+/// <summary>Req 11.2, 11.3: giờ mở cửa đủ 7 ngày, lỗi liệt kê đúng từng ngày không hợp lệ.</summary>
 public class OpeningHoursTests
 {
     private static readonly string[] Days =

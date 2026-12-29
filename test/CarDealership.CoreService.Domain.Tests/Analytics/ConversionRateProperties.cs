@@ -8,9 +8,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Property 29 (task 8.24, Req 20.9): với mọi <c>leadCount ≥ 0</c> và <c>denominator ≥ 0</c> (gồm 0 và giá trị rất lớn),
-/// Conversion_Rate là "Không xác định" khi mẫu số 0; ngược lại bằng <c>Lead / Visit × 100</c> làm tròn 2 chữ số half-away-from-zero.
-/// Tham chiếu tính bằng số nguyên <see cref="BigInteger"/> (không dùng <c>decimal</c> hay <c>double</c> nên độc lập với cài đặt).
+/// Property 29 (Req 20.9): Conversion_Rate là "Không xác định" khi mẫu số 0, ngược lại bằng <c>Lead / Visit × 100</c> làm tròn 2 chữ số half-away-from-zero.
+/// Tham chiếu tính bằng <see cref="BigInteger"/> nên độc lập với cài đặt.
 /// </summary>
 public class ConversionRateProperties
 {

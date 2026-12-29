@@ -11,8 +11,8 @@ public interface ISessionAppService : IApplicationService
     Task<LoginResultDto?> LoginAsync(LoginInput input);
 
     /// <summary>
-    /// Đổi refresh token lấy token mới (xoay vòng). Token vừa bị thay trong grace 20 s: chấp nhận, KHÔNG xoay
-    /// (<see cref="LoginResultDto.RefreshToken"/> = null). Dùng lại token cũ ngoài grace: thu hồi CẢ family.
+    /// Đổi refresh token lấy token mới (xoay vòng). Token vừa bị thay trong grace 20 s: chấp nhận, không xoay (<see cref="LoginResultDto.RefreshToken"/> = null).
+    /// Dùng lại token cũ ngoài grace: thu hồi CẢ family.
     /// </summary>
     Task<LoginResultDto?> RefreshAsync(string? refreshToken);
 

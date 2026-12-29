@@ -12,10 +12,7 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Tạo SuperAdmin đầu tiên từ biến môi trường.
-/// - Thiếu/rỗng/ngắn hơn 12 ký tự: dừng, thông báo chỉ nêu TÊN BIẾN, không bao giờ in giá trị (25.7).
-/// - Email đã tồn tại: giữ nguyên tài khoản, KHÔNG đổi mật khẩu (25.8).
-/// Độ dài tối đa 128 và luật hoa/thường/số/ký tự đặc biệt do IdentityUserManager áp qua các validator.
+/// Tạo SuperAdmin đầu tiên từ biến môi trường: thiếu/rỗng/ngắn hơn 12 ký tự thì dừng, thông báo chỉ nêu TÊN BIẾN (25.7); email đã tồn tại thì giữ nguyên, KHÔNG đổi mật khẩu (25.8).
 /// </summary>
 public class SuperAdminSeeder : ITransientDependency
 {

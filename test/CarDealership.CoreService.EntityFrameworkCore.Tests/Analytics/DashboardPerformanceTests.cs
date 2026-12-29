@@ -11,9 +11,8 @@ using Xunit.Abstractions;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.22 (Req 20.10): p95 của dashboard 366 ngày trên dữ liệu seed lớn ở tầng Core (không tính cold start). Chỉ đo
-/// <see cref="IAnalyticsDashboardAppService"/> trong tiến trình với PostgreSQL thật; p95 đầu-cuối của BFF đo bằng k6
-/// (<c>car-dealership-bff/perf/k6/dashboard.js</c>), cùng ngưỡng 1000 ms.
+/// Req 20.10: p95 của dashboard 366 ngày trên seed lớn ở tầng Core (không tính cold start), ngưỡng 1000 ms.
+/// Chỉ đo <see cref="IAnalyticsDashboardAppService"/> trong tiến trình; p95 đầu-cuối của BFF đo bằng k6 (<c>car-dealership-bff/perf/k6/dashboard.js</c>).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

@@ -18,9 +18,8 @@ public enum SiteSettingKind
 public sealed record SiteSettingKey(string Name, SiteSettingKind Kind, bool IsPublic, int MaxLength = 0);
 
 /// <summary>
-/// Schema CỐ ĐỊNH của Website_Setting (Req 16.1, design: <c>Domain/Settings/SiteSettingsSchema</c>): 11 khóa, mỗi khóa có cờ
-/// công khai định nghĩa trước. Khóa ngoài danh sách này bị từ chối (Req 16.2). Là nguồn duy nhất cho validator, phép chiếu công
-/// khai và audit.
+/// Schema CỐ ĐỊNH của Website_Setting (Req 16.1): 11 khóa, mỗi khóa có cờ công khai định nghĩa trước; khóa ngoài danh sách bị từ chối (Req 16.2).
+/// Là nguồn duy nhất cho validator, phép chiếu công khai và audit.
 /// </summary>
 public static class SiteSettingsSchema
 {

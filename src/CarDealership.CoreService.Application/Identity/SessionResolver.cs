@@ -12,12 +12,7 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Tra phiên cho mỗi request quản trị theo claim <c>sid</c> + <c>sub</c> của Service_Credential.
-/// - Tra theo khóa chính (rẻ); KHÔNG ghi gì khi thành công (idle 3 ngày tính theo lần refresh, không theo từng request).
-/// - Phiên thu hồi / hết hạn / không thuộc user trong claim → từ chối. Nhờ vậy đăng xuất hay phát hiện dùng lại refresh
-///   token có hiệu lực NGAY, dù access token (10 phút) còn hạn.
-/// - User bị Inactive/xóa: thu hồi mọi phiên của user rồi từ chối (hiệu lực ngay).
-/// Mọi lý do thất bại cho cùng một kết quả null.
+/// Tra phiên theo claim <c>sid</c> + <c>sub</c> bằng khóa chính, không ghi gì khi thành công; phiên thu hồi/hết hạn/user Inactive → null, hiệu lực NGAY dù access token còn hạn.
 /// </summary>
 public class SessionResolver : ISessionResolver, ITransientDependency
 {

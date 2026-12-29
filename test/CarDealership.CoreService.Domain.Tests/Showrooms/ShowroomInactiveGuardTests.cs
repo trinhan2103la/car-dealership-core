@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Showrooms;
 
-/// <summary>Task 4.7 (Req 11.7): chặn Inactive khi còn lịch lái thử tương lai, qua hợp đồng của Leads (không FK).</summary>
+/// <summary>Req 11.7: chặn Inactive khi còn lịch lái thử tương lai, qua hợp đồng của Leads (không FK).</summary>
 public class ShowroomInactiveGuardTests
 {
     private sealed class FakeCounter : IUpcomingTestDriveCounter

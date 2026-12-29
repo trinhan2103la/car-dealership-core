@@ -6,9 +6,7 @@ using Volo.Abp;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// Cấu hình EF Core cho module Identity CỦA DỰ ÁN (AdminSession,
-/// LoginAttempt, Showroom_Scope...). Bảng tiền tố "idn_", tên bảng/cột snake_case ghi tường minh.
-/// Tên lớp có tiền tố "Project" để không nhầm với ConfigureIdentity() của ABP.
+/// Cấu hình EF Core cho module Identity của dự án (AdminSession, LoginAttempt, Showroom_Scope...), bảng tiền tố "idn_"; tiền tố "Project" để không nhầm với ConfigureIdentity() của ABP.
 /// </summary>
 public static class ProjectIdentityDbContextModelCreatingExtensions
 {
@@ -33,8 +31,7 @@ public static class ProjectIdentityDbContextModelCreatingExtensions
             b.Property(x => x.Id).HasColumnName("id");
             b.Property(x => x.TokenHash).HasColumnName("token_hash").HasColumnType("bytea").IsRequired();
             b.Property(x => x.UserId).HasColumnName("user_id").IsRequired();
-            // Template bật Npgsql.EnableLegacyTimestampBehavior nên timestamptz đọc về có Kind=Local.
-            // Ép về UTC khi đọc để mọi thời điểm của entity luôn là UTC (không đổi schema).
+            // Template bật Npgsql.EnableLegacyTimestampBehavior nên timestamptz đọc về có Kind=Local: ép về UTC khi đọc (không đổi schema).
             b.Property(x => x.CreatedAt).HasColumnName("created_at").HasColumnType("timestamp with time zone").IsRequired()
                 .HasConversion(v => v, v => v.ToUniversalTime());
             b.Property(x => x.LastSeenAt).HasColumnName("last_seen_at").HasColumnType("timestamp with time zone").IsRequired()
@@ -59,8 +56,7 @@ public static class ProjectIdentityDbContextModelCreatingExtensions
                 .HasFilter("revoked_at IS NULL");
         });
 
-        // Lịch sử đăng nhập để LoginAttemptPolicy phát lại. user_id không FK (khác module,
-        // và null khi email không tồn tại).
+        // Lịch sử đăng nhập cho LoginAttemptPolicy; user_id không FK (khác module, null khi email không tồn tại).
         builder.Entity<LoginAttempt>(b =>
         {
             b.ToTable(TablePrefix + "login_attempts");

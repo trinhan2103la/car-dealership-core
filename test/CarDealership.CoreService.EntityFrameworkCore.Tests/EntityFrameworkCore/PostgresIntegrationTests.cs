@@ -42,8 +42,7 @@ public class PostgresIntegrationTests : CoreServiceEntityFrameworkCoreTestBase
     [InlineData(3)]
     public async Task Each_test_starts_from_a_clean_database(int run)
     {
-        // Ba lần chạy cùng ghi một user. Không reset thì lần thứ hai trở đi thấy user của lần trước,
-        // bất kể xUnit chạy theo thứ tự nào.
+        // Ba lần chạy cùng ghi một user: không reset thì lần thứ hai trở đi thấy user của lần trước, bất kể thứ tự xUnit.
         await WithUnitOfWorkAsync(async () =>
         {
             var repository = GetRequiredService<IIdentityUserRepository>();

@@ -51,10 +51,8 @@ public class S3ImageStorage : IImageStorage, ISingletonDependency, IDisposable
     }
 
     /// <summary>
-    /// Cache-Control của mọi object ảnh. Khóa ảnh do <see cref="ImageStorageKeys.NewBaseKey"/> sinh ngẫu nhiên cho mỗi lần
-    /// upload và không bao giờ ghi đè nội dung khác vào cùng khóa (đổi ảnh = khóa mới), nên trình duyệt và CDN được giữ
-    /// 1 năm mà không cần hỏi lại. Không đặt thì Supabase trả <c>no-cache</c>: mỗi lượt xem đều phải hỏi lại máy chủ,
-    /// tốn egress và CDN cache lúc được lúc không.
+    /// Cache-Control của mọi object ảnh: khóa ảnh sinh ngẫu nhiên mỗi lần upload và không bị ghi đè (đổi ảnh = khóa mới),
+    /// nên giữ 1 năm là an toàn; không đặt thì Supabase trả <c>no-cache</c> và mỗi lượt xem đều hỏi lại máy chủ.
     /// </summary>
     public const string ImmutableCacheControl = "public, max-age=31536000, immutable";
 

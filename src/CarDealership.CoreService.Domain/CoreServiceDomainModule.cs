@@ -57,8 +57,7 @@ public class CoreServiceDomainModule : AbpModule
             options.Languages.Add(new LanguageInfo("es", "es", "Español"));
         });
 
-        // IClock.Now trả UTC. Mặc định của ABP là Unspecified
-        // (= giờ máy), sẽ làm sai lệch LoginAttemptPolicy / hết hạn session theo múi giờ máy chủ.
+        // IClock.Now trả UTC (mặc định của ABP là Unspecified = giờ máy) để LoginAttemptPolicy / hết hạn session không lệch theo múi giờ máy chủ.
         Configure<AbpClockOptions>(options =>
         {
             options.Kind = System.DateTimeKind.Utc;

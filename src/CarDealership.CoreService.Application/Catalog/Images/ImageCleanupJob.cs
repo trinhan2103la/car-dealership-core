@@ -13,9 +13,8 @@ public class ImageCleanupArgs
 }
 
 /// <summary>
-/// Dọn object mồ côi bằng job ABP (bảng <c>AbpBackgroundJobs</c>). Ném lỗi = ABP thử lại theo lịch giãn dần.
-/// <see cref="IImageStorage.DeleteAsync"/> idempotent nên chạy lại an toàn. Render free ngủ thì job chỉ chạy khi service
-/// thức, nên "trong 24 giờ" không được bảo đảm trên demo ít traffic (ghi ở ADR).
+/// Dọn object mồ côi bằng job ABP; ném lỗi = ABP thử lại, <see cref="IImageStorage.DeleteAsync"/> idempotent nên chạy lại an toàn.
+/// Render free ngủ thì job chỉ chạy khi service thức, nên "trong 24 giờ" không được bảo đảm trên demo.
 /// </summary>
 public class ImageCleanupJob : AsyncBackgroundJob<ImageCleanupArgs>, ITransientDependency
 {

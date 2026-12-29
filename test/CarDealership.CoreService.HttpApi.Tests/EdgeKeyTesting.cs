@@ -9,14 +9,12 @@ using Microsoft.Extensions.Configuration;
 namespace CarDealership.CoreService;
 
 /// <summary>
-/// Cấp thông tin xác thực cho host test. Core_API từ chối request thiếu X-Edge-Key (trừ GET /health/live) và
-/// thiếu service JWT hợp lệ, nên client mặc định của factory tự kèm cả hai; test muốn thử "thiếu" thì
-/// gỡ header khỏi client. Các giá trị này CHỈ để test (sinh ngẫu nhiên mỗi lần chạy), không phải bí mật.
+/// Cấp thông tin xác thực cho host test: Core_API từ chối request thiếu X-Edge-Key (trừ GET /health/live) hoặc thiếu service JWT hợp lệ, nên client mặc định tự kèm cả hai.
+/// Các giá trị CHỈ để test, sinh ngẫu nhiên mỗi lần chạy, không phải bí mật.
 /// </summary>
 public static class EdgeKeyTesting
 {
-    // Sinh NGẪU NHIÊN mỗi lần chạy test (không có chuỗi giống bí mật nào nằm trong mã nguồn nên gitleaks không báo, và cũng
-    // không có "khóa test" cố định nào để ai đó dùng nhầm). 24 byte -> 48 ký tự hex, ≥ 32 ký tự để qua kiểm tra khởi động.
+    // Sinh NGẪU NHIÊN mỗi lần chạy (không có chuỗi giống bí mật nào trong mã nguồn nên gitleaks không báo); 24 byte -> 48 ký tự hex, ≥ 32 để qua kiểm tra khởi động.
     public static readonly string Key = "edge-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(24)).ToLowerInvariant();
     public const string Header = "X-Edge-Key";
 

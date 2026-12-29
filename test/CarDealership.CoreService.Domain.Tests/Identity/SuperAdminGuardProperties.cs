@@ -10,9 +10,7 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Property (task 6.21, Req 15.6): với MỌI tập user, mọi thao tác đổi trạng thái/Role của MỘT user, thao tác chỉ bị chặn
-/// khi và chỉ khi sau thao tác không còn SuperAdmin Active; và nếu trước thao tác đã có ít nhất một SuperAdmin Active thì
-/// mọi thao tác được cho phép đều để lại ít nhất một (bất biến).
+/// Property (Req 15.6): thao tác đổi trạng thái/Role của MỘT user chỉ bị chặn khi và chỉ khi sau đó không còn SuperAdmin Active (bất biến: trước đó có ≥ 1 thì sau đó vẫn còn ≥ 1).
 /// </summary>
 public class SuperAdminGuardProperties
 {

@@ -12,14 +12,8 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Khóa danh sách route khai báo tường minh.
-/// - So danh sách route hiện tại với RouteSnapshot.verified.txt.
-/// - Khi thêm route mới ở ngày sau, test sẽ ĐỎ cho tới khi cập nhật snapshot có chủ đích.
-/// Lưu ý: /health/live và /health/ready KHÔNG xuất hiện ở đây vì được đăng ký bằng
-/// app.UseHealthChecks(...) (middleware terminal), không phải endpoint routing.
-/// Đã xóa HomeController (chỉ redirect "/" sang "/swagger"), nên hiện KHÔNG có route nào;
-/// snapshot rỗng. Mọi controller ABP đã bị HideAbpModuleControllersConvention gỡ.
-/// Dòng bắt đầu bằng '#' trong RouteSnapshot.verified.txt là chú thích và bị bỏ qua.
+/// Khóa danh sách route khai báo tường minh: so với RouteSnapshot.verified.txt, thêm route mới thì test ĐỎ cho tới khi cập nhật snapshot có chủ đích.
+/// /health/live và /health/ready không có ở đây (đăng ký bằng UseHealthChecks, không phải endpoint routing); dòng bắt đầu bằng '#' trong snapshot là chú thích.
 /// </summary>
 public class RouteSnapshotTests : IClassFixture<CoreServiceWebApplicationFactory>
 {
@@ -65,10 +59,8 @@ public class RouteSnapshotTests : IClassFixture<CoreServiceWebApplicationFactory
     [InlineData("/api/setting-management/emailing")]
     public async Task Abp_module_endpoints_return_404(string path)
     {
-        // Cần Postgres thật: AbpRequestLocalizationMiddleware đọc Setting từ DB trước khi
-        // request tới routing. Không có DB -> 500 (không phản ánh đúng 404 ở production).
-        // xUnit 2.x không có Assert.SkipUnless; không có DB thì bỏ qua (no-op) để test suite
-        // vẫn xanh ở máy chưa chạy compose. Có DB -> kiểm 404 thật.
+        // Cần Postgres thật: AbpRequestLocalizationMiddleware đọc Setting từ DB trước routing, không có DB thì 500 (không phản ánh 404 ở production).
+        // xUnit 2.x không có Assert.SkipUnless nên không có DB thì bỏ qua (no-op).
         if (!DbProbe.IsMigratedDatabaseAvailable())
         {
             return;

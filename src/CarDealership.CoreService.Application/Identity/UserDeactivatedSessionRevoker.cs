@@ -9,9 +9,8 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Khi một user được lưu với IsActive = false (từ bất kỳ đường nào: màn hình quản trị sau này, script, seed),
-/// thu hồi ngay mọi session của user đó và ghi security event. Đây là lớp phòng thủ thứ nhất; lớp thứ hai là
-/// <see cref="SessionResolver"/> kiểm IsActive ở MỖI request, nên dù sự kiện này lỡ thì session cũ vẫn bị từ chối.
+/// Khi user được lưu với IsActive = false (từ bất kỳ đường nào), thu hồi mọi session và ghi security event.
+/// Lớp phòng thủ thứ nhất; <see cref="SessionResolver"/> kiểm IsActive ở MỖI request làm lớp thứ hai.
 /// </summary>
 public class UserDeactivatedSessionRevoker :
     ILocalEventHandler<EntityUpdatedEventData<IdentityUser>>,

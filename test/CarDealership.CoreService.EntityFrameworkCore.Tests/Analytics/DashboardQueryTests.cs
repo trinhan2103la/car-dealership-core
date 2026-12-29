@@ -8,8 +8,7 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.21 (Req 19.8, 19.9, 20.1, 20.4) và 8.26: <c>GET /api/analytics/dashboard</c> trên PostgreSQL thật, với seed nhỏ có kết quả
-/// tính tay. Hôm nay = 2026-12-01 (thứ Ba). Khoảng chính: 2026-11-23 (thứ Hai) đến 2026-12-01.
+/// Req 19.8, 19.9, 20.1, 20.4: <c>GET /api/analytics/dashboard</c> trên PostgreSQL thật với seed nhỏ có kết quả tính tay (hôm nay = 2026-12-01, thứ Ba; khoảng chính 2026-11-23 → 2026-12-01).
 /// <code>
 /// ngày   visits unique pv | xe A  xe B  xe C | Lead (loại, showroom)           | Test_Drive (trạng thái, showroom)
 /// 11-23    10     8    25 |  5                | Consultation (không showroom) x2 |

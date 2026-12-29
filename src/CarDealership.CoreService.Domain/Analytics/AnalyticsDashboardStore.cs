@@ -5,9 +5,8 @@ using System.Threading.Tasks;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Bộ lọc đọc dashboard. <see cref="AllowedShowrooms"/> khác null nghĩa là user bị giới hạn Showroom_Scope: Lead/Test_Drive chỉ
-/// tính Showroom thuộc danh sách cộng Lead không gắn Showroom (Req 12.8); danh sách rỗng thì hai chỉ số đó là 0 (Req 20.11).
-/// <see cref="ShowroomId"/>/<see cref="CarModelId"/> chỉ lọc các bảng có chiều đó (Lead, Test_Drive; CarModel còn lọc lượt xem xe).
+/// Bộ lọc đọc dashboard: <see cref="AllowedShowrooms"/> khác null nghĩa là bị giới hạn Showroom_Scope (Lead/Test_Drive chỉ tính Showroom trong danh sách + Lead không gắn Showroom, Req 12.8; rỗng thì 0, Req 20.11).
+/// <see cref="ShowroomId"/>/<see cref="CarModelId"/> chỉ lọc các bảng có chiều đó.
 /// </summary>
 public sealed record DashboardFilter(
     DateOnly From,

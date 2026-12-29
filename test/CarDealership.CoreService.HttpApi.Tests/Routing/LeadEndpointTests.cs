@@ -13,9 +13,8 @@ using Volo.Abp.AspNetCore.ExceptionHandling;
 using Xunit;
 namespace CarDealership.CoreService.Routing;
 /// <summary>
-/// Leads và lịch lái thử qua pipeline HTTP THẬT (Req 5, 12, 13): ánh xạ mã lỗi, POST công khai không cần Admin_User, endpoint
-/// quản trị cần Admin_User, luồng SuperAdmin 200/400/404/409/422. Cần PostgreSQL đã migrate (DbProbe); luồng đăng nhập chỉ chạy
-/// khi có SEED_SUPERADMIN_EMAIL/PASSWORD.
+/// Leads và lịch lái thử qua pipeline HTTP THẬT (Req 5, 12, 13): ánh xạ mã lỗi, POST công khai không cần Admin_User, endpoint quản trị cần Admin_User, luồng SuperAdmin 200/400/404/409/422.
+/// Cần PostgreSQL đã migrate (DbProbe); luồng đăng nhập chỉ chạy khi có SEED_SUPERADMIN_EMAIL/PASSWORD.
 /// </summary>
 public class LeadEndpointTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

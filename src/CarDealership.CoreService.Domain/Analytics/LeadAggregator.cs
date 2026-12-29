@@ -17,16 +17,8 @@ public sealed record LeadFact(
     DateTime CreatedAtUtc);
 
 /// <summary>
-/// Hàm thuần đếm Lead và Test_Drive theo ngày (Req 19.2, 19.3, 25.13):
-/// <list type="bullet">
-/// <item>Lead và Test_Drive_Appointment tính vào NGÀY TẠO Lead (giờ VN), không phải ngày đổi trạng thái.</item>
-/// <item>Lead trạng thái <c>Spam</c> bị loại khỏi cả hai bảng.</item>
-/// <item><c>includeDemo = false</c> (chế độ dữ liệu thật) loại Lead là Demo_Data; <c>true</c> giữ lại và tách bằng khóa <c>is_demo</c>
-/// để dashboard lọc sau (ở <c>demo</c> luôn tính và gắn nhãn).</item>
-/// <item>Test_Drive_Count theo trạng thái tại lần aggregate này: Lead lái thử đổi trạng thái thì lần chạy lại của ngày tạo
-/// cho kết quả mới.</item>
-/// <item>Showroom hoặc CarModel không có được thay bằng <see cref="AnalyticsAggregateKeys.None"/> (UUID zero) trong khóa.</item>
-/// </list>
+/// Đếm Lead và Test_Drive theo NGÀY TẠO Lead (giờ VN, Req 19.2, 19.3, 25.13); Lead <c>Spam</c> bị loại; <c>includeDemo = false</c> loại Demo_Data, <c>true</c> giữ và tách bằng khóa <c>is_demo</c>.
+/// Showroom hoặc CarModel không có được thay bằng <see cref="AnalyticsAggregateKeys.None"/> trong khóa.
 /// </summary>
 public static class LeadAggregator
 {

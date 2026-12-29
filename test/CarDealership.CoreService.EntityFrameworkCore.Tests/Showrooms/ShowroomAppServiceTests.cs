@@ -17,9 +17,8 @@ using Xunit;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Task 4.5, 4.7 (Req 11.1, 11.3, 11.4, 11.7, 11.9, 17): Showroom trên PostgreSQL thật, UoW có transaction: 400 theo trường
-/// (từng ngày giờ mở cửa), 409 trùng tên (kể cả khác hoa thường và đồng thời), ConcurrencyStamp, 422 chặn Inactive, đúng một
-/// Audit_Log mỗi thay đổi, rollback khi audit lỗi. (403 kiểm ở HttpApi.Tests với pipeline thật.)
+/// Req 11.1, 11.3, 11.4, 11.7, 11.9, 17: Showroom trên PostgreSQL thật, UoW có transaction: 400 theo trường, 409 trùng tên (kể cả đồng thời), ConcurrencyStamp, 422 chặn Inactive, đúng một Audit_Log mỗi thay đổi, rollback khi audit lỗi.
+/// 403 kiểm ở HttpApi.Tests với pipeline thật.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

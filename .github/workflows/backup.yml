@@ -1,6 +1,6 @@
 name: backup
 
-# Backup hằng tuần DB demo (Req 25.10, 25.11; task 9.8). Chạy thứ Hai 19:00 UTC (02:00 giờ VN thứ Ba) và chạy tay được.
+# Backup hằng tuần DB demo (Req 25.10, 25.11). Chạy thứ Hai 19:00 UTC hoặc chạy tay.
 on:
   schedule:
     - cron: '0 19 * * 1'

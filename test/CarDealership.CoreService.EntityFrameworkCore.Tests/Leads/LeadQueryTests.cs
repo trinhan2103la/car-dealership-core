@@ -6,7 +6,7 @@ using Volo.Abp.Domain.Entities;
 using Volo.Abp.Validation;
 using Xunit;
 namespace CarDealership.CoreService.Leads;
-/// <summary>Task 7.8–7.11, 7.17 (Req 12.8–12.13, 13.10, 13.11): danh sách, bộ lọc, che dữ liệu, chi tiết, Showroom_Scope.</summary>
+/// <summary>Req 12.8–12.13, 13.10, 13.11: danh sách, bộ lọc, che dữ liệu, chi tiết, Showroom_Scope.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class LeadQueryTests : LeadTestBase

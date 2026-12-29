@@ -24,8 +24,7 @@ public sealed record OpeningHoursResult(OpeningHours? Value, FieldErrors Errors)
 
 /// <summary>
 /// Value object giờ mở cửa đủ 7 ngày (thứ Hai → Chủ nhật), bất biến (Req 11.2, 11.3).
-/// <see cref="Create"/> không dừng ở lỗi đầu tiên: liệt kê MỌI ngày không hợp lệ (thiếu, trùng, giờ sai định dạng,
-/// mở bằng hoặc sau đóng), mỗi lỗi gắn tên trường <c>openingHours.&lt;ngày&gt;</c>.
+/// <see cref="Create"/> liệt kê MỌI ngày không hợp lệ (không dừng ở lỗi đầu), mỗi lỗi gắn tên trường <c>openingHours.&lt;ngày&gt;</c>.
 /// </summary>
 public sealed class OpeningHours : IEquatable<OpeningHours>
 {
@@ -179,8 +178,7 @@ public sealed class OpeningHours : IEquatable<OpeningHours>
     public DayHours For(DayOfWeek day) => Days.First(d => d.Day == day);
 
     /// <summary>
-    /// Showroom mở cửa tại <paramref name="localDateTime"/> (giờ địa phương Asia/Ho_Chi_Minh, người gọi đã đổi)?
-    /// Mở cửa trong nửa khoảng <c>[mở, đóng)</c>; ngày đóng cửa luôn false. Dùng cho P6 (đặt lịch lái thử).
+    /// Showroom mở cửa tại <paramref name="localDateTime"/> (giờ Asia/Ho_Chi_Minh, người gọi đã đổi)? Mở trong nửa khoảng <c>[mở, đóng)</c>; ngày đóng cửa luôn false.
     /// </summary>
     public bool IsOpenAt(DateTime localDateTime)
     {

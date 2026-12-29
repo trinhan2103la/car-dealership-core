@@ -8,14 +8,8 @@ using Volo.Abp.Auditing;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Chỉ BFF gọi (Service_Credential scope=bff):
-/// - <c>POST /api/app/auth/sessions</c>           đăng nhập → refresh token + danh tính; mọi thất bại 401 cùng body.
-/// - <c>POST /api/app/auth/sessions/refresh</c>   xoay vòng refresh token (grace 20 s, dùng lại → thu hồi cả family).
-/// - <c>POST /api/app/auth/sessions/revoke</c> đăng xuất: thu hồi family của refresh token.
-/// - <c>GET  /api/app/auth/sessions/current</c>   danh tính + quyền của phiên trong claim <c>sid</c>/<c>sub</c> của Service_Credential.
-/// Refresh token chỉ đi trong BODY (không URL/query/header tự đặt) để không lọt vào log.
-/// Mọi phiên không dùng được → 401 + <see cref="SessionFailureDto"/>.
-/// [DisableAuditing]: không để ABP auditing ghi body (mật khẩu, refresh token).
+/// Chỉ BFF gọi (scope=bff): đăng nhập (<c>POST /api/app/auth/sessions</c>), refresh, revoke và tra phiên hiện tại (<c>GET .../current</c>); mọi phiên không dùng được → 401 + <see cref="SessionFailureDto"/>.
+/// Refresh token chỉ đi trong BODY để không lọt vào log; [DisableAuditing] để ABP không ghi body (mật khẩu, refresh token).
 /// </summary>
 [Route("api/app/auth/sessions")]
 [DisableAuditing]
@@ -28,8 +22,7 @@ public class SessionController : CoreServiceController
         _sessions = sessions;
     }
 
-    // Trả ObjectResult (không phải IActionResult) để AbpExceptionFilter luôn xử lý lỗi validation thành 400 JSON,
-    // kể cả khi client không gửi header Accept: application/json.
+    // Trả ObjectResult (không phải IActionResult) để AbpExceptionFilter luôn xử lý lỗi validation thành 400 JSON, kể cả khi thiếu header Accept.
     [HttpPost]
     [ProducesResponseType(typeof(LoginResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(LoginFailureDto), StatusCodes.Status401Unauthorized)]

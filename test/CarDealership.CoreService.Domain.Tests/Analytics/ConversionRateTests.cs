@@ -4,7 +4,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.22 (Req 20.9): Conversion_Rate, mẫu số 0, làm tròn 2 chữ số half-away-from-zero bằng <c>decimal</c>.</summary>
+/// <summary>Req 20.9: Conversion_Rate, mẫu số 0, làm tròn 2 chữ số half-away-from-zero bằng <c>decimal</c>.</summary>
 public class ConversionRateTests
 {
     [Fact]

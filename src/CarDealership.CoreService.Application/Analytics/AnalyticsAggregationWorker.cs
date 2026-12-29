@@ -9,10 +9,8 @@ using Volo.Abp.Timing;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// ABP background worker chạy CÙNG <see cref="AnalyticsAggregationService"/> mỗi 30 phút khi Core_API đang thức (ADR-009);
-/// cron của GitHub Actions lo phần khi service ngủ. Hai nơi cùng chạy không sao vì khóa advisory (lần sau trả "skipped") và
-/// vì tính lại một ngày là idempotent. Retention chạy ở các lần tick trong giờ <see cref="RetentionHourVn"/> (giờ VN),
-/// mỗi ngày tối đa vài lần (retention rẻ và idempotent). Worker không bao giờ ném lỗi ra ngoài (lỗi chỉ ghi log).
+/// Chạy CÙNG <see cref="AnalyticsAggregationService"/> mỗi 30 phút khi Core_API đang thức (ADR-009); cron GitHub Actions lo lúc service ngủ.
+/// Chạy trùng không sao (khóa advisory, tính lại một ngày là idempotent); retention chạy ở tick trong giờ <see cref="RetentionHourVn"/>. Không ném lỗi ra ngoài.
 /// </summary>
 public class AnalyticsAggregationWorker : AsyncPeriodicBackgroundWorkerBase
 {

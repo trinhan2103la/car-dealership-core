@@ -16,11 +16,8 @@ namespace CarDealership.CoreService.Audit;
 public sealed record AuditChange(string Field, JsonNode? Before, JsonNode? After, bool Sensitive = false);
 
 /// <summary>
-/// So sánh hai ảnh chụp (snapshot) của một thực thể và sinh danh sách thay đổi <c>{field, before, after}</c>.
-/// Hàm thuần: không đọc DB, đồng hồ hay ngữ cảnh người dùng.
-/// - <c>before = null</c> là tạo mới: mọi trường có giá trị trong <c>after</c> là một thay đổi (trước rỗng).
-/// - <c>after = null</c> là xóa: mọi trường có giá trị trong <c>before</c> là một thay đổi (sau rỗng).
-/// - Không có trường nào khác nhau thì trả danh sách rỗng (Req 17.2: không ghi Audit_Log).
+/// So sánh hai snapshot và sinh danh sách <c>{field, before, after}</c>; hàm thuần. <c>before = null</c> là tạo mới, <c>after = null</c> là xóa.
+/// Không có trường nào khác nhau thì trả danh sách rỗng (Req 17.2: không ghi Audit_Log).
 /// </summary>
 public static class AuditDiff
 {

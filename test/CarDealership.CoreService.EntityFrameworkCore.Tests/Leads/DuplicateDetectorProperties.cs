@@ -11,10 +11,8 @@ using Xunit;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Property 7 (task 7.5, Req 5.10, 5.13): với lịch sử Lead sinh ngẫu nhiên (2 số điện thoại, 2 loại, CarModel null/A/B, trạng
-/// thái gồm Spam, thời điểm tạo quanh biên 24 giờ) và một Lead mới, <see cref="DuplicateDetector.FindOriginalAsync"/> trên
-/// PostgreSQL thật trả đúng bản gốc của hàm tham chiếu (Lead KHÔNG Spam, cùng số, cùng loại, cùng CarModel kể cả null, tạo trong
-/// 24 giờ gồm biên, mới nhất). Thêm Lead Spam ngẫu nhiên vào lịch sử không bao giờ đổi kết quả. Số vòng giảm (DB): 40.
+/// Property 7 (Req 5.10, 5.13): với lịch sử Lead ngẫu nhiên và một Lead mới, <see cref="DuplicateDetector.FindOriginalAsync"/> trên PostgreSQL thật trả đúng bản gốc của hàm tham chiếu (không Spam, cùng số/loại/CarModel kể cả null, trong 24 giờ gồm biên, mới nhất).
+/// Thêm Lead Spam ngẫu nhiên không bao giờ đổi kết quả; số vòng giảm: 40.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
@@ -47,8 +45,7 @@ public class DuplicateDetectorProperties : LeadTestBase
 
     private async Task<(Guid Id, DateTime CreatedAt)> InsertAsync(Spec spec, DateTime now, int order)
     {
-        // CreationTime do ABP lấy từ IClock lúc lưu; lệch thêm `order` mili giây để thứ tự "mới nhất" xác định duy nhất,
-        // trừ biên đúng 24 giờ được giữ chính xác (order = 0 cho tuổi 24h).
+        // CreationTime lấy từ IClock lúc lưu; lệch thêm `order` mili giây để thứ tự "mới nhất" xác định, trừ biên đúng 24 giờ (order = 0).
         var age = Ages[spec.Age];
         var created = now - age - (age == TimeSpan.FromHours(24) ? TimeSpan.Zero : TimeSpan.FromMilliseconds(order));
         TestClock.Set(created);

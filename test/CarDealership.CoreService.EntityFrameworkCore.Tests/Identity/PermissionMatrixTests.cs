@@ -12,8 +12,7 @@ using Xunit;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// Kiểm MỌI ô của ma trận 4 Role × 9 Permission qua IPermissionChecker thật
-/// trên PostgreSQL thật (grant do DbMigrator/seeder ghi), không gọi RolePermissionMatrix của code.
+/// Kiểm MỌI ô của ma trận 4 Role × 9 Permission qua IPermissionChecker thật trên PostgreSQL thật, không gọi RolePermissionMatrix của code.
 /// Ma trận mong đợi viết TAY ở đây, tách khỏi code sản xuất, để test không tự khẳng định mình.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
@@ -112,8 +111,7 @@ public class PermissionMatrixTests : CoreServiceEntityFrameworkCoreTestBase
         }
     }
 
-    // CoreServiceTestBaseModule gọi AddAlwaysAllowAuthorization() nên IPermissionChecker trong test luôn trả true
-    // (của template, để các test khác khỏi lo quyền). Test này phải dùng PermissionChecker THẬT của ABP.
+    // CoreServiceTestBaseModule gọi AddAlwaysAllowAuthorization() nên IPermissionChecker luôn trả true; test này phải dùng PermissionChecker THẬT của ABP.
     private IPermissionChecker RealChecker() =>
         ActivatorUtilities.CreateInstance<PermissionChecker>(ServiceProvider);
 

@@ -4,9 +4,8 @@ using System.Linq;
 namespace CarDealership.CoreService.Seed;
 
 /// <summary>
-/// Môi trường seed Demo_Data (Req 25): biến <c>SEED_ENVIRONMENT</c> là <c>dev</c>, <c>demo</c> hoặc <c>prod</c>.
-/// Chỉ <c>dev</c> và <c>demo</c> tạo dữ liệu; <c>prod</c> hoặc thiếu biến thì bỏ qua; giá trị lạ thì lỗi to (không đoán).
-/// Dùng chung cho seed Showrooms và Settings (Catalog có bản riêng cùng quy tắc).
+/// Môi trường seed Demo_Data (Req 25): <c>SEED_ENVIRONMENT</c> là <c>dev</c>, <c>demo</c> hoặc <c>prod</c>; chỉ dev và demo tạo dữ liệu, giá trị lạ thì lỗi (không đoán).
+/// Dùng chung cho seed Showrooms và Settings.
 /// </summary>
 public static class SeedEnvironment
 {

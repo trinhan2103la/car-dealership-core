@@ -52,8 +52,7 @@ public static class ShowroomsDbContextModelCreatingExtensions
             b.Property(x => x.Status).HasColumnName("status").HasColumnType("text").HasConversion<string>().IsRequired();
             b.Property(x => x.IsDemo).HasColumnName("is_demo").HasDefaultValue(false).IsRequired();
 
-            // Giờ mở cửa: mảng 7 phần tử trong jsonb. OpeningHours là value object bất biến (thay nguyên khối khi sửa),
-            // nhưng EF cần ValueComparer theo NỘI DUNG để biết khi nào "đã đổi": thiếu comparer thì sửa giờ không được lưu.
+            // Giờ mở cửa (jsonb) là value object bất biến thay nguyên khối: cần ValueComparer theo NỘI DUNG, thiếu thì sửa giờ không được lưu.
             b.Property(x => x.OpeningHours)
                 .HasColumnName("opening_hours")
                 .HasColumnType("jsonb")
