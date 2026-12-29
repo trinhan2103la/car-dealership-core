@@ -9,8 +9,7 @@ using Xunit;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Task 8.22 (Req 20.5-20.11, 20.9): Conversion_Rate, Showroom_Scope, nhãn "Không hỗ trợ trong MVP" và "Dữ liệu demo", thời điểm
-/// cập nhật đến phút, loại Demo_Data ngoài môi trường demo. Hôm nay = 2026-12-01.
+/// Req 20.5-20.11, 20.9: Conversion_Rate, Showroom_Scope, nhãn "Không hỗ trợ trong MVP" và "Dữ liệu demo", thời điểm cập nhật đến phút, loại Demo_Data ngoài môi trường demo. Hôm nay = 2026-12-01.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

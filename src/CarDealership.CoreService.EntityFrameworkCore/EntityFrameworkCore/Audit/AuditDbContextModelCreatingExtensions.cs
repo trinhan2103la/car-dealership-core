@@ -5,10 +5,8 @@ using Volo.Abp;
 namespace CarDealership.CoreService.EntityFrameworkCore.Audit;
 
 /// <summary>
-/// Cấu hình EF Core cho module Audit CỦA DỰ ÁN (aud_entries, append-only).
-/// Bảng tiền tố "aud_", tên bảng/cột snake_case ghi tường minh. Tên method có tiền tố "Project"
-/// để không nhầm với ConfigureAuditLogging() của ABP.
-/// Quyền DB (REVOKE UPDATE, DELETE cho role ứng dụng) nằm trong migration AddAuditEntries.
+/// Cấu hình EF Core cho module Audit của dự án (aud_entries, append-only), bảng tiền tố "aud_"; tên method có "Project" để không nhầm với ConfigureAuditLogging() của ABP.
+/// REVOKE UPDATE, DELETE cho role ứng dụng nằm trong migration AddAuditEntries.
 /// </summary>
 public static class AuditDbContextModelCreatingExtensions
 {
@@ -24,8 +22,7 @@ public static class AuditDbContextModelCreatingExtensions
 
             b.HasKey(x => x.Id);
             b.Property(x => x.Id).HasColumnName("id");
-            // Template bật Npgsql.EnableLegacyTimestampBehavior nên timestamptz đọc về có Kind=Local.
-            // Ép về UTC khi đọc (không đổi schema), giống AdminSession.
+            // Template bật Npgsql.EnableLegacyTimestampBehavior nên timestamptz đọc về có Kind=Local: ép về UTC khi đọc, giống AdminSession.
             b.Property(x => x.OccurredAt).HasColumnName("occurred_at").HasColumnType("timestamp with time zone").IsRequired()
                 .HasConversion(v => v, v => v.ToUniversalTime());
             // Không FK: ActorId thuộc module Identity (và null với security event / tác vụ hệ thống).

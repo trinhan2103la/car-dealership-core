@@ -7,11 +7,8 @@ using CarDealership.CoreService.Data;
 
 namespace CarDealership.CoreService.EntityFrameworkCore;
 
-/// <summary>
-/// Áp EF migrations bằng <see cref="CoreServiceHttpApiHostMigrationsDbContext"/> (nơi chứa migrations).
-/// Chỉ được gọi bởi chế độ <c>--migrate</c> của host (xem DbMigratorRunner).
-/// </summary>
-// Tên lớp không kết thúc bằng "CoreServiceDbSchemaMigrator" nên ABP không tự expose theo quy ước tên: khai báo tường minh.
+/// <summary>Áp EF migrations bằng <see cref="CoreServiceHttpApiHostMigrationsDbContext"/>; chỉ gọi từ chế độ <c>--migrate</c>.</summary>
+// Tên lớp không kết thúc bằng "CoreServiceDbSchemaMigrator" nên ABP không tự expose theo tên: khai báo tường minh.
 [ExposeServices(typeof(ICoreServiceDbSchemaMigrator))]
 public class CoreServiceHostDbSchemaMigrator : ICoreServiceDbSchemaMigrator, ITransientDependency
 {

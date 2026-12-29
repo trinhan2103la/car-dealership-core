@@ -12,7 +12,7 @@ public class ShowroomsDomainModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        // Seed Demo_Data Showroom: môi trường và thư mục dữ liệu lấy từ biến môi trường (Ngày 111).
+        // Seed Demo_Data Showroom: môi trường và thư mục dữ liệu lấy từ biến môi trường.
         var configuration = context.Services.GetConfiguration();
         Configure<ShowroomSeedOptions>(options =>
         {

@@ -9,9 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace CarDealership.CoreService.Catalog;
 
 /// <summary>
-/// Ảnh xe (chỉ BFF gọi, Service_Credential scope=bff). Quyền <c>Catalog.Edit</c> kiểm ở <see cref="IVehicleImageAppService"/>:
-/// 400 thiếu/sai biến thể WebP (lỗi theo tên trường sm/md/lg), 404 model không tồn tại,
-/// 422 model Archived hoặc đã đủ 30 ảnh, 503 Object_Storage không khả dụng (client thử lại được).
+/// Ảnh xe (chỉ BFF gọi, scope=bff), quyền <c>Catalog.Edit</c> kiểm ở <see cref="IVehicleImageAppService"/>.
+/// Lỗi: 400 thiếu/sai biến thể WebP (theo sm/md/lg), 404 model không tồn tại, 422 Archived hoặc đủ 30 ảnh, 503 Object_Storage không khả dụng.
 /// </summary>
 [Route("api/catalog/car-models/{carModelId:guid}/images")]
 public class VehicleImageController : CoreServiceController

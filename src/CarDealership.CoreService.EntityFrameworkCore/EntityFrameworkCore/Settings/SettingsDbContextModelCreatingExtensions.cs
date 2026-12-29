@@ -32,8 +32,7 @@ public static class SettingsDbContextModelCreatingExtensions
             b.HasKey(x => x.Id);
             b.Property(x => x.Id).HasColumnName("id").ValueGeneratedNever();
 
-            // SiteSettings là record bất biến (thay nguyên khối khi sửa); EF cần ValueComparer theo NỘI DUNG (JSON) để biết
-            // khi nào "đã đổi": thiếu comparer thì sửa không được lưu.
+            // SiteSettings là record bất biến (thay nguyên khối): cần ValueComparer theo NỘI DUNG (JSON), thiếu thì sửa không được lưu.
             b.Property(x => x.Values)
                 .HasColumnName("values")
                 .HasColumnType("jsonb")

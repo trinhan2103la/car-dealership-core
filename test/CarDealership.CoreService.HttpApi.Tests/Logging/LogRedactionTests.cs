@@ -47,8 +47,7 @@ public class LogRedactionTests
             .WriteTo.Sink(sink)
             .CreateLogger();
 
-        // Mô phỏng: Correlation_Id đẩy qua LogContext (như CorrelationIdMiddleware),
-        // path đã được redact trước khi log (không chứa mật khẩu gốc).
+        // Mô phỏng: Correlation_Id đẩy qua LogContext (như CorrelationIdMiddleware), path đã redact trước khi log.
         using (LogContext.PushProperty("Correlation_Id", "corr-123"))
         {
             // path đã redact: "hunter2" KHÔNG được xuất hiện.

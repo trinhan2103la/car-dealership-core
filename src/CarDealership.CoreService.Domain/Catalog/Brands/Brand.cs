@@ -6,10 +6,8 @@ using Volo.Abp.Domain.Entities.Auditing;
 namespace CarDealership.CoreService.Catalog.Brands;
 
 /// <summary>
-/// Aggregate root Brand (bảng <c>cat_brands</c>, Req 7). Là aggregate riêng: CarModel chỉ giữ <see cref="Entity{TKey}.Id"/>
-/// của Brand, không có navigation sang Brand. Tên và Slug duy nhất do UNIQUE index của DB quyết định (409 kể cả đồng thời);
-/// domain chỉ kiểm định dạng. <see cref="AuditedAggregateRoot{TKey}"/> cho metadata ABP và <c>ConcurrencyStamp</c>
-/// (khác Audit_Log nghiệp vụ). Không dùng soft delete: Inactive là trạng thái nghiệp vụ.
+/// Aggregate root Brand (bảng <c>cat_brands</c>, Req 7): CarModel chỉ giữ Id của Brand. Tên và Slug duy nhất do UNIQUE index của DB quyết định (409 kể cả đồng thời).
+/// Không dùng soft delete: Inactive là trạng thái nghiệp vụ.
 /// </summary>
 public class Brand : AuditedAggregateRoot<Guid>
 {

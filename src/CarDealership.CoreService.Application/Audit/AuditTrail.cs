@@ -59,8 +59,7 @@ public class AuditTrail : IAuditTrail, ITransientDependency
 
         var entry = NewEntry(action, entityType, entityId, _currentUser.Id, AuditDiff.ToJson(changes));
 
-        // Không autoSave và không requiresNew: insert nằm trong UoW hiện tại, cùng SaveChanges + transaction với
-        // thay đổi nghiệp vụ. Audit lỗi thì cả hai cùng rollback (Req 17.4).
+        // Không autoSave và không requiresNew: cùng SaveChanges + transaction với thay đổi nghiệp vụ, audit lỗi thì cả hai rollback (Req 17.4).
         await _entries.InsertAsync(entry);
         return true;
     }

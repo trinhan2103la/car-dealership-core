@@ -17,8 +17,7 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Task 8.17 (Req 19.1, 19.12, 28.12; ADR-004, ADR-009): <c>/api/jobs/analytics-*</c> chỉ nhận JWT <c>scope=jobs</c>.
-/// Phần metadata của endpoint không cần DB; phần đi qua pipeline HTTP thật cần PostgreSQL đã migrate (DbProbe).
+/// Req 19.1, 19.12, 28.12; ADR-004, ADR-009: <c>/api/jobs/analytics-*</c> chỉ nhận JWT <c>scope=jobs</c>; metadata endpoint không cần DB, phần qua pipeline HTTP thật cần PostgreSQL đã migrate (DbProbe).
 /// </summary>
 public class JobsEndpointTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

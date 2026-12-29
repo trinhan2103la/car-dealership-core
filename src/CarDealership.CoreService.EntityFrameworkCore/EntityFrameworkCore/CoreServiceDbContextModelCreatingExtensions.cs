@@ -17,9 +17,7 @@ using CarDealership.CoreService.EntityFrameworkCore.Showrooms;
 namespace CarDealership.CoreService.EntityFrameworkCore;
 
 /// <summary>
-/// Điểm cấu hình model duy nhất của Core_API. Cả <see cref="CoreServiceDbContext"/> (runtime)
-/// lẫn <c>CoreServiceHttpApiHostMigrationsDbContext</c> (EF migrations, nằm ở host/) gọi hàm này,
-/// nên thêm entity chỉ cần sửa extension của module tương ứng.
+/// Điểm cấu hình model duy nhất của Core_API: <see cref="CoreServiceDbContext"/> (runtime) và <c>CoreServiceHttpApiHostMigrationsDbContext</c> (migrations) đều gọi hàm này.
 /// </summary>
 public static class CoreServiceDbContextModelCreatingExtensions
 {

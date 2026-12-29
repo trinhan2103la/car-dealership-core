@@ -6,14 +6,7 @@ using Serilog.Context;
 
 namespace CarDealership.CoreService.Middleware;
 
-/// <summary>
-/// Chuẩn hóa Correlation_Id.
-/// - Nhận header "X-Correlation-Id"; nếu hợp lệ (^[A-Za-z0-9_-]{1,128}$) thì dùng lại.
-/// - Nếu thiếu hoặc không hợp lệ thì sinh mới (tránh log injection).
-/// - Đẩy vào Serilog LogContext (property "Correlation_Id") để xuất ra mọi dòng log.
-/// - Trả lại trong response header "X-Correlation-Id".
-/// Đặt middleware này ở ĐẦU pipeline (trước Serilog request logging).
-/// </summary>
+/// <summary>Nhận <c>X-Correlation-Id</c> hợp lệ (^[A-Za-z0-9_-]{1,128}$) hoặc sinh mới (tránh log injection), đẩy vào LogContext và response header. Đặt ĐẦU pipeline.</summary>
 public class CorrelationIdMiddleware
 {
     public const string HeaderName = "X-Correlation-Id";
@@ -33,15 +26,17 @@ public class CorrelationIdMiddleware
             ? incoming
             : GenerateId();
 
-        // Trả lại cho client (set trước khi response bắt đầu gửi).
+        // Middleware sau đọc lại để ghi vào ProblemDetails.
+        context.Items[HeaderName] = correlationId;
+
+        // Trả lại cho client trước khi response bắt đầu gửi.
         context.Response.OnStarting(() =>
         {
             context.Response.Headers[HeaderName] = correlationId;
             return Task.CompletedTask;
         });
 
-        // Đẩy cả vào ICorrelationIdProvider của ABP để security log / audit lấy đúng Correlation_Id
-        // (middleware của ta thay UseCorrelationId của ABP nên provider này không tự được đặt).
+        // Đẩy vào ICorrelationIdProvider của ABP cho security log/audit (middleware này thay UseCorrelationId của ABP).
         // Host tối giản trong test không có ABP thì bỏ qua.
         var abpProvider = context.RequestServices.GetService<Volo.Abp.Tracing.ICorrelationIdProvider>();
         using var abpScope = abpProvider?.Change(correlationId);
@@ -54,7 +49,7 @@ public class CorrelationIdMiddleware
 
     private static string GenerateId()
     {
-        // 32 ký tự hex, thuộc tập [A-Za-z0-9_-], hợp lệ với regex.
+        // 32 ký tự hex hợp lệ với regex.
         return System.Guid.NewGuid().ToString("N");
     }
 }

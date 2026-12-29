@@ -14,10 +14,8 @@ using Volo.Abp.Domain.Repositories;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Quản trị Showroom (Req 11). Ghi cần <c>Showrooms.Manage</c>; đọc cần <c>Showrooms.Manage</c> hoặc <c>Leads.View</c>
-/// (SalesStaff xem danh sách để lọc Lead). Mỗi thay đổi ghi ĐÚNG MỘT Audit_Log trong cùng UoW.
-/// Insert/Update dùng <c>autoSave: true</c> để vi phạm UNIQUE của DB (tên trùng, kể cả đồng thời) nổ ra ngay tại đây
-/// dưới dạng 409, TRƯỚC khi ghi audit.
+/// Quản trị Showroom (Req 11): ghi cần <c>Showrooms.Manage</c>, đọc cần <c>Showrooms.Manage</c> hoặc <c>Leads.View</c>; mỗi thay đổi ghi một Audit_Log trong cùng UoW.
+/// <c>autoSave: true</c> để vi phạm UNIQUE (kể cả đồng thời) thành 409 trước khi ghi audit.
 /// </summary>
 public class ShowroomAppService : CoreServiceAppService, IShowroomAppService
 {

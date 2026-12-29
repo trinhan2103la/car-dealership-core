@@ -14,7 +14,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Leads;
 
-/// <summary>Task 7.1, 7.4, 7.12 (Req 5.5–5.8, 5.10, 5.12, 5.13, 5.18): gửi Lead công khai, Possible_Duplicate, honeypot.</summary>
+/// <summary>Req 5.5–5.8, 5.10, 5.12, 5.13, 5.18: gửi Lead công khai, Possible_Duplicate, honeypot.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class LeadSubmissionTests : LeadTestBase

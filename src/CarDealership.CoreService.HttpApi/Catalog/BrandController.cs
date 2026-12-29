@@ -8,10 +8,8 @@ using Volo.Abp.Application.Dtos;
 namespace CarDealership.CoreService.Catalog;
 
 /// <summary>
-/// Quản trị Brand (chỉ BFF gọi, Service_Credential scope=bff). Quyền <c>Catalog.Edit</c> kiểm ở
-/// <see cref="BrandAppService"/>:
-/// 400 lỗi theo trường, 403 thiếu quyền, 404 không tồn tại, 409 trùng tên/Slug hoặc lệch phiên bản,
-/// 422 chuyển Inactive khi còn CarModel Published.
+/// Quản trị Brand (chỉ BFF gọi, scope=bff), quyền <c>Catalog.Edit</c> kiểm ở <see cref="BrandAppService"/>.
+/// Lỗi: 400 theo trường, 403 thiếu quyền, 404 không tồn tại, 409 trùng tên/Slug hoặc lệch phiên bản, 422 chuyển Inactive khi còn CarModel Published.
 /// </summary>
 [Route("api/catalog/brands")]
 public class BrandController : CoreServiceController

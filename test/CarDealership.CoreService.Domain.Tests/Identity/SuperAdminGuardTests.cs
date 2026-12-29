@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Identity;
 
-/// <summary>Task 6.20 (Req 15.6): quy tắc SuperAdmin cuối cùng.</summary>
+/// <summary>Req 15.6: quy tắc SuperAdmin cuối cùng.</summary>
 public class SuperAdminGuardTests
 {
     private static AdminUserState Admin(Guid id, bool active = true) => new(id, active, true);

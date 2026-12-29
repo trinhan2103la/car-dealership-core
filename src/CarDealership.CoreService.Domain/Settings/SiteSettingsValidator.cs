@@ -17,10 +17,8 @@ public sealed record SiteSettingsValidationResult(SiteSettings? Value, FieldErro
 }
 
 /// <summary>
-/// Validator có kiểu cho Website_Setting (Req 16.1–16.4): nhận JSON thô của request, từ chối TOÀN BỘ nếu có bất kỳ khóa lạ
-/// hoặc giá trị sai (không có chấp nhận một phần), và gom MỌI lỗi trong một lần chạy.
-/// Quy tắc: URL https ≤ 2048, email ≤ 254, hotline chuẩn hóa được, các độ dài ở <see cref="SiteSettingsConsts"/>,
-/// 0–5 banner, 0–10 liên kết mạng xã hội. Chuỗi được trim; chuỗi rỗng sau trim coi như chưa đặt (null).
+/// Validator cho Website_Setting (Req 16.1–16.4): nhận JSON thô, từ chối TOÀN BỘ nếu có khóa lạ hoặc giá trị sai (không chấp nhận một phần) và gom MỌI lỗi trong một lần chạy.
+/// Chuỗi được trim; chuỗi rỗng sau trim coi như chưa đặt (null); độ dài ở <see cref="SiteSettingsConsts"/>.
 /// </summary>
 public static class SiteSettingsValidator
 {

@@ -11,7 +11,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Audit;
 
-/// <summary>Task 6.22 (Req 17.6–17.8, 15.12): truy vấn Audit_Log chỉ đọc, ma trận Role × Permission.</summary>
+/// <summary>Req 17.6–17.8, 15.12: truy vấn Audit_Log chỉ đọc, ma trận Role × Permission.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class AuditQueryTests : AdminTestBase

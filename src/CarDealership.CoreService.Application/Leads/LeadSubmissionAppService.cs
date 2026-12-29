@@ -9,9 +9,8 @@ using Volo.Abp.Domain.Repositories;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Nhận Lead công khai từ BFF (Req 5). Không có <c>[Authorize]</c> của ABP (không cần phiên Admin) nhưng vẫn qua Edge key và
-/// Service_Credential ở Host. Lỗi nghiệp vụ trả THEO TỪNG TRƯỜNG (400) để BFF ánh xạ thành 400 cho khách (Req 5.18).
-/// Honeypot có giá trị: lưu Lead trạng thái Spam nhưng phản hồi giống thật; Spam không dự phần vào Possible_Duplicate (Req 5.12, 5.13).
+/// Nhận Lead công khai từ BFF (Req 5): không cần phiên Admin, lỗi nghiệp vụ trả THEO TỪNG TRƯỜNG (400).
+/// Honeypot có giá trị: lưu Lead Spam nhưng phản hồi giống thật; Spam không dự phần vào Possible_Duplicate (Req 5.12, 5.13).
 /// </summary>
 public class LeadSubmissionAppService : LeadAppServiceBase, ILeadSubmissionAppService
 {

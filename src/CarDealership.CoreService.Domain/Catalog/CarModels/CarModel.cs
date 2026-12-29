@@ -10,10 +10,8 @@ using Volo.Abp.Domain.Entities.Auditing;
 namespace CarDealership.CoreService.Catalog.CarModels;
 
 /// <summary>
-/// Aggregate root CarModel (bảng <c>cat_car_models</c>, Req 8, 9, 10). Chứa <see cref="CarVariant"/> và
-/// <see cref="VehicleImage"/>: hai thứ này chỉ đổi qua root để Publish_Validation, khoảng giá, <c>search_text</c> và
-/// giới hạn 30 ảnh luôn nhất quán trong MỘT transaction. Kế thừa <see cref="AuditedAggregateRoot{TKey}"/> nên có
-/// <c>ConcurrencyStamp</c> (409 khi lệch phiên bản). Brand chỉ được tham chiếu bằng <see cref="BrandId"/>.
+/// Aggregate root CarModel (bảng <c>cat_car_models</c>, Req 8, 9, 10): <see cref="CarVariant"/> và <see cref="VehicleImage"/> chỉ đổi qua root để Publish_Validation, khoảng giá, <c>search_text</c> và giới hạn 30 ảnh nhất quán trong MỘT transaction.
+/// Có <c>ConcurrencyStamp</c> (409 khi lệch phiên bản); Brand chỉ tham chiếu bằng <see cref="BrandId"/>.
 /// </summary>
 public class CarModel : AuditedAggregateRoot<Guid>
 {
@@ -96,9 +94,8 @@ public class CarModel : AuditedAggregateRoot<Guid>
     // ---------------------------------------------------------------- nội dung
 
     /// <summary>
-    /// Sửa nội dung model. Trả Slug CŨ nếu Slug đổi (để ghi lịch sử), ngược lại null.
-    /// Model đang Published phải còn thỏa Publish_Validation sau khi sửa, nếu không ném 422 và (vì UoW không commit)
-    /// giữ nguyên dữ liệu (Req 10.10).
+    /// Sửa nội dung model; trả Slug CŨ nếu Slug đổi (để ghi lịch sử), ngược lại null.
+    /// Model đang Published phải còn thỏa Publish_Validation sau khi sửa, nếu không ném 422 (Req 10.10).
     /// </summary>
     public string? Update(
         string brandName,
@@ -325,8 +322,7 @@ public class CarModel : AuditedAggregateRoot<Guid>
         }
         else if (Status == CatalogStatus.Published && trimmedAlt.Length < CatalogConsts.ImageAltMinLength)
         {
-            // Req 10.10: model Published phải luôn thỏa Publish_Validation, nên ảnh mới phải có alt 5–150.
-            // Kiểm TRƯỚC khi thêm (không dựa vào rollback); tìm ra bởi PublishValidationProperties.
+            // Req 10.10: model Published phải thỏa Publish_Validation nên ảnh mới phải có alt 5–150; kiểm TRƯỚC khi thêm, không dựa vào rollback.
             throw CatalogExceptions.PublishValidationFailed(
                 new PublishValidationResult(new[] { PublishRuleCodes.ImageAlt }, Array.Empty<Guid>()));
         }

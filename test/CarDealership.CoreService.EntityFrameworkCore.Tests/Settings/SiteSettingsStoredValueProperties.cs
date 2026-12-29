@@ -12,9 +12,8 @@ using Xunit;
 namespace CarDealership.CoreService.Settings;
 
 /// <summary>
-/// Property 20 (task 4.11), phần trên DB thật: payload hợp lệ thì được lưu đúng; payload có bất kỳ khóa sai thì bị từ chối TOÀN BỘ
-/// và giá trị đang lưu không đổi, danh sách lỗi đúng bằng tập khóa sai. Số vòng giảm (mỗi vòng là một lần gọi app service có
-/// transaction thật); phần phủ rộng 2000 vòng nằm ở <c>SiteSettingsProperties</c> (Domain.Tests).
+/// Property 20, phần trên DB thật: payload hợp lệ được lưu đúng; có khóa sai thì bị từ chối TOÀN BỘ, giá trị đang lưu không đổi và danh sách lỗi đúng bằng tập khóa sai.
+/// Số vòng giảm (mỗi vòng là một lần gọi app service có transaction thật); phần phủ rộng nằm ở <c>SiteSettingsProperties</c> (Domain.Tests).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

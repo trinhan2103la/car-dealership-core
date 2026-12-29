@@ -4,9 +4,8 @@ using System.Collections.Generic;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Kết quả đăng nhập / refresh, CHỈ trả cho BFF. BFF đặt <see cref="RefreshToken"/> vào cookie HttpOnly và ký access token
-/// (10 phút) chứa <see cref="SessionId"/> (claim <c>sid</c>), <see cref="UserId"/> (claim <c>sub</c>), email, permissions.
-/// Refresh token gốc chỉ xuất hiện ở đây; Core_API chỉ giữ SHA-256 của nó. Showroom_Scope thêm ở P3.
+/// Kết quả đăng nhập / refresh, CHỈ trả cho BFF: BFF đặt <see cref="RefreshToken"/> vào cookie HttpOnly và ký access token (10 phút).
+/// Refresh token gốc chỉ xuất hiện ở đây; Core_API chỉ giữ SHA-256 của nó.
 /// </summary>
 public class LoginResultDto
 {

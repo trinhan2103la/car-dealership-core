@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
 namespace CarDealership.CoreService.Leads;
-/// <summary>Task 7.19 (Req 11.7): đếm lịch lái thử còn hiệu lực của Showroom (thay bộ đếm rỗng của P3).</summary>
+/// <summary>Req 11.7: đếm lịch lái thử còn hiệu lực của Showroom (thay bộ đếm rỗng của P3).</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class UpcomingTestDriveCounterTests : LeadTestBase

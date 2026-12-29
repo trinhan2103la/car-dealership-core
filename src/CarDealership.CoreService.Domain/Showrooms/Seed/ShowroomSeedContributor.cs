@@ -15,12 +15,8 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Showrooms.Seed;
 
 /// <summary>
-/// Seed Demo_Data Showroom (Req 25.1–25.3, 25.9) từ <c>seed/demo/showrooms.json</c>.
-/// - Chỉ chạy khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> hoặc <c>demo</c>; <c>prod</c> hoặc không đặt thì KHÔNG tạo Showroom nào;
-///   giá trị lạ thì lỗi. <c>dev</c> tạo thêm 5 Showroom giả (tất định); <c>demo</c> chỉ tạo các Showroom trong file.
-/// - Kiểm TOÀN BỘ dữ liệu (qua chính aggregate Showroom) trước khi ghi gì.
-/// - Idempotent theo tên (không phân biệt hoa thường): đã có thì giữ nguyên (không đè lên chỉnh sửa của admin), chạy lại không tăng bản ghi.
-/// - Mọi bản ghi có <c>isDemo = true</c>. Một unit of work: lỗi giữa chừng thì rollback toàn bộ.
+/// Seed Demo_Data Showroom (Req 25.1–25.3, 25.9) từ <c>seed/demo/showrooms.json</c>, chỉ khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> (thêm 5 Showroom giả tất định) hoặc <c>demo</c>; giá trị lạ thì lỗi.
+/// Kiểm toàn bộ dữ liệu trước khi ghi; idempotent theo tên (đã có thì giữ nguyên, không đè chỉnh sửa của admin); một unit of work nên lỗi thì rollback toàn bộ.
 /// </summary>
 public class ShowroomSeedContributor : IDataSeedContributor, ITransientDependency
 {

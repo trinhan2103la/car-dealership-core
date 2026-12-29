@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# Xuất openapi/openapi.json bằng Swashbuckle CLI ở build time (không cần DB, không mở cổng).
-#
+# Xuất openapi/openapi.json bằng Swashbuckle CLI (không cần DB, không mở cổng).
 # Dùng (từ gốc repo):  bash deploy/scripts/export-openapi.sh
-# Yêu cầu: `dotnet tool restore` + `dotnet build host/CarDealership.CoreService.HttpApi.Host -c Release` đã chạy.
-# EDGE_KEY / SERVICE_JWT_PUBLIC_KEY là giá trị dùng-một-lần chỉ để host khởi tạo qua bước kiểm cấu hình bắt buộc;
-# chúng không đi vào file xuất.
+# Cần chạy trước: `dotnet tool restore` + `dotnet build host/CarDealership.CoreService.HttpApi.Host -c Release`.
+# EDGE_KEY / SERVICE_JWT_PUBLIC_KEY là giá trị dùng một lần để host qua bước kiểm cấu hình; không đi vào file xuất.
 set -euo pipefail
 
 DLL="host/CarDealership.CoreService.HttpApi.Host/bin/Release/net10.0/CarDealership.CoreService.HttpApi.Host.dll"

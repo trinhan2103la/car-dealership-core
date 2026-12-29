@@ -20,9 +20,8 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Quản trị Admin_User (Req 15.5, 15.6, 17.1). Cần <c>Users.Manage</c>. Mỗi thay đổi ghi ĐÚNG MỘT Audit_Log trong cùng UoW
-/// (mật khẩu không bao giờ vào audit). <see cref="SuperAdminGuard"/> chặn mọi thao tác làm còn 0 SuperAdmin Active.
-/// Vô hiệu hóa lưu <c>IsActive = false</c>; <c>UserDeactivatedSessionRevoker</c> thu hồi session khi UoW commit.
+/// Quản trị Admin_User (Req 15.5, 15.6, 17.1), cần <c>Users.Manage</c>; mỗi thay đổi ghi ĐÚNG MỘT Audit_Log (không có mật khẩu).
+/// <see cref="SuperAdminGuard"/> chặn thao tác làm còn 0 SuperAdmin Active; <c>UserDeactivatedSessionRevoker</c> thu hồi session khi UoW commit.
 /// </summary>
 [Authorize(AppPermissions.UsersManage)]
 public class AdminUserAppService : CoreServiceAppService, IAdminUserAppService

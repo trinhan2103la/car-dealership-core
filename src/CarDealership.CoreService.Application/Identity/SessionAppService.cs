@@ -16,19 +16,7 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 
 namespace CarDealership.CoreService.Identity;
 
-/// <summary>
-/// Đăng nhập, áp <see cref="LoginAttemptPolicy"/>, tạo phiên, ghi security event.
-/// Phiên = family refresh token; thêm refresh (xoay vòng + grace 20 s + phát hiện dùng lại) và revoke.
-///
-/// Quyết định thiết kế:
-/// - KHÔNG ném exception khi thất bại: ném sẽ rollback unit of work bao ngoài và lần sai không được ghi, nên
-///   bộ đếm không bao giờ tăng. Thất bại trả null; việc ghi lần đăng nhập + security event nằm trong UoW riêng (requiresNew).
-/// - Mọi lý do thất bại (email lạ, sai mật khẩu, đang khóa, Inactive) cho cùng một kết quả ra ngoài; lý do chỉ có trong log nội bộ.
-/// - Cả nhánh "không kiểm mật khẩu thật" vẫn băm một mật khẩu giả để thời gian phản hồi không lộ email có tồn tại.
-/// - Tuần tự hóa theo email (cổng khóa trong tiến trình): nếu không, N request song song cùng đọc "chưa khóa" và vượt
-///   quá 5 lần thử. Giả định chạy MỘT instance Core_API (không Redis); nhiều instance cần khóa ở DB.
-/// - [DisableAuditing]: ABP auditing ghi tham số action, sẽ đưa mật khẩu và session id vào AbpAuditLogActions.
-/// </summary>
+/// <summary>Đăng nhập (áp <see cref="LoginAttemptPolicy"/>), refresh (xoay vòng + grace 20 s + phát hiện dùng lại) và revoke.</summary>
 [DisableAuditing]
 public class SessionAppService : CoreServiceAppService, ISessionAppService
 {
@@ -100,9 +88,7 @@ public class SessionAppService : CoreServiceAppService, ISessionAppService
 
         var hash = SessionToken.Hash(refreshToken!);
 
-        // Hai request trình CÙNG một refresh token (2 tab, hoặc 2 request trong 1 tab) phải chạy tuần tự: request sau thấy
-        // token đã thành "previous" và rơi vào grace, thay vì cả hai cùng xoay và một token mới bị mất (đăng xuất oan).
-        // Giả định MỘT instance Core_API như cổng đăng nhập.
+        // Hai request cùng một refresh token phải chạy tuần tự: request sau rơi vào grace thay vì cả hai cùng xoay (đăng xuất oan). Giả định MỘT instance.
         var gate = RefreshGates[BitConverter.ToUInt32(hash, 0) % GateCount];
         await gate.WaitAsync();
         try
@@ -189,8 +175,7 @@ public class SessionAppService : CoreServiceAppService, ISessionAppService
 
         if (match == RefreshTokenMatch.Reused)
         {
-            // Token đã bị thay được trình lại ngoài grace: kẻ gian hoặc chủ thật đang giữ bản cũ. Không phân biệt được ai,
-            // nên thu hồi CẢ family: cả hai phía phải đăng nhập lại (RFC 9700 §4.14.2).
+            // Token đã thay bị trình lại ngoài grace: không phân biệt được kẻ gian hay chủ thật nên thu hồi CẢ family (RFC 9700 §4.14.2).
             if (!session.IsRevoked)
             {
                 var owner = await _userManager.FindByIdAsync(session.UserId.ToString());

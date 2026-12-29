@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Showrooms;
 
-/// <summary>Task 4.4, 4.8, 4.9: bảng/ràng buộc/index sau migration thật (thay cho kiểm tay bằng psql \d).</summary>
+/// <summary>Bảng/ràng buộc/index sau migration thật (thay cho kiểm tay bằng psql \d).</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class ShowroomSchemaTests : AdminTestBase

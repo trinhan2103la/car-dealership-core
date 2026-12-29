@@ -11,9 +11,7 @@ public sealed record TransitionResult(
     IReadOnlyList<CatalogStatus> AllowedTargets);
 
 /// <summary>
-/// Máy trạng thái dùng chung cho CarModel và CarVariant (Req 10.1, 10.2). Đúng 5 chuyển, khai báo dạng DỮ LIỆU
-/// (một bảng), không có <c>if</c> rải rác. Mọi chuyển khác bị từ chối, kể cả chuyển sang chính trạng thái hiện tại
-/// và mọi chuyển từ Archived.
+/// Máy trạng thái dùng chung cho CarModel và CarVariant (Req 10.1, 10.2): đúng 5 chuyển, khai báo dạng dữ liệu; mọi chuyển khác bị từ chối, kể cả từ Archived.
 /// </summary>
 public static class CatalogStatusMachine
 {

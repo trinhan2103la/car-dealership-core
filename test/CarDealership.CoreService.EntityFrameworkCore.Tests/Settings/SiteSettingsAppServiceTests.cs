@@ -16,8 +16,7 @@ using Xunit;
 namespace CarDealership.CoreService.Settings;
 
 /// <summary>
-/// Task 4.10 (Req 16.2–16.5, 16.9–16.11, 17.2): lưu toàn bộ hoặc không gì, đúng một Audit_Log khi có thay đổi, không audit khi
-/// không đổi/bị từ chối, bản công khai không chứa khóa ẩn kể cả null. (403 kiểm ở HttpApi.Tests với pipeline thật.)
+/// Req 16.2–16.5, 16.9–16.11, 17.2: lưu toàn bộ hoặc không gì, đúng một Audit_Log khi có thay đổi, không audit khi không đổi/bị từ chối, bản công khai không chứa khóa ẩn kể cả null (403 kiểm ở HttpApi.Tests).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

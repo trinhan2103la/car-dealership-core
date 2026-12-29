@@ -5,7 +5,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.12 (Req 19.2, 19.3, 25.13): đếm Lead theo ngày tạo (giờ VN), loại Spam và Demo_Data, Test_Drive theo trạng thái hiện tại.</summary>
+/// <summary>Req 19.2, 19.3, 25.13: đếm Lead theo ngày tạo (giờ VN), loại Spam và Demo_Data, Test_Drive theo trạng thái hiện tại.</summary>
 public class LeadAggregatorTests
 {
     private static readonly DateOnly D = new(2026, 12, 1);

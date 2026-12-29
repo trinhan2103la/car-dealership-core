@@ -20,7 +20,7 @@ public class AnalyticsDomainModule : AbpModule
                 || string.Equals(environment, "demo", StringComparison.OrdinalIgnoreCase);
         });
 
-        // Seed event giả (Ngày 236): môi trường và thư mục dữ liệu lấy từ cùng biến môi trường với seed Showroom/Catalog.
+        // Seed event giả: môi trường và thư mục dữ liệu lấy từ cùng biến môi trường với seed Showroom/Catalog.
         var configuration = context.Services.GetConfiguration();
         Configure<Seed.AnalyticsSeedOptions>(options =>
         {

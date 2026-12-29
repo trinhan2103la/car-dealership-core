@@ -7,9 +7,8 @@ namespace CarDealership.CoreService.Catalog.CarModels;
 public sealed record ExtraSpecInput(string? Group, string? Name, string? Value, string? Unit = null);
 
 /// <summary>
-/// Value object Extra_Spec (Req 8.8): nhóm 1–100, tên 1–100 duy nhất trong nhóm (không phân biệt hoa thường),
-/// giá trị 1–255, đơn vị tùy chọn ≤ 20, tối đa 200 mục cho mỗi CarVariant. Lưu trong cột <c>extra_specs</c> kiểu jsonb.
-/// Bất biến (record) nên so sánh theo giá trị; thay cả danh sách khi sửa.
+/// Value object Extra_Spec (Req 8.8): nhóm 1–100, tên 1–100 duy nhất trong nhóm (không phân biệt hoa thường), giá trị 1–255, đơn vị ≤ 20, tối đa 200 mục mỗi CarVariant.
+/// Lưu trong cột <c>extra_specs</c> kiểu jsonb; bất biến (record), thay cả danh sách khi sửa.
 /// </summary>
 public sealed record ExtraSpec(string Group, string Name, string Value, string? Unit = null)
 {

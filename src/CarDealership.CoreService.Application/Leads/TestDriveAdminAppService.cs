@@ -12,9 +12,8 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Chuyển trạng thái Test_Drive_Appointment (Req 13). Cần <c>Leads.Manage</c>; lịch ngoài Showroom_Scope → 404. Bốn chuyển hợp
-/// lệ; ngoài bảng hoặc vi phạm guard → 422 và KHÔNG ghi timestamp/lịch sử. Hai yêu cầu đồng thời cho cùng lịch: ConcurrencyStamp
-/// bảo đảm đúng một thắng, yêu cầu còn lại 409 và không ghi timestamp (Req 13.9).
+/// Chuyển trạng thái Test_Drive_Appointment (Req 13), cần <c>Leads.Manage</c>; lịch ngoài Showroom_Scope → 404, chuyển không hợp lệ → 422.
+/// Hai yêu cầu đồng thời: ConcurrencyStamp bảo đảm đúng một thắng, bên kia 409 (Req 13.9).
 /// </summary>
 [Authorize(AppPermissions.LeadsManage)]
 public class TestDriveAdminAppService : LeadAppServiceBase, ITestDriveAdminAppService

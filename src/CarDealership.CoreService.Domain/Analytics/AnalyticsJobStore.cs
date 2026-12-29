@@ -12,10 +12,7 @@ public static class AnalyticsJobLocks
 }
 
 /// <summary>Dữ liệu thô một ngày cần để tính aggregate (Req 19.2-19.5).</summary>
-/// <param name="Events">
-/// <c>ana_events</c> có <c>client_at</c> trong <c>[00:00 của ngày trước, 00:00 của ngày sau)</c> giờ VN: ngày D cùng
-/// <see cref="CarViewAggregator.LookbackDays"/> ngày lùi (mốc khử trùng lặp) và 30 phút lùi của traffic nằm trọn trong đó.
-/// </param>
+/// <param name="Events"><c>ana_events</c> có <c>client_at</c> từ 00:00 ngày trước đến 00:00 ngày sau (giờ VN), đủ cho mốc khử trùng lặp và 30 phút lùi của traffic.</param>
 /// <param name="Leads">Lead tạo trong ngày D (giờ VN).</param>
 public sealed record AggregationDayInputs(IReadOnlyList<AnalyticsEvent> Events, IReadOnlyList<LeadFact> Leads);
 
@@ -45,8 +42,7 @@ public interface IAnalyticsJobSession : IAsyncDisposable
     Task<AggregationDayInputs> LoadDayInputsAsync(DateOnly day);
 
     /// <summary>
-    /// Trong MỘT transaction: <c>DELETE … WHERE day = D</c> ở bốn bảng <c>ana_daily_*</c>, <c>INSERT</c> kết quả, rồi ghi
-    /// run <c>Succeeded</c>. Lỗi ở bất kỳ bước nào thì transaction hủy, dữ liệu cũ của ngày giữ nguyên (Req 19.6).
+    /// Trong MỘT transaction: <c>DELETE … WHERE day = D</c> ở bốn bảng <c>ana_daily_*</c>, <c>INSERT</c> kết quả, rồi ghi run <c>Succeeded</c>; lỗi thì dữ liệu cũ giữ nguyên (Req 19.6).
     /// </summary>
     Task ReplaceDayAsync(DateOnly day, AggregationDayResult result, DateTime computedAtUtc);
 

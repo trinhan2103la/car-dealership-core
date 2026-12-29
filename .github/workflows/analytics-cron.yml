@@ -1,14 +1,10 @@
 name: analytics-cron
-# Aggregation_Job + Retention_Job của Analytics (ADR-009). GitHub Actions gọi BFF `POST /internal/jobs/:name` bằng
-# JOB_TRIGGER_TOKEN; BFF so token (so sánh thời gian hằng số) rồi chuyển sang Core_API bằng JWT scope=jobs. Chạy chồng lấn
-# với ABP worker hoặc với lần trước không sao: Core giữ PostgreSQL advisory lock và trả "skipped".
-#
-# Repo secrets cần có (đặt ở Settings > Secrets and variables > Actions, KHÔNG ghi giá trị vào repo):
-#   BFF_URL            URL gốc của BFF trên demo, không có dấu / cuối (ví dụ https://<ten-bff>.onrender.com)
+# Aggregation_Job + Retention_Job của Analytics (ADR-009): GitHub Actions gọi BFF `POST /internal/jobs/:name` bằng JOB_TRIGGER_TOKEN.
+# Chạy chồng lấn không sao: Core giữ PostgreSQL advisory lock và trả "skipped".
+# Repo secrets cần có (KHÔNG ghi giá trị vào repo):
+#   BFF_URL            URL gốc của BFF, không có dấu / cuối
 #   JOB_TRIGGER_TOKEN  cùng giá trị với biến JOB_TRIGGER_TOKEN của BFF
-#
-# Lưu ý vận hành (rủi ro R19): GitHub tự tắt workflow có `schedule` sau 60 ngày repo không có hoạt động. Dashboard trễ hơn
-# 60 phút thì kiểm tab Actions và bật lại workflow; ABP worker chỉ bù được khi Core_API đang thức.
+# Rủi ro R19: GitHub tự tắt workflow `schedule` sau 60 ngày repo không hoạt động; Dashboard trễ hơn 60 phút thì bật lại ở tab Actions.
 on:
     schedule:
         # Aggregate mỗi 30 phút.
@@ -26,7 +22,7 @@ on:
                 default: analytics-aggregate
 permissions:
     contents: read
-# Hai lần kích hoạt cùng job không chạy song song trong Actions (Core vẫn có khóa advisory làm lớp thứ hai).
+# Hai lần kích hoạt cùng job không chạy song song (Core còn khóa advisory làm lớp thứ hai).
 concurrency:
     group: analytics-cron-${{ github.event.schedule == '20 20 * * *' && 'retention' || github.event.inputs.job == 'analytics-retention' && 'retention' || 'aggregate' }}
     cancel-in-progress: false
@@ -55,7 +51,7 @@ jobs:
                       job="analytics-aggregate"
                   fi
                   echo "Running ${job}"
-                  # Render free có thể đang ngủ: lần gọi đầu mất tới ~60 giây, nên timeout rộng và thử lại khi lỗi mạng/5xx.
+                  # Render free có thể đang ngủ: lần gọi đầu mất ~60 giây nên timeout rộng và thử lại khi lỗi mạng/5xx.
                   # Token chỉ nằm ở header (secret bị GitHub che trong log), không đặt vào URL.
                   curl --silent --show-error --fail-with-body \
                       --max-time 120 --retry 3 --retry-delay 20 --retry-all-errors \
@@ -65,7 +61,7 @@ jobs:
                       "${BFF_URL%/}/internal/jobs/${job}"
                   cat response.json
                   echo
-                  # Có ngày bị Failed thì lần chạy vẫn xong nhưng báo đỏ để người trực thấy; lần sau job tự tính bù.
+                  # Có ngày Failed thì run vẫn báo đỏ; lần sau job tự tính bù.
                   if [ "${job}" = "analytics-aggregate" ] && ! jq -e '.daysFailed == 0' response.json > /dev/null; then
                       echo "::error::Aggregation có ngày bị Failed (xem response.json ở trên); lần chạy sau sẽ tính bù."
                       exit 1

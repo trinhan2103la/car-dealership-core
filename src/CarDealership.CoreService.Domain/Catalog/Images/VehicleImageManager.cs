@@ -7,9 +7,8 @@ using Volo.Abp.Domain.Services;
 namespace CarDealership.CoreService.Catalog.Images;
 
 /// <summary>
-/// Thêm ảnh và đổi cover cho CarModel. Giới hạn 30 ảnh phải đúng cả khi nhiều upload đến ĐỒNG THỜI (Req 9.5): khóa hàng
-/// CarModel bằng <c>SELECT … FOR UPDATE</c> trước khi load aggregate, nên request thứ hai chờ request thứ nhất commit rồi mới
-/// đếm. Phải chạy trong UoW CÓ transaction (request không phải GET), nếu không khóa nhả ngay và giới hạn có thể bị vượt.
+/// Thêm ảnh và đổi cover. Giới hạn 30 ảnh phải đúng khi nhiều upload ĐỒNG THỜI (Req 9.5): khóa hàng CarModel bằng <c>SELECT … FOR UPDATE</c> trước khi load.
+/// Phải chạy trong UoW CÓ transaction, nếu không khóa nhả ngay và giới hạn có thể bị vượt.
 /// </summary>
 public class VehicleImageManager : DomainService
 {
@@ -32,8 +31,7 @@ public class VehicleImageManager : DomainService
     }
 
     /// <summary>
-    /// Đặt ảnh cover, bỏ cover cũ (Req 9.7). Hai bước có lưu ở giữa vì partial unique index <c>(car_model_id) WHERE is_cover</c>
-    /// kiểm từng câu UPDATE mà EF không bảo đảm thứ tự (bỏ cờ cũ phải xuống DB trước khi bật cờ mới).
+    /// Đặt ảnh cover, bỏ cover cũ (Req 9.7): hai bước có lưu ở giữa vì partial unique index <c>(car_model_id) WHERE is_cover</c> kiểm từng UPDATE mà EF không bảo đảm thứ tự.
     /// </summary>
     public async Task<CarModel> SetCoverAsync(Guid carModelId, Guid imageId)
     {

@@ -18,8 +18,7 @@ public sealed record CarVariantData(
     IReadOnlyList<ExtraSpecInput>? ExtraSpecs);
 
 /// <summary>
-/// Entity con của aggregate <see cref="CarModel"/> (bảng <c>cat_car_variants</c>, Req 8). KHÔNG có repository riêng:
-/// mọi thay đổi đi qua <see cref="CarModel"/> để giữ bất biến (Publish_Validation, giá min/max, search_text).
+/// Entity con của <see cref="CarModel"/> (bảng <c>cat_car_variants</c>, Req 8), không có repository riêng: mọi thay đổi đi qua <see cref="CarModel"/> để giữ bất biến.
 /// Có <c>ConcurrencyStamp</c> riêng vì Admin sửa variant độc lập với model (Req 8.11).
 /// </summary>
 public class CarVariant : Entity<Guid>, IHasConcurrencyStamp

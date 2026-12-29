@@ -7,9 +7,7 @@ using CarDealership.CoreService.Showrooms;
 namespace CarDealership.CoreService.EntityFrameworkCore.Showrooms;
 
 /// <summary>
-/// Chuyển <see cref="OpeningHours"/> ↔ mảng JSON của cột <c>opening_hours jsonb</c>, đủ 7 phần tử Thứ Hai → Chủ nhật:
-/// <c>[{"day":"monday","closed":false,"open":"08:00","close":"17:30"}, …, {"day":"sunday","closed":true}]</c>.
-/// Ngày đóng cửa không có khóa <c>open</c>/<c>close</c>.
+/// Chuyển <see cref="OpeningHours"/> ↔ mảng JSON của cột <c>opening_hours jsonb</c> (7 phần tử Thứ Hai → Chủ nhật, ngày đóng cửa không có <c>open</c>/<c>close</c>).
 /// </summary>
 internal static class OpeningHoursJson
 {

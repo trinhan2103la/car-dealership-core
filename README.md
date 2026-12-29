@@ -2,6 +2,33 @@
 
 Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform** — tầng duy nhất thực thi quy tắc nghiệp vụ, truy cập PostgreSQL qua EF Core. Repo này cũng chứa Docker Compose (PostgreSQL, migrator, Core_API) để chạy local.
 
+## Mục đích
+
+Website đại lý ô tô: khách xem danh mục xe, showroom, gửi yêu cầu tư vấn và đặt lái thử (Public_Website); nhân viên quản lý
+danh mục, showroom, Lead, lịch lái thử, người dùng và xem dashboard analytics (Admin_Portal). MVP chạy trên các gói miễn phí.
+
+## Kiến trúc
+
+```
+Trình duyệt ─► Public_Website (Next.js, Vercel) ─┐
+Trình duyệt ─► Admin_Portal (Vite SPA, Vercel) ──┼─► BFF (NestJS, Render) ─► Core_API (repo này, Render) ─► PostgreSQL (Supabase)
+GitHub Actions cron ─► BFF /internal/jobs/:name ─┘                         └─► Object_Storage (Supabase Storage S3)
+```
+
+Chỉ BFF gọi Core_API (`X-Edge-Key` + Service JWT ES256 60 giây); Core_API là nơi duy nhất ghi DB. Sơ đồ container và request
+flow: `.kiro/docs/car-dealership-platform/architecture/` trong tài liệu dự án; quyết định kiến trúc: `adr/`.
+
+## Công nghệ và lý do
+
+| Công nghệ                           | Lý do                                                                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ABP 10.7 (open-source) trên .NET 10 | Có sẵn Identity, Permission, Setting, Audit, UoW, module system cho modular monolith; chỉ dùng package miễn phí (CI chặn `.Pro.`/Commercial) |
+| PostgreSQL 18 + EF Core (Npgsql)    | Free tier Supabase; một DB cho mọi module, tiền tố bảng theo module (`cat_`, `shr_`, `led_`, `ana_`…)                                        |
+| NestJS 12 (BFF, repo riêng)         | Tách phiên admin (access token + refresh cookie), rate limit, lọc bot, ProblemDetails khỏi Core; Core không phơi ra Internet                 |
+| Next.js 16 / Vite React (repo web)  | SSR + ISR cho SEO của Public_Website; SPA đơn giản cho Admin_Portal                                                                          |
+| Serilog JSON + `Correlation_Id`     | Một dòng log/request có cấu trúc, lần theo được BFF → Core                                                                                   |
+| Docker Compose                      | Clone mới chạy được bằng một lệnh, cùng image với Render                                                                                     |
+
 ## Demo
 
 | Thành phần   | URL                                        | Nền tảng (free, Singapore) |
@@ -14,9 +41,9 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - Render free ngủ sau 15 phút không có request: lần đầu mở có thể chậm 30–60 giây. Nếu đăng nhập báo "Dịch vụ phản hồi quá chậm", chờ rồi thử lại.
 - Tài khoản demo không công khai.
 
-## Trạng thái (P7 xong phần tự động, local, 2026-12-30)
+## Trạng thái (MVP P0–P8 đã nghiệm thu, 2026-12-29)
 
-**Đã xong (P0–P7):**
+**Đã xong (P0–P8):**
 
 - 3 repo, CI mỗi repo (build, test, gitleaks, audit dependency, allowlist package ABP, OpenAPI, commitlint), branch protection.
 - ABP layered không UI, đã cắt OpenIddict/Account/multi-tenancy; route khai báo tường minh, Swagger chỉ ở Development.
@@ -30,11 +57,12 @@ Core API (ABP Framework 10.7 / .NET 10) của dự án **Car Dealership Platform
 - P4 Public website (Next.js), P5 Admin portal, P6 Lead và lái thử (đã thay `NullUpcomingTestDriveCounter` bằng bản đếm thật): xem repo web, repo bff và biên bản `acceptance/p5.md`, `p6.md` trong tài liệu dự án.
 - P7 Analytics (Req 18–20): thu thập `page_view` và `car_detail_view` (BFF lọc bot, phiên admin, rate limit 60 event/60 giây; Core kiểm lại và lưu `ana_events`, đếm event bị loại ở `ana_drop_counters`); Aggregation*Job tính `ana_daily*\*`cho hôm nay, hôm qua và ngày thiếu hoặc Failed trong 90 ngày (cron 30 phút qua BFF`/internal/jobs/:name`, ABP worker, khóa advisory chống chạy chồng); Retention_Job xóa event thô quá 90 ngày đã aggregate; Dashboard `GET /api/analytics/dashboard`(ngày/tuần/tháng, Unique_Visitor tính từ raw, Conversion_Rate, Showroom_Scope, nhãn Demo_Data, p95 366 ngày ≈ 104 ms ở tầng Core); seed event giả 60 ngày cho`demo`/`dev` (`seed/demo/analytics.json`, `is_demo = true`, idempotent, chạy aggregate ngay sau seed). Công thức: `analytics/metrics.md`trong tài liệu dự án; nghiệm thu:`acceptance/p7.md`.
 
-**Chưa xong:**
+**P8 (Req 21–27, đã nghiệm thu 2026-12-29):** giới hạn body JSON 1 MiB → 413 ở BFF và Core, helmet ở BFF, header bảo mật Public_Website,
+quét PII/secret trong log, k6 danh sách xe (p95 43,8 ms local), backup hằng tuần (`backup.yml`, `deploy/scripts/backup.sh`) và restore
+(`restore.sh`, `compare-counts.sh`), kiểm N-1 trên schema N (`deploy/scripts/check-compat.sh`, job `compat`), kiểm header
+(`deploy/scripts/check-headers.sh`). Biên bản P6, P7 và rà Req 1–29: `acceptance/` trong tài liệu dự án.
 
-- P7 còn các mục cần trình duyệt hoặc demo thật (axe và bàn phím trên dashboard, event thật vào dashboard ≤ 60 phút, ảnh chụp, chạy `analytics-cron` trên GitHub); xem `acceptance/p7.md`.
-- P8 backup/restore, rollback drill, hardening.
-- Không có smoke test hay monitor tự động sau deploy; kiểm tra thủ công.
+**Lưu ý vận hành:** không có smoke test hay monitor tự động sau deploy (quyết định Ngày 52–53, giới hạn 750 giờ Render); kiểm tra thủ công.
 
 ## Hệ 3 repo
 

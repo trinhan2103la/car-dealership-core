@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.1: schema ana_* sau migration thật: PK tổ hợp, không FK, index, và KHÔNG có cột IP/User-Agent/PII (Req 18.6).</summary>
+/// <summary>schema ana_* sau migration thật: PK tổ hợp, không FK, index, và KHÔNG có cột IP/User-Agent/PII (Req 18.6).</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class AnalyticsSchemaTests : AdminTestBase

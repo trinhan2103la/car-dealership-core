@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Leads;
 
-/// <summary>Task 7.1, 7.6, 7.8 (Req 5.8, 12.1–12.5, 13.1–13.8): entity Lead, bảng chuyển trạng thái, guard lái thử.</summary>
+/// <summary>Req 5.8, 12.1–12.5, 13.1–13.8: entity Lead, bảng chuyển trạng thái, guard lái thử.</summary>
 public class LeadTests
 {
     private static readonly DateTime Now = new(2026, 12, 1, 3, 0, 0, DateTimeKind.Utc); // 10:00 GMT+7, thứ Ba

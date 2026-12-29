@@ -6,9 +6,7 @@ using Volo.Abp.Validation;
 namespace CarDealership.CoreService;
 
 /// <summary>
-/// Gom lỗi validation theo từng trường rồi ném MỘT <see cref="AbpValidationException"/> (HTTP 400, liệt kê đủ mọi
-/// trường lỗi trong một phản hồi, Req 7.2, 8.9, 11.4, 16.4). Tên trường dùng camelCase như JSON của DTO
-/// (<c>name</c>, <c>referencePrice</c>, <c>extraSpecs[3].name</c>).
+/// Gom lỗi validation theo trường rồi ném MỘT <see cref="AbpValidationException"/> (HTTP 400, Req 7.2, 8.9, 11.4, 16.4); tên trường camelCase như JSON của DTO (<c>extraSpecs[3].name</c>).
 /// </summary>
 public sealed class FieldErrors
 {

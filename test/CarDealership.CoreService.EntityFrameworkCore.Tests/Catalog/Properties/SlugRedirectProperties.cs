@@ -15,9 +15,8 @@ using Xunit;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 13, phần chuyển hướng (task 3.23, Req 3.8, 3.9): với chuỗi đổi Slug ngẫu nhiên của Brand và hai CarModel
-/// (gồm lấy lại Slug cũ của chính mình), MỌI tổ hợp Slug cũ/hiện tại của Brand × CarModel trả đúng URL hiện tại trong MỘT
-/// bước; Slug chưa từng tồn tại luôn "không tìm thấy". Chạy qua app service + resolver thật trên PostgreSQL, 15 vòng.
+/// Property 13, phần chuyển hướng (Req 3.8, 3.9): với chuỗi đổi Slug ngẫu nhiên của Brand và hai CarModel (gồm lấy lại Slug cũ của chính mình), MỌI tổ hợp Slug cũ/hiện tại trả đúng URL hiện tại trong MỘT bước;
+/// Slug chưa từng tồn tại luôn "không tìm thấy". Chạy qua app service + resolver thật trên PostgreSQL, 15 vòng.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

@@ -6,10 +6,8 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Swagger chỉ phục vụ ở Development.
-/// Phát hiện ở nghiệm thu P0: container Production vẫn trả 200 cho /swagger.
-/// Cả hai test cần Postgres thật vì AbpRequestLocalizationMiddleware đọc Setting từ DB trước
-/// khi request tới Swagger; không có DB thì bỏ qua (xUnit 2.x không có Assert.SkipUnless).
+/// Swagger chỉ phục vụ ở Development: container Production không được trả 200 cho /swagger.
+/// Cả hai test cần Postgres thật vì AbpRequestLocalizationMiddleware đọc Setting từ DB; không có DB thì bỏ qua (xUnit 2.x không có Assert.SkipUnless).
 /// </summary>
 public class SwaggerExposureTests :
     IClassFixture<ProductionWebApplicationFactory>,

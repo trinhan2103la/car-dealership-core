@@ -6,9 +6,7 @@ namespace CarDealership.CoreService.Identity;
 
 
 /// <summary>
-/// Đổi GIÁ TRỊ MẶC ĐỊNH của setting RequiredLength từ 6 (ABP) thành 12.
-/// Cần vì khi ABP áp cấu hình động (AbpDynamicOptionsManager.SetAsync) nó ghi đè IdentityOptions bằng giá trị
-/// setting; nếu mặc định vẫn là 6 thì ngưỡng của ta tụt về 6 trên các đường đó.
+/// Đổi GIÁ TRỊ MẶC ĐỊNH của setting RequiredLength từ 6 (ABP) thành 12, vì ABP áp cấu hình động bằng giá trị setting và sẽ kéo ngưỡng về 6.
 /// </summary>
 public class PasswordPolicySettingDefinitionProvider : SettingDefinitionProvider
 {
@@ -21,8 +19,7 @@ public class PasswordPolicySettingDefinitionProvider : SettingDefinitionProvider
             requiredLength.DefaultValue = PasswordPolicy.MinLength.ToString(CultureInfo.InvariantCulture);
         }
 
-        // Khóa đăng nhập do LoginAttemptPolicy quyết định (một nguồn sự thật). Tắt lockout có sẵn của
-        // ASP.NET Identity (5 lần/5 phút) để hai cơ chế không chạy song song với số liệu khác nhau.
+        // Khóa đăng nhập do LoginAttemptPolicy quyết định: tắt lockout của ASP.NET Identity để hai cơ chế không chạy song song.
         var lockoutAllowed = context.GetOrNull(IdentitySettingNames.Lockout.AllowedForNewUsers);
 
         if (lockoutAllowed != null)

@@ -1,8 +1,7 @@
 namespace CarDealership.CoreService.Catalog.CarModels;
 
 /// <summary>
-/// 6 Key_Spec của CarVariant (Req 8.3, 10.4): kiểu thân xe, nhiên liệu, hộp số, số chỗ, động cơ, công suất.
-/// Mỗi Key_Spec là một CỘT riêng của <c>cat_car_variants</c> (để lọc/sắp xếp bằng index), không phải JSON.
+/// 6 Key_Spec của CarVariant (Req 8.3, 10.4): kiểu thân xe, nhiên liệu, hộp số, số chỗ, động cơ, công suất; mỗi cái là một CỘT riêng để lọc/sắp xếp bằng index.
 /// Động cơ và công suất tùy chọn khi tạo nhưng bắt buộc khi xuất bản.
 /// </summary>
 public sealed record KeySpec(

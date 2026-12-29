@@ -8,8 +8,7 @@ using Xunit;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 13, phần validator (task 3.23, Req 7.1): Slug được chấp nhận khi và chỉ khi (sau trim + chữ thường) dài 1–100,
-/// chỉ gồm [a-z0-9-], không bắt đầu/kết thúc bằng '-'; Slug gợi ý từ tên luôn hợp lệ (hoặc rỗng = "không gợi ý được").
+/// Property 13, phần validator (Req 7.1): Slug được chấp nhận khi và chỉ khi (sau trim + chữ thường) dài 1–100, chỉ gồm [a-z0-9-], không bắt đầu/kết thúc bằng '-'.
 /// Phần chuyển hướng một bước chạy trên DB thật: <c>SlugRedirectProperties</c> (EF Core tests).
 /// </summary>
 public class SlugProperties

@@ -4,9 +4,8 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Các bảng aggregate theo ngày (<c>ana_daily_*</c>). Khóa chính là tổ hợp ngày + chiều (idempotent upsert, Req 19.6).
-/// Không FK tới raw: aggregate tồn tại sau khi raw bị retention xóa. Cột là chiều nào có thể rỗng
-/// thì dùng <see cref="Guid.Empty"/> (UUID zero) thay null để khóa chính không có null. <c>IsDemo</c> luôn nằm trong khóa.
+/// Các bảng aggregate theo ngày (<c>ana_daily_*</c>), khóa chính = ngày + chiều (upsert idempotent, Req 19.6), không FK tới raw vì raw bị retention xóa.
+/// Chiều có thể rỗng dùng <see cref="Guid.Empty"/> thay null để khóa chính không có null; <c>IsDemo</c> luôn nằm trong khóa.
 /// </summary>
 public static class AnalyticsAggregateKeys
 {

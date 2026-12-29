@@ -5,21 +5,14 @@ using Npgsql;
 namespace CarDealership.CoreService;
 
 /// <summary>
-/// Quyết định các test cần PostgreSQL thật có chạy hay không.
-/// - Cổng đóng: không có DB, trả false và test tự bỏ qua (máy chưa chạy compose).
-/// - Cổng mở nhưng DB CHƯA migrate: NÉM LỖI có thông điệp rõ. Không được coi là "DB sẵn sàng":
-///   AbpRequestLocalizationMiddleware đọc bảng AbpSettings trước mọi request, thiếu bảng là 500.
-///   (Ví dụ: service container Postgres trên CI còn rỗng vì chưa chạy migration (host --migrate).)
-/// - Cổng mở và đã migrate: trả true, test chạy thật.
+/// Quyết định các test cần PostgreSQL thật có chạy hay không: cổng đóng thì trả false (test tự bỏ qua);
+/// cổng mở nhưng DB CHƯA migrate thì NÉM LỖI (AbpRequestLocalizationMiddleware đọc AbpSettings trước mọi request); mở và đã migrate thì trả true.
 /// </summary>
 public static class DbProbe
 {
     static DbProbe()
     {
-        // Npgsql đọc công tắc này MỘT LẦN khi khởi tạo kiểu tĩnh. Probe mở kết nối TRƯỚC khi host dựng (host mới đặt công tắc
-        // ở PreConfigureServices), nên không đặt ở đây thì cả process test chạy ở chế độ timestamp mới và mọi INSERT
-        // DateTime Kind=Utc vào cột "timestamp without time zone" của ABP (AbpAuditLogs) đều lỗi 500.
-        // Production không bị: Program/host đặt công tắc trước khi chạm Npgsql.
+        // Npgsql đọc công tắc legacy timestamp MỘT LẦN khi khởi tạo kiểu tĩnh; probe mở kết nối TRƯỚC khi host đặt công tắc, nên không đặt ở đây thì INSERT DateTime Kind=Utc vào "timestamp without time zone" lỗi 500.
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
     }
 
@@ -28,9 +21,7 @@ public static class DbProbe
 
     public static bool IsMigratedDatabaseAvailable()
     {
-        // Lấy ĐÚNG host/port của DB mà test sẽ nối tới từ ConnectionStrings__Default (trên CI là service container).
-        // KHÔNG dò cổng 127.0.0.1:5432 cứng nữa: cổng đó va chạm với Testcontainers của project khác và phụ thuộc
-        // thứ tự Testcontainers kịp mở hay chưa -> flaky. Dò đúng host/port mới phản ánh DB thật test dùng.
+        // Lấy ĐÚNG host/port của DB từ ConnectionStrings__Default, không dò cứng 127.0.0.1:5432 (va chạm với Testcontainers của project khác, flaky).
         var connectionString =
             Environment.GetEnvironmentVariable("ConnectionStrings__Default") ?? DefaultConnectionString;
 
@@ -71,11 +62,8 @@ public static class DbProbe
         return true;
     }
 
-    // Dò cổng TCP bằng host/port đã resolve (IPv4 tường minh khi là localhost): "localhost" thử ::1 trước và ăn hết
-    // timeout, nên khi DB chỉ mở trên 127.0.0.1 thì probe báo "cổng đóng" và mọi test cần DB lặng lẽ bị bỏ qua (xanh giả).
-    // Thử lại vài nhịp: probe chạy GIỮA lúc 189 test song song khởi động (WebApplicationFactory + EF warmup) gây áp lực CPU,
-    // một lần WaitOne ngắn có thể trượt vì thread chưa kịp được lập lịch -> báo "cổng đóng" GIẢ dù DB sẵn sàng.
-    // Cổng đóng THẬT vẫn trả false sau khi hết số lần thử (giữ nguyên ý đồ (a)/(b)).
+    // Dò TCP bằng host/port đã resolve (IPv4 tường minh khi là localhost): "localhost" thử ::1 trước và ăn hết timeout nên test cần DB bị bỏ qua lặng lẽ (xanh giả).
+    // Thử lại vài nhịp vì probe chạy giữa lúc nhiều test song song khởi động, một lần WaitOne ngắn có thể báo "cổng đóng" giả.
     private static bool IsPortOpen(string host, int port, int timeoutMs = 500, int attempts = 5)
     {
         for (var attempt = 0; attempt < attempts; attempt++)

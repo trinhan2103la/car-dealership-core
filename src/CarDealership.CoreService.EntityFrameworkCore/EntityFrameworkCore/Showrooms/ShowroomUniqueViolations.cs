@@ -6,9 +6,7 @@ using Volo.Abp;
 namespace CarDealership.CoreService.EntityFrameworkCore.Showrooms;
 
 /// <summary>
-/// DB là nơi quyết định cuối về tên Showroom trùng, kể cả khi hai request đến đồng thời (Req 11.1): kiểm bằng
-/// <c>AnyAsync</c> trước khi insert luôn có race. Vi phạm UNIQUE (SQLSTATE 23505) của ràng buộc Showrooms được dịch
-/// sang <see cref="BusinessException"/> mã <see cref="ShowroomErrorCodes.Duplicate"/> kèm tên trường (HTTP 409).
+/// DB quyết định cuối về tên Showroom trùng kể cả khi hai request đồng thời (Req 11.1): vi phạm UNIQUE (SQLSTATE 23505) được dịch sang <see cref="BusinessException"/> mã <see cref="ShowroomErrorCodes.Duplicate"/> (409).
 /// </summary>
 public static class ShowroomUniqueViolations
 {

@@ -4,11 +4,8 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Audit;
 
 /// <summary>
-/// Bảng <c>aud_entries</c>: MỘT dòng audit nghiệp vụ (Audit_Log), chỉ thêm, không sửa, không xóa.
-/// Append-only được ép ở tầng DB (role ứng dụng không có UPDATE/DELETE), nên entity này cố ý
-/// KHÔNG có setter công khai, không có ConcurrencyStamp và không dùng <c>ISoftDelete</c>.
-/// Khác với <c>AbpAuditLogs</c> của ABP (log request kỹ thuật). <see cref="ActorId"/> không có FK
-/// (khác module và có thể rỗng với security event/job). Mọi thời điểm là UTC.
+/// Bảng <c>aud_entries</c>: một dòng Audit_Log, chỉ thêm. Append-only được ép ở DB (role ứng dụng không có UPDATE/DELETE) nên entity không có setter công khai, ConcurrencyStamp hay <c>ISoftDelete</c>.
+/// <see cref="ActorId"/> không có FK (khác module, có thể rỗng); mọi thời điểm là UTC.
 /// </summary>
 public class AuditEntry : Entity<Guid>
 {

@@ -16,8 +16,7 @@ public sealed record SiteSocialLink(
     [property: JsonPropertyName("url")] string Url);
 
 /// <summary>
-/// Website_Setting theo schema CỐ ĐỊNH (Req 16.1): đúng 11 khóa, không hơn. Tên khóa JSON ở <see cref="SiteSettingsSchema"/>.
-/// Bất biến; luôn là giá trị ĐÃ qua <see cref="SiteSettingsValidator"/> (chuỗi đã trim, hotline đã chuẩn hóa).
+/// Website_Setting theo schema CỐ ĐỊNH (Req 16.1): đúng 11 khóa (tên JSON ở <see cref="SiteSettingsSchema"/>), bất biến, luôn là giá trị ĐÃ qua <see cref="SiteSettingsValidator"/>.
 /// Khóa vắng mặt hoặc null nghĩa là chưa đặt.
 /// </summary>
 public sealed record SiteSettings

@@ -16,7 +16,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Catalog;
 
-/// <summary>Seed Demo_Data catalog (Ngày 92) chạy trên dữ liệu THẬT trong <c>seed/demo</c>, PostgreSQL và S3Mock.</summary>
+/// <summary>Seed Demo_Data catalog chạy trên dữ liệu THẬT trong <c>seed/demo</c>, PostgreSQL và S3Mock.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class CatalogSeedTests : CatalogTestBase, IClassFixture<S3MockFixture>

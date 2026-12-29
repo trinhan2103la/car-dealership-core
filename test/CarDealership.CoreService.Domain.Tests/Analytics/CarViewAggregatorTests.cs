@@ -6,7 +6,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.12 (Req 19.5): khử trùng lặp Car_Detail_View theo (visitor, car_model), mốc có thể ở ngày trước.</summary>
+/// <summary>Req 19.5: khử trùng lặp Car_Detail_View theo (visitor, car_model), mốc có thể ở ngày trước.</summary>
 public class CarViewAggregatorTests
 {
     private static readonly DateOnly D = new(2026, 12, 1);

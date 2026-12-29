@@ -14,9 +14,8 @@ using Volo.Abp.Domain.Repositories;
 namespace CarDealership.CoreService.Catalog.CarModels;
 
 /// <summary>
-/// Quản trị CarModel (Req 8, 10). Quyền đặt THEO TỪNG METHOD: sửa nội dung cần <c>Catalog.Edit</c>, chuyển trạng thái chỉ cần
-/// <c>Catalog.Publish</c> (thiếu thì 403 và không chạy Publish_Validation, Req 10.8). Mỗi thay đổi ghi đúng một Audit_Log trong
-/// cùng UoW. Insert/Update dùng <c>autoSave</c> để vi phạm UNIQUE nổ ra thành 409 trước khi ghi audit.
+/// Quản trị CarModel (Req 8, 10): sửa cần <c>Catalog.Edit</c>, chuyển trạng thái cần <c>Catalog.Publish</c> (thiếu thì 403, không chạy Publish_Validation, Req 10.8).
+/// Mỗi thay đổi ghi một Audit_Log trong cùng UoW; <c>autoSave</c> để vi phạm UNIQUE thành 409 trước khi ghi audit.
 /// </summary>
 public class CarModelAppService : CoreServiceAppService, ICarModelAppService
 {

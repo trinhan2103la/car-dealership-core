@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-// Namespace CỐ Ý không bắt đầu bằng CarDealership.CoreService: các controller này chỉ dùng trong host tối giản của
-// ServiceCredentialTests, và nếu lỡ lọt vào host thật thì HideAbpModuleControllersConvention sẽ gỡ chúng.
+// Namespace CỐ Ý không bắt đầu bằng CarDealership.CoreService: controller chỉ dùng trong host tối giản của ServiceCredentialTests; lọt vào host thật thì HideAbpModuleControllersConvention gỡ chúng.
 namespace ProbeFixtures;
 
 [Route("api/app/probe")]

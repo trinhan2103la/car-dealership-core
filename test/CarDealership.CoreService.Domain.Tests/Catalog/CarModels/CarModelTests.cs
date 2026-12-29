@@ -310,7 +310,7 @@ public class CarModelTests
         b.IsCover.ShouldBeTrue();
     }
 
-    // ---------------------------------------------------------------- sắp xếp, alt, xóa ảnh (Ngày 90)
+    // ---------------------------------------------------------------- sắp xếp, alt, xóa ảnh
 
     private static (CarModel Model, VehicleImage A, VehicleImage B, VehicleImage C) ModelWithThreeImages()
     {

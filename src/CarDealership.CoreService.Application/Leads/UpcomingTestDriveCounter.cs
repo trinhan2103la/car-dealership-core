@@ -9,8 +9,7 @@ using Volo.Abp.Linq;
 namespace CarDealership.CoreService.Leads;
 
 /// <summary>
-/// Đếm lịch lái thử còn hiệu lực của một Showroom (Req 11.7): Registered có thời điểm mong muốn, hoặc Confirmed có thời điểm
-/// đã xác nhận, SAU <c>nowUtc</c>. Thay <c>NullUpcomingTestDriveCounter</c> của P3.
+/// Đếm lịch lái thử còn hiệu lực của một Showroom (Req 11.7): Registered/Confirmed có thời điểm SAU <c>nowUtc</c>.
 /// </summary>
 public class UpcomingTestDriveCounter : IUpcomingTestDriveCounter, ITransientDependency
 {

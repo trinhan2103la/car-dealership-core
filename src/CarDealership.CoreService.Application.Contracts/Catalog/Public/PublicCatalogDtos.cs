@@ -122,8 +122,8 @@ public class PublicCarModelDetailDto
 }
 
 /// <summary>
-/// Tra theo cặp Slug: hoặc <see cref="CarModel"/> (Slug hiện tại), hoặc <see cref="Redirect"/> (một trong hai Slug đã cũ,
-/// BFF trả 301 MỘT bước tới URL này, Req 3.9). Không tồn tại / không Published → 404.
+/// Tra theo cặp Slug: <see cref="CarModel"/> (Slug hiện tại) hoặc <see cref="Redirect"/> (Slug đã cũ, BFF trả 301 một bước, Req 3.9).
+/// Không tồn tại / không Published → 404.
 /// </summary>
 public class PublicCarModelLookupDto
 {

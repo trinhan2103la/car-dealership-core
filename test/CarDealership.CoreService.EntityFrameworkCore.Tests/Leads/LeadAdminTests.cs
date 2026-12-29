@@ -10,7 +10,7 @@ using Volo.Abp.Data;
 using Volo.Abp.Validation;
 using Xunit;
 namespace CarDealership.CoreService.Leads;
-/// <summary>Task 7.6, 7.7 (Req 12.1–12.7): đổi trạng thái Consultation/ShowroomContact, ghi chú, lịch sử, Audit_Log, 409/422.</summary>
+/// <summary>Req 12.1–12.7: đổi trạng thái Consultation/ShowroomContact, ghi chú, lịch sử, Audit_Log, 409/422.</summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]
 public class LeadAdminTests : LeadTestBase

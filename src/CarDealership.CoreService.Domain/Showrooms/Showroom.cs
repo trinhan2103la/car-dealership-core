@@ -31,9 +31,8 @@ public sealed record ShowroomValues(
     decimal? Longitude);
 
 /// <summary>
-/// Aggregate root Showroom (bảng <c>shr_showrooms</c>, Req 11). Tên duy nhất không phân biệt hoa thường do UNIQUE
-/// index <c>lower(name)</c> của DB quyết định (409 kể cả đồng thời); domain chỉ kiểm định dạng. Không soft delete:
-/// <c>Inactive</c> là trạng thái nghiệp vụ. Đổi sang Inactive đi qua <see cref="ShowroomStatusManager"/>.
+/// Aggregate root Showroom (bảng <c>shr_showrooms</c>, Req 11): tên duy nhất không phân biệt hoa thường do UNIQUE index <c>lower(name)</c> của DB quyết định (409 kể cả đồng thời).
+/// Không soft delete (<c>Inactive</c> là trạng thái nghiệp vụ); đổi sang Inactive đi qua <see cref="ShowroomStatusManager"/>.
 /// </summary>
 public class Showroom : AuditedAggregateRoot<Guid>
 {

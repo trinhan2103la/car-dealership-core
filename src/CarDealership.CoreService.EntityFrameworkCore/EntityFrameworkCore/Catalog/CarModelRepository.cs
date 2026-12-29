@@ -32,8 +32,7 @@ public class CarModelRepository : EfCoreRepository<CoreServiceDbContext, CarMode
 
         if (lockForUpdate)
         {
-            // Khóa hàng CarModel cho tới hết transaction: hai thao tác đồng thời trên cùng model xếp hàng ở đây, nên đếm
-            // "đã có bao nhiêu ảnh" luôn thấy kết quả của thao tác trước. Ngoài transaction khóa nhả ngay (vô hiệu).
+            // Khóa hàng CarModel đến hết transaction để thao tác đồng thời xếp hàng, đếm ảnh luôn thấy kết quả trước đó (ngoài transaction khóa nhả ngay).
             await db.Database
                 .SqlQuery<int>($"SELECT 1 AS \"Value\" FROM cat_car_models WHERE id = {id} FOR UPDATE")
                 .ToListAsync(cancellationToken);
@@ -212,7 +211,7 @@ public class CarModelRepository : EfCoreRepository<CoreServiceDbContext, CarMode
             return null;
         }
 
-        // (3) Một trong hai Slug đã cũ: trả URL hiện tại để BFF chuyển hướng 301 MỘT bước.
+        // Một trong hai Slug đã cũ: trả URL hiện tại để BFF chuyển hướng 301 MỘT bước.
         return new SlugResolution(model, brand.Name, brand.Slug, model.Slug, brandIsOld || modelIsOld);
     }
 
@@ -234,9 +233,7 @@ public class CarModelRepository : EfCoreRepository<CoreServiceDbContext, CarMode
             query = query.Where(x => EF.Functions.ILike(x.Model.SearchText, pattern, "\\"));
         }
 
-        // Các tiêu chí cấp variant (thân xe, nhiên liệu, hộp số, số chỗ, giá) phải do CÙNG MỘT variant Published thỏa:
-        // lọc "dầu + số tự động" không được khớp một model có variant dầu số sàn và variant xăng số tự động.
-        // Giá lọc trên TỪNG variant, không lọc trên min/max của model (khoảng lọc có thể nằm giữa hai variant).
+        // Tiêu chí cấp variant (thân xe, nhiên liệu, hộp số, số chỗ, giá) phải do CÙNG MỘT variant Published thỏa; giá lọc trên TỪNG variant, không trên min/max của model.
         var bodyTypes = filter.BodyTypes is { Count: > 0 } ? filter.BodyTypes : null;
         var fuels = filter.Fuels is { Count: > 0 } ? filter.Fuels : null;
         var transmissions = filter.Transmissions is { Count: > 0 } ? filter.Transmissions : null;
@@ -313,8 +310,7 @@ public class CarModelRepository : EfCoreRepository<CoreServiceDbContext, CarMode
 
     // ------------------------------------------------------------------ truy vấn dùng chung
 
-    // Lớp (không phải record có tham số hàm tạo) với setter: EF chỉ ghép thành viên để viết tiếp Where/OrderBy lên trên
-    // phép chiếu khi dùng khởi tạo theo thuộc tính (MemberInit).
+    // Dùng lớp có setter (MemberInit) để EF ghép được Where/OrderBy lên trên phép chiếu.
     private sealed class PublishedModel
     {
         public CarModel Model { get; set; } = null!;

@@ -15,11 +15,8 @@ public sealed record AnalyticsRetentionResult(bool Skipped, long DeletedRows, in
 }
 
 /// <summary>
-/// Retention_Job (Req 19.10): xóa <c>ana_events</c> cũ hơn <see cref="RetentionDays"/> ngày lịch (giờ VN) theo lô
-/// <see cref="BatchSize"/> dòng. Giữ hôm nay và <c>RetentionDays - 1</c> ngày trước; <c>received_at</c> sớm hơn 00:00 của ngày
-/// <c>hôm nay - (RetentionDays - 1)</c> mới bị xóa. Chỉ xóa dòng mà ngày nhận và ngày <c>client_at</c> đã có run Succeeded, nên
-/// event chưa được tổng hợp không bao giờ mất. Aggregate <c>ana_daily_*</c> giữ vô hạn. Dùng khóa advisory riêng
-/// (<see cref="AnalyticsJobLocks.Retention"/>); lần chạy chồng lấn ghi log "skipped".
+/// Retention_Job (Req 19.10): xóa <c>ana_events</c> cũ hơn <see cref="RetentionDays"/> ngày lịch (giờ VN), theo lô <see cref="BatchSize"/> dòng; chỉ xóa dòng đã có run Succeeded nên event chưa tổng hợp không mất.
+/// Aggregate <c>ana_daily_*</c> giữ vô hạn; dùng khóa advisory riêng (<see cref="AnalyticsJobLocks.Retention"/>).
 /// </summary>
 public class AnalyticsRetentionService : ITransientDependency
 {

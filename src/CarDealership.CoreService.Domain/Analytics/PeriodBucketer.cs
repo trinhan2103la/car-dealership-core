@@ -4,9 +4,8 @@ using System.Collections.Generic;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Số liệu cộng được của một ngày (hoặc một kỳ) lấy từ các bảng <c>ana_daily_*</c> (Req 19.8). <see cref="UniqueVisitors"/> là
-/// tổng Unique_Visitor của từng ngày: chỉ đúng cho kỳ một ngày. Kỳ tuần/tháng/khoảng phải tính lại từ raw (Req 19.8), nên
-/// <see cref="Plus"/> vẫn cộng trường này nhưng dashboard KHÔNG dùng tổng đó cho kỳ nhiều ngày.
+/// Số liệu cộng được của một ngày/kỳ từ <c>ana_daily_*</c> (Req 19.8). <see cref="UniqueVisitors"/> chỉ đúng cho kỳ một ngày:
+/// kỳ nhiều ngày phải tính lại từ raw nên dashboard KHÔNG dùng tổng của <see cref="Plus"/>.
 /// </summary>
 public readonly record struct DayMetrics(
     long Visits,
@@ -47,9 +46,8 @@ public sealed record PeriodBucket(DateOnly Start, DateOnly End, DayMetrics Metri
 }
 
 /// <summary>
-/// Chia khoảng ngày thành các kỳ ngày/tuần/tháng theo lịch Asia/Ho_Chi_Minh (Req 19.8, 20.4) và cộng Daily_Aggregate vào từng
-/// kỳ. Hàm thuần, không phụ thuộc DB. Tuần chạy từ thứ Hai đến Chủ nhật; tháng theo lịch. Kỳ đầu và kỳ cuối bị cắt theo khoảng
-/// đã chọn (tuần/tháng chỉ cộng các ngày nằm trong khoảng). Mỗi ngày trong khoảng thuộc đúng một kỳ.
+/// Chia khoảng ngày thành kỳ ngày/tuần/tháng theo lịch Asia/Ho_Chi_Minh (Req 19.8, 20.4), tuần từ thứ Hai đến Chủ nhật.
+/// Kỳ đầu và cuối bị cắt theo khoảng đã chọn; hàm thuần, mỗi ngày thuộc đúng một kỳ.
 /// </summary>
 public static class PeriodBucketer
 {
@@ -106,9 +104,8 @@ public static class PeriodBucketer
     }
 
     /// <summary>
-    /// Raw của <c>[start, end]</c> còn đủ để tính Unique_Visitor khi MỌI ngày trong đó chưa bị retention xóa (Req 19.9):
-    /// raw được giữ cho hôm nay và <paramref name="retentionDays"/> - 1 ngày trước. Ngày cũ hơn coi là đã mất raw dù dòng nào đó
-    /// có thể chưa bị xóa (kết quả bảo thủ, không cho số Unique thiếu).
+    /// Raw của <c>[start, end]</c> còn đủ tính Unique_Visitor khi MỌI ngày chưa bị retention xóa (Req 19.9): raw giữ hôm nay và <paramref name="retentionDays"/> - 1 ngày trước.
+    /// Ngày cũ hơn coi là đã mất raw (bảo thủ, không cho số Unique thiếu).
     /// </summary>
     public static bool IsRawAvailable(DateOnly start, DateOnly today, int retentionDays) =>
         start >= today.AddDays(-(retentionDays - 1));

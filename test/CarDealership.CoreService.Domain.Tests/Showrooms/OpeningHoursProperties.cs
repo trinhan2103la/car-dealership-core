@@ -8,9 +8,8 @@ using Xunit;
 namespace CarDealership.CoreService.Showrooms.Properties;
 
 /// <summary>
-/// Property 6 (task 4.2, Req 11.2, 11.3): lịch giờ mở cửa được chấp nhận khi và chỉ khi đủ 7 ngày, mỗi ngày đúng một lần
-/// và hợp lệ (đóng cửa cả ngày hoặc mở &lt; đóng); tập trường lỗi đúng bằng tập ngày sai (thiếu, trùng, mở ≥ đóng).
-/// Đặc tả viết lại độc lập với <see cref="OpeningHours.Create"/>: đếm theo ngày và so phút trong ngày.
+/// Property 6 (Req 11.2, 11.3): lịch được chấp nhận khi và chỉ khi đủ 7 ngày, mỗi ngày đúng một lần và hợp lệ (đóng cửa cả ngày hoặc mở &lt; đóng); tập trường lỗi đúng bằng tập ngày sai.
+/// Đặc tả viết lại độc lập với <see cref="OpeningHours.Create"/>.
 /// </summary>
 public class OpeningHoursProperties
 {

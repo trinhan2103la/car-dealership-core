@@ -10,8 +10,7 @@ using Xunit;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// SuperAdmin ban đầu từ biến môi trường.
-/// Seeder thật được dựng với options riêng cho từng ca; tài khoản do host test seed sẵn (SuperAdminEmail).
+/// SuperAdmin ban đầu từ biến môi trường: seeder thật được dựng với options riêng cho từng ca; tài khoản do host test seed sẵn (SuperAdminEmail).
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

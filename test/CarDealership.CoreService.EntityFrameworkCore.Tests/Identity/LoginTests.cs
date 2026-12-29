@@ -18,8 +18,7 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.EntityFrameworkCore.Identity;
 
 /// <summary>
-/// Đăng nhập trên PostgreSQL thật, qua ISessionAppService trong một
-/// unit of work bao ngoài (giống request thật) để chứng minh lần sai VẪN được ghi dù kết quả là thất bại.
+/// Đăng nhập trên PostgreSQL thật qua ISessionAppService trong unit of work bao ngoài (như request thật) để chứng minh lần sai VẪN được ghi dù thất bại.
 /// Đồng hồ là <see cref="TestClock"/>: dịch 14:59 / 15:00 mà không phải chờ.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]

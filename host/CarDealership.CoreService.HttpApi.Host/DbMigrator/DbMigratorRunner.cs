@@ -13,11 +13,7 @@ using CarDealership.CoreService.Data;
 
 namespace CarDealership.CoreService.DbMigrator;
 
-/// <summary>
-/// Chế độ <c>dotnet CarDealership.CoreService.HttpApi.Host.dll --migrate</c>: áp EF migrations + data seed rồi thoát.
-/// Thay cho project DbMigrator cũ: cùng một image với Core_API, chỉ khác tham số dòng lệnh.
-/// Mã thoát 0 khi xong, khác 0 khi lỗi (CI/compose/Render dựa vào mã này).
-/// </summary>
+/// <summary>Chế độ <c>--migrate</c>: áp EF migrations + data seed rồi thoát (mã 0 khi xong, khác 0 khi lỗi).</summary>
 public static class DbMigratorRunner
 {
     public const string Argument = "--migrate";

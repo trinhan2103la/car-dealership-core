@@ -5,9 +5,8 @@ using Volo.Abp;
 namespace CarDealership.CoreService.EntityFrameworkCore.Analytics;
 
 /// <summary>
-/// Cấu hình EF Core cho module Analytics. Bảng tiền tố "ana_", tên bảng/cột snake_case ghi TƯỜNG MINH.
-/// Không có FK nào (raw và aggregate độc lập; aggregate sống sau retention) và không có cột IP/User-Agent/PII (Req 18.6).
-/// Khóa aggregate là tổ hợp ngày + chiều, chiều rỗng dùng UUID zero.
+/// Cấu hình EF Core cho module Analytics: bảng tiền tố "ana_", tên snake_case ghi TƯỜNG MINH, không FK, không cột IP/User-Agent/PII (Req 18.6).
+/// Khóa aggregate là ngày + chiều, chiều rỗng dùng UUID zero.
 /// </summary>
 public static class AnalyticsDbContextModelCreatingExtensions
 {

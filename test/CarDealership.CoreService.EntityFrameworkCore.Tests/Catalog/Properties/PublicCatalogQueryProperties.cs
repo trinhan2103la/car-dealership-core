@@ -16,9 +16,8 @@ using Xunit;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 8 (task 3.30, Req 2.1, 2.4, 2.10–2.13, 4.1, 4.8): với danh mục và bộ lọc sinh ngẫu nhiên, kết quả của truy vấn
-/// công khai trên PostgreSQL THẬT bằng kết quả của hàm tham chiếu in-memory. Số vòng giảm (DB): 30.
-/// FsCheck chỉ dùng để SINH dữ liệu (không shrink được qua async); khi lệch, thông báo in đủ kịch bản để tái hiện.
+/// Property 8 (Req 2.1, 2.4, 2.10–2.13, 4.1, 4.8): với danh mục và bộ lọc ngẫu nhiên, kết quả truy vấn công khai trên PostgreSQL THẬT bằng kết quả của hàm tham chiếu in-memory (số vòng giảm: 30).
+/// FsCheck chỉ SINH dữ liệu (không shrink được qua async); khi lệch, thông báo in đủ kịch bản để tái hiện.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

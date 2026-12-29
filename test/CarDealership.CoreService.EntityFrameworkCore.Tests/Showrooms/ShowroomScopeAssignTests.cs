@@ -17,8 +17,7 @@ using Xunit;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Task 4.8 (Req 11.5, 11.6, 11.9): Showroom_Scope thay THẾ toàn bộ trong một transaction; từ chối gán cho user không phải
-/// SalesStaff, tập rỗng, Showroom không tồn tại (và giữ nguyên scope hiện tại); audit trên Admin_User.
+/// Req 11.5, 11.6, 11.9: Showroom_Scope thay THẾ toàn bộ trong một transaction; từ chối user không phải SalesStaff, tập rỗng, Showroom không tồn tại (giữ nguyên scope hiện tại); audit trên Admin_User.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

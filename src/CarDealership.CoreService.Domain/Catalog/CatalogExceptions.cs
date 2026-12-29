@@ -9,9 +9,8 @@ namespace CarDealership.CoreService.Catalog;
 public sealed record BlockingCarModel(string Name, string Slug);
 
 /// <summary>
-/// Tạo <see cref="BusinessException"/> của Catalog với mã ổn định và dữ liệu kèm theo (trả trong <c>error.data</c>).
-/// Tên khóa trong Data trùng tên trường ProblemDetails của BFF (lệch A): <c>field</c>, <c>currentState</c>,
-/// <c>allowedTargets</c>, <c>rules</c>, <c>items</c>. Ánh xạ mã → HTTP nằm ở <c>CoreServiceHttpApiModule</c>.
+/// Tạo <see cref="BusinessException"/> của Catalog với mã ổn định và dữ liệu kèm theo (<c>error.data</c>); tên khóa trong Data trùng tên trường ProblemDetails của BFF.
+/// Ánh xạ mã → HTTP nằm ở <c>CoreServiceHttpApiModule</c>.
 /// </summary>
 public static class CatalogExceptions
 {

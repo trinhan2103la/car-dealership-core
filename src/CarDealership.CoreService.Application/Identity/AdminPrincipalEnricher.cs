@@ -24,10 +24,8 @@ public enum AdminPrincipalResult
 }
 
 /// <summary>
-/// Biến claim <c>sub</c>/<c>sid</c> của Service_Credential thành danh tính ABP cho MỖI request quản trị:
-/// tra phiên (thu hồi có hiệu lực ngay), rồi thêm <see cref="AbpClaimTypes.UserId"/>, <see cref="AbpClaimTypes.Email"/> và
-/// <see cref="AbpClaimTypes.Role"/>. Nhờ đó <c>ICurrentUser</c> (actor của Audit_Log) và <c>[Authorize(permission)]</c>
-/// (RolePermissionValueProvider đọc claim Role) chạy đúng. Core_API là nơi quyết định quyền cuối cùng, không tin Role từ BFF.
+/// Biến claim <c>sub</c>/<c>sid</c> thành danh tính ABP (user id, email, Role) cho MỖI request quản trị, sau khi tra phiên.
+/// Core_API quyết định quyền cuối cùng, không tin Role từ BFF.
 /// </summary>
 public class AdminPrincipalEnricher : ITransientDependency
 {

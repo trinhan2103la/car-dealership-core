@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CarDealership.CoreService.Analytics;
 
-/// <summary>Task 8.11 (Req 19.4, 19.7): <see cref="TrafficAggregator"/>, biên 30:00/30:01 và qua nửa đêm giờ VN.</summary>
+/// <summary>Req 19.4, 19.7: <see cref="TrafficAggregator"/>, biên 30:00/30:01 và qua nửa đêm giờ VN.</summary>
 public class TrafficAggregatorTests
 {
     private static readonly DateOnly D = new(2026, 12, 1);

@@ -10,8 +10,7 @@ using Xunit;
 namespace CarDealership.CoreService.Phones;
 
 /// <summary>
-/// Task 4.3 (Req 11.1, 5.2). Đọc test vector JSON dùng chung với bản TypeScript ở P6
-/// (<c>packages/contracts/test-vectors/phone.json</c> của repo web; file ở đây là bản sao y hệt).
+/// Req 11.1, 5.2: đọc test vector JSON dùng chung với bản TypeScript (file ở đây là bản sao y hệt).
 /// </summary>
 public class PhoneNumberTests
 {

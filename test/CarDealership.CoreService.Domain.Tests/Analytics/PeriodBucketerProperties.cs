@@ -9,9 +9,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Property 28 (task 8.23, Req 19.8, 20.4): với mọi dãy Daily_Aggregate (kể cả qua ranh giới năm, năm nhuận) và mọi độ chi tiết,
-/// chỉ số của mỗi tuần/tháng bằng tổng các ngày của kỳ đó, tổng mọi kỳ bằng tổng mọi ngày, và mỗi ngày thuộc đúng một tuần và
-/// một tháng (các kỳ rời nhau, liền nhau, phủ kín khoảng).
+/// Property 28 (Req 19.8, 20.4): với mọi dãy Daily_Aggregate và độ chi tiết, chỉ số mỗi tuần/tháng bằng tổng các ngày của kỳ,
+/// tổng mọi kỳ bằng tổng mọi ngày, và mỗi ngày thuộc đúng một tuần và một tháng (các kỳ rời nhau, phủ kín khoảng).
 /// </summary>
 public class PeriodBucketerProperties
 {

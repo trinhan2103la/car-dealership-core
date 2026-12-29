@@ -4,10 +4,8 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Catalog.Slugs;
 
 /// <summary>
-/// Bảng <c>cat_slug_history</c>: Slug cũ để Public_Website chuyển hướng 301 một bước (Req 3.9, 8.13).
-/// <see cref="ScopeId"/> = <c>brand_id</c> với CarModel và <see cref="CatalogConsts.BrandSlugScope"/> (UUID zero) với Brand.
-/// Dùng UUID zero thay vì NULL vì <c>NULL &lt;&gt; NULL</c> làm UNIQUE <c>(entity_type, scope_id, old_slug)</c> không chặn trùng.
-/// Không có FK (tra cứu theo Slug, không join ngược).
+/// Bảng <c>cat_slug_history</c>: Slug cũ để chuyển hướng 301 một bước (Req 3.9, 8.13); <see cref="ScopeId"/> = <c>brand_id</c> với CarModel, <see cref="CatalogConsts.BrandSlugScope"/> (UUID zero) với Brand.
+/// Dùng UUID zero thay NULL vì <c>NULL &lt;&gt; NULL</c> làm UNIQUE không chặn trùng; không có FK.
 /// </summary>
 public class SlugHistory : Entity<Guid>
 {

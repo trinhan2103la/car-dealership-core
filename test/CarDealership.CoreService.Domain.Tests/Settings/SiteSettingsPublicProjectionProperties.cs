@@ -12,8 +12,7 @@ using Xunit;
 namespace CarDealership.CoreService.Settings.Properties;
 
 /// <summary>
-/// Property 21 (task 4.12, Req 16.9, 16.8): phép chiếu công khai CHỈ chứa khóa có cờ công khai và KHÔNG chứa khóa không công
-/// khai dưới bất kỳ dạng nào, kể cả khi giá trị là null. Kiểm trên JSON đã serialize (đúng thứ trả ra Public_Website).
+/// Property 21 (Req 16.9, 16.8): phép chiếu công khai CHỈ chứa khóa có cờ công khai, kể cả khi giá trị là null; kiểm trên JSON đã serialize.
 /// </summary>
 public class SiteSettingsPublicProjectionProperties
 {

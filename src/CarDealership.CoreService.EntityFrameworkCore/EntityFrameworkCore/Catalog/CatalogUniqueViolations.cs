@@ -6,9 +6,7 @@ using Volo.Abp;
 namespace CarDealership.CoreService.EntityFrameworkCore.Catalog;
 
 /// <summary>
-/// DB là nơi quyết định cuối về tên/Slug trùng, kể cả khi hai request đến đồng thời (Req 7.3, 7.4): kiểm bằng
-/// <c>AnyAsync</c> trước khi insert luôn có race. Vi phạm UNIQUE (SQLSTATE 23505) của các ràng buộc Catalog được dịch
-/// sang <see cref="BusinessException"/> mã <see cref="CatalogErrorCodes.Duplicate"/> kèm tên trường (HTTP 409).
+/// DB quyết định cuối về tên/Slug trùng kể cả khi hai request đồng thời (Req 7.3, 7.4): vi phạm UNIQUE (SQLSTATE 23505) được dịch sang <see cref="BusinessException"/> mã <see cref="CatalogErrorCodes.Duplicate"/> (409).
 /// </summary>
 public static class CatalogUniqueViolations
 {

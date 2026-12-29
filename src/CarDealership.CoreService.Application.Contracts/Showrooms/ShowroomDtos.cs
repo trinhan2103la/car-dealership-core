@@ -159,9 +159,7 @@ public interface IPublicShowroomAppService : IApplicationService
     Task<List<PublicShowroomDto>> GetListAsync(PublicShowroomListInput input);
 }
 
-/// <summary>
-/// Hợp đồng Showrooms → module khác (Leads ở P6): tra Showroom và Showroom_Scope mà không tham chiếu entity (Req 11, 28.8).
-/// </summary>
+/// <summary>Hợp đồng Showrooms → module khác (Leads): tra Showroom và Showroom_Scope mà không tham chiếu entity (Req 11, 28.8).</summary>
 public interface IShowroomLookup
 {
     /// <summary>Null nếu không tồn tại.</summary>

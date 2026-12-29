@@ -59,8 +59,7 @@ public sealed record PublicCatalogPage(IReadOnlyList<PublicCarModelRow> Items, l
 public sealed record SitemapEntry(string BrandSlug, string ModelSlug, DateTime? LastModifiedUtc);
 
 /// <summary>
-/// Kết quả tra cứu theo cặp Slug. <see cref="IsRedirect"/> = một trong hai Slug là Slug cũ: BFF trả 301 MỘT bước tới
-/// <c>/xe/{BrandSlug}/{ModelSlug}</c> (Slug hiện tại). Không bao giờ chứa CarModel không Published.
+/// Kết quả tra theo cặp Slug. <see cref="IsRedirect"/> = một trong hai Slug là Slug cũ: BFF trả 301 một bước tới <c>/xe/{BrandSlug}/{ModelSlug}</c>.
 /// </summary>
 public sealed record SlugResolution(
     CarModels.CarModel CarModel,

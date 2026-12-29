@@ -8,11 +8,8 @@ using Xunit;
 namespace CarDealership.CoreService.Architecture;
 
 /// <summary>
-/// Kiểm ranh giới 7 module nghiệp vụ.
-/// Ranh giới không do compiler bảo đảm (dùng chung project Domain), nên khóa bằng NetArchTest:
-///  - Mỗi module không được phụ thuộc trực tiếp vào namespace nội bộ của module khác;
-///    liên kết chỉ qua *.Application.Contracts.&lt;Module&gt; (thêm ở các phase sau) hoặc Domain.Shared.
-///  - Mỗi module phải có đúng một lớp &lt;Module&gt;DomainModule.
+/// Kiểm ranh giới 7 module nghiệp vụ bằng NetArchTest (compiler không bảo đảm vì dùng chung project Domain):
+/// không phụ thuộc namespace nội bộ của module khác (chỉ qua *.Application.Contracts.&lt;Module&gt; hoặc Domain.Shared); mỗi module có đúng một lớp &lt;Module&gt;DomainModule.
 /// </summary>
 public class ModuleBoundaryTests
 {

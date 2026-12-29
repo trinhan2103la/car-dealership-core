@@ -9,8 +9,7 @@ using Xunit;
 using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Leads;
 /// <summary>
-/// Task 7.16, 7.18 (Req 12.8, 12.12): che SĐT/email không lộ phần giữa; Showroom_Scope lọc danh sách đúng bằng hàm kiểm từng
-/// Lead (danh sách và chi tiết dùng chung một luật).
+/// Req 12.8, 12.12: che SĐT/email không lộ phần giữa; Showroom_Scope lọc danh sách đúng bằng hàm kiểm từng Lead (danh sách và chi tiết dùng chung một luật).
 /// </summary>
 public class ContactMaskerAndScopeProperties
 {

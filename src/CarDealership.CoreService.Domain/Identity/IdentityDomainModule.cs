@@ -10,9 +10,8 @@ using AbpIdentityUser = Volo.Abp.Identity.IdentityUser;
 namespace CarDealership.CoreService.Identity;
 
 /// <summary>
-/// Module Identity của dự án: phần mở rộng trên ABP Identity.
-/// Chính sách mật khẩu 12–128; seed 9 Permission, 4 Role và SuperAdmin đầu tiên.
-/// DependsOn ABP Identity/PermissionManagement để cấu hình của ta được nạp SAU của ABP và ghi đè được mặc định.
+/// Module Identity của dự án (mở rộng ABP Identity): mật khẩu 12–128, seed 9 Permission, 4 Role và SuperAdmin đầu tiên.
+/// DependsOn ABP Identity/PermissionManagement để cấu hình của ta được nạp SAU và ghi đè được mặc định.
 /// </summary>
 [DependsOn(
     typeof(AbpIdentityDomainModule),
@@ -21,8 +20,7 @@ public class IdentityDomainModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        // Đường thường (UserManager dùng trực tiếp): IdentityOptions lấy từ đây.
-        // Độ phức tạp (hoa/thường/số/ký tự đặc biệt) GIỮ mặc định của ABP.
+        // Đường thường (UserManager): IdentityOptions lấy từ đây; độ phức tạp mật khẩu GIỮ mặc định của ABP.
         Configure<IdentityOptions>(options =>
         {
             options.Password.RequiredLength = PasswordPolicy.MinLength;
@@ -42,9 +40,7 @@ public class IdentityDomainModule : AbpModule
             options.Password = configuration[SuperAdminSeedOptions.PasswordVariable];
         });
 
-        // ABP mặc định tự seed role "admin", user "admin@abp.io" (mật khẩu mặc định) và grant cho role "admin".
-        // Trái quy tắc của dự án (đúng 4 Role, không mật khẩu mặc định). DataSeeder của ABP đọc danh sách
-        // AbpDataSeedOptions.Contributors (KHÔNG phải DI), nên gỡ ở đây; RoleSeedContributor của ta thay thế.
+        // Gỡ seed mặc định của ABP (role admin, admin@abp.io) vì trái quy tắc dự án; RoleSeedContributor thay thế.
         Configure<AbpDataSeedOptions>(options =>
         {
             options.Contributors.Remove(typeof(IdentityDataSeedContributor));

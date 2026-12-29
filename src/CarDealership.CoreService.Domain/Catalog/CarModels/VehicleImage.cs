@@ -4,9 +4,8 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Catalog.CarModels;
 
 /// <summary>
-/// Entity con của <see cref="CarModel"/> (bảng <c>cat_vehicle_images</c>, Req 9). Không có repository riêng.
-/// <see cref="StorageKey"/> là khóa object ngẫu nhiên (UUID), tuyệt đối không chứa tên file gốc. Alt tối đa 150 ký tự
-/// khi lưu; 5–150 chỉ BẮT BUỘC khi xuất bản CarModel (Req 9.11).
+/// Entity con của <see cref="CarModel"/> (bảng <c>cat_vehicle_images</c>, Req 9), không có repository riêng.
+/// <see cref="StorageKey"/> là UUID ngẫu nhiên, không chứa tên file gốc; alt tối đa 150, 5–150 chỉ BẮT BUỘC khi xuất bản (Req 9.11).
 /// </summary>
 public class VehicleImage : Entity<Guid>
 {

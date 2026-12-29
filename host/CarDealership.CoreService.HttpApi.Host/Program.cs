@@ -21,17 +21,14 @@ public class Program
             .MinimumLevel.Information()
 #endif
             .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
-            // "Request starting ... {Path}{QueryString}" của framework ghi NGUYÊN query string (không qua LogRedaction),
-            // nên một khóa/token gửi nhầm vào URL sẽ lọt vào log. Một dòng log mỗi request đã có từ UseSerilogRequestLogging
-            // (path đã che query nhạy cảm), nên tắt dòng thô này.
+            // Dòng "Request starting" của framework ghi NGUYÊN query string (không qua LogRedaction) nên token gửi nhầm vào URL sẽ lọt vào log.
+            // UseSerilogRequestLogging đã có một dòng mỗi request (query đã che), nên tắt dòng thô này.
             .MinimumLevel.Override("Microsoft.AspNetCore.Hosting.Diagnostics", LogEventLevel.Warning)
             .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning)
             .Enrich.FromLogContext()
-            // Log JSON có cấu trúc (CompactJsonFormatter). Service name = core-api.
-            // Correlation_Id do CorrelationIdMiddleware đẩy vào LogContext.
+            // Log JSON có cấu trúc (CompactJsonFormatter), service name = core-api.
             .Enrich.WithProperty("service", "core-api")
-            // environment: đọc từ ASPNETCORE_ENVIRONMENT
-            // vì logger được tạo trước khi có WebApplicationBuilder.
+            // Đọc environment từ ASPNETCORE_ENVIRONMENT vì logger tạo trước WebApplicationBuilder.
             .Enrich.WithProperty(
                 "environment",
                 Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production")
@@ -41,7 +38,7 @@ public class Program
 
         try
         {
-            // "--migrate": áp migration + seed rồi thoát (thay DbMigrator cũ), không dựng web host.
+            // "--migrate": áp migration + seed rồi thoát, không dựng web host.
             if (DbMigratorRunner.IsRequested(args))
             {
                 Log.Information("Starting database migration (--migrate).");

@@ -12,9 +12,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Catalog.Properties;
 
 /// <summary>
-/// Property 1 (task 3.15, Req 10.1, 10.2): với MỌI cặp (s, t) kể cả s = t và Archived, chuyển thành công khi và chỉ khi
-/// (s, t) thuộc bảng tham chiếu; bị từ chối thì trạng thái giữ nguyên và danh sách đích hợp lệ đúng bằng {t' | (s, t')}.
-/// Bảng tham chiếu viết lại độc lập ở đây (không đọc từ <see cref="CatalogStatusMachine"/>).
+/// Property 1 (Req 10.1, 10.2): với MỌI cặp (s, t) kể cả s = t và Archived, chuyển thành công khi và chỉ khi (s, t) thuộc bảng tham chiếu; bị từ chối thì trạng thái giữ nguyên.
+/// Bảng tham chiếu viết lại độc lập, không đọc từ <see cref="CatalogStatusMachine"/>.
 /// </summary>
 public class CatalogStatusMachineProperties
 {

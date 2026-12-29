@@ -17,15 +17,8 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Analytics.Seed;
 
 /// <summary>
-/// Seed event analytics giả (Ngày 236; Req 25.1-25.3, 25.13) từ <c>seed/demo/analytics.json</c>.
-/// - Chỉ chạy khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> hoặc <c>demo</c>; <c>prod</c> hoặc không đặt thì KHÔNG tạo event nào và
-///   không chạy aggregate; giá trị lạ thì lỗi to.
-/// - <c>demo</c>: lô <c>demo</c> (60 ngày lịch giờ VN kết thúc hôm qua). <c>dev</c>: lô <c>demo</c> cộng lô giả <c>dev</c>.
-/// - Mọi event có <c>is_demo = true</c>. Event sinh tất định; idempotent theo khóa tự nhiên (visitor, type, path, client_at):
-///   chỉ ghi event chưa có, nên chạy lại không tăng số dòng.
-/// - Ghi event trong MỘT unit of work riêng (commit xong mới tính), rồi chạy <see cref="AnalyticsAggregationService"/> để dashboard
-///   có số ngay (không chờ cron). Aggregate bị bỏ qua (khóa advisory đang do lần chạy khác giữ) thì chỉ ghi log; lần cron sau tính bù.
-/// - Nếu catalog chưa seed thì chỉ có <c>page_view</c>; chạy lại sau khi có catalog sẽ bổ sung <c>car_detail_view</c>.
+/// Seed event analytics giả (Req 25.1-25.3, 25.13) từ <c>seed/demo/analytics.json</c>, chỉ khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> hoặc <c>demo</c> (giá trị lạ thì lỗi); idempotent theo khóa tự nhiên.
+/// Ghi event trong unit of work riêng rồi chạy <see cref="AnalyticsAggregationService"/> để dashboard có số ngay; bị bỏ qua thì lần cron sau tính bù.
 /// </summary>
 public class AnalyticsDemoSeedContributor : IDataSeedContributor, ITransientDependency
 {

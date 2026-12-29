@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Tự kiểm script check-abp-packages.sh bằng fixture JSON.
-#   - pro-package.json    (có Volo.Abp.Identity.Pro.Domain)  -> PHẢI thoát 1 (denylist)
-#   - unlisted-volo.json  (Volo.* ngoài allowlist)           -> PHẢI thoát 1 (allowlist)
-#   - clean.json          (chỉ package hợp lệ)                -> PHẢI thoát 0
+# Tự kiểm check-abp-packages.sh bằng fixture JSON:
+#   - pro-package.json    (có Volo.Abp.Identity.Pro.Domain)  -> thoát 1 (denylist)
+#   - unlisted-volo.json  (Volo.* ngoài allowlist)           -> thoát 1 (allowlist)
+#   - clean.json          (chỉ package hợp lệ)                -> thoát 0
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

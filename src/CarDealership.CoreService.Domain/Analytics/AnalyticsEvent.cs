@@ -4,9 +4,8 @@ using Volo.Abp.Domain.Entities;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Bảng <c>ana_events</c>: một sự kiện đo lường thô (raw). Khóa <c>bigint identity</c> vì ghi nhiều.
-/// Cố ý KHÔNG có cột IP, User-Agent hay thông tin cá nhân (Req 18.6): chỉ visitor id ẩn danh, path đã bỏ query,
-/// domain nguồn, loại thiết bị. <c>car_model_id</c> không FK (khác module; raw bị retention xóa độc lập).
+/// Bảng <c>ana_events</c>: sự kiện đo lường thô, khóa <c>bigint identity</c> vì ghi nhiều. Cố ý KHÔNG có IP, User-Agent hay thông tin cá nhân (Req 18.6).
+/// <c>car_model_id</c> không FK (khác module; raw bị retention xóa độc lập).
 /// </summary>
 public class AnalyticsEvent : Entity<long>
 {

@@ -8,11 +8,8 @@ using Xunit;
 namespace CarDealership.CoreService.EntityFrameworkCore;
 
 /// <summary>
-/// Một container PostgreSQL 18 cho CẢ collection test EF Core (không phải mỗi class một container).
-/// xUnit tạo fixture này trước test đầu tiên của collection và hủy sau test cuối.
-/// - InitializeAsync: khởi động container, áp migration thật (không dùng EnsureCreated).
-/// - ResetDatabase: TRUNCATE mọi bảng trừ lịch sử migration; module test gọi trước mỗi test.
-/// Cần Docker đang chạy (Docker Desktop ở máy dev; runner ubuntu-latest của GitHub có sẵn).
+/// Một container PostgreSQL 18 cho CẢ collection test EF Core: InitializeAsync khởi động container và áp migration thật (không dùng EnsureCreated),
+/// ResetDatabase TRUNCATE mọi bảng trừ lịch sử migration trước mỗi test. Cần Docker đang chạy.
 /// </summary>
 public class PostgresFixture : IAsyncLifetime
 {
@@ -36,8 +33,7 @@ public class PostgresFixture : IAsyncLifetime
         // Giống CoreServiceEntityFrameworkCoreModule; đặt sớm vì migration chạy trước khi ABP khởi động.
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-        // Giống môi trường thật: migration chạy bằng role chủ (superuser của container), còn ứng dụng dùng
-        // role riêng. Role phải có TRƯỚC khi migrate vì migration AddAuditEntries REVOKE trên role này.
+        // Giống môi trường thật: migration chạy bằng role chủ, ứng dụng dùng role riêng; role phải có TRƯỚC khi migrate vì AddAuditEntries REVOKE trên role này.
         await CreateAppRoleAsync();
         Environment.SetEnvironmentVariable("DB_APP_ROLE", AppRole);
 

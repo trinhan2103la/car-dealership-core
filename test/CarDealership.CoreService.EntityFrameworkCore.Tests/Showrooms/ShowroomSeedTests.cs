@@ -12,8 +12,7 @@ using Xunit;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Task 4.16 (Req 25.1–25.3, 25.9): seed Showroom và Website_Setting demo chạy trên dữ liệu THẬT trong <c>seed/demo</c>:
-/// idempotent, <c>prod</c> không tạo Showroom, <c>dev</c> thêm 5 Showroom giả, dữ liệu sai thì lỗi to và không ghi gì.
+/// Req 25.1–25.3, 25.9: seed Showroom và Website_Setting demo chạy trên dữ liệu THẬT trong <c>seed/demo</c>: idempotent, <c>prod</c> không tạo Showroom, <c>dev</c> thêm 5 Showroom giả, dữ liệu sai thì lỗi và không ghi gì.
 /// </summary>
 [Collection(CoreServiceTestConsts.CollectionDefinitionName)]
 [Trait("Category", "Integration")]

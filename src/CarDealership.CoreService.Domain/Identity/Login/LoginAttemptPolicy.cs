@@ -14,17 +14,8 @@ public readonly record struct LoginAttemptEntry(DateTime AttemptedAt, bool Succe
 public readonly record struct LoginDecision(bool IsLocked, DateTime? LockedUntil, int ConsecutiveFailures);
 
 /// <summary>
-/// Hàm THUẦN quyết định khóa đăng nhập. Không đọc đồng hồ, DB hay ASP.NET
-/// Identity lockout (chỉ một nguồn sự thật); thời gian đi vào qua tham số <c>now</c> để test được.
-///
-/// Quy tắc, phát lại lịch sử theo thứ tự thời gian:
-/// - Sai 5 lần liên tiếp mà lần thứ 5 cách lần thứ 1 của năm lần đó KHÔNG quá 15 phút (tính cả đúng 15:00)
-///   thì khóa đến (lần sai thứ 5 + 15 phút); đúng tại thời điểm hết khóa là mở khóa.
-/// - Cửa sổ trượt: chỉ xét 5 lần sai gần nhất liền nhau, nên sai rải rác chậm không tích lũy vô hạn
-///   nhưng kẻ chờ qua cửa sổ cũng không thoát được chuỗi sai nhanh về sau.
-/// - Đăng nhập đúng khi không bị khóa đặt lại bộ đếm.
-/// - Lần đăng nhập xảy ra TRONG thời gian khóa bị bỏ qua hoàn toàn: không gia hạn khóa, không đặt lại bộ đếm
-///   (nên đúng mật khẩu lúc đang khóa không mở khóa được). Hết khóa thì bắt đầu đếm từ 0.
+/// Hàm THUẦN quyết định khóa đăng nhập (thời gian vào qua <c>now</c> để test được; không dùng lockout của ASP.NET Identity). Sai 5 lần liên tiếp trong ≤ 15 phút thì khóa 15 phút kể từ lần sai thứ 5.
+/// Đúng mật khẩu khi không khóa đặt lại bộ đếm; lần đăng nhập TRONG thời gian khóa bị bỏ qua hoàn toàn, hết khóa thì đếm lại từ 0.
 /// </summary>
 public static class LoginAttemptPolicy
 {
@@ -67,8 +58,7 @@ public static class LoginAttemptPolicy
             }
 
             failures.Add(attempt.AttemptedAt);
-            // Cửa sổ trượt: bỏ các lần sai cũ hơn 15 phút so với lần sai mới nhất. Còn lại luôn nằm trong cửa sổ,
-            // và vì dọn sạch sau mỗi lần khóa nên không bao giờ vượt quá 5 phần tử.
+            // Cửa sổ trượt: bỏ các lần sai cũ hơn 15 phút so với lần sai mới nhất.
             while (failures.Count > 0 && failures[^1] - failures[0] > FailureWindow)
             {
                 failures.RemoveAt(0);

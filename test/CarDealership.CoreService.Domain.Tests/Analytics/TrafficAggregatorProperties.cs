@@ -9,8 +9,8 @@ using Check = FsCheck.Check;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Property 25 (task 8.14, Req 19.2, 19.4): số Visit, Unique_Visitor và Page_View của <see cref="TrafficAggregator"/> khớp một mô hình
-/// tham chiếu duyệt tuyến tính đơn giản, trên dữ liệu nhiều visitor quanh nửa đêm với khoảng cách hay rơi đúng biên 30:00 / 30:01.
+/// Property 25 (Req 19.2, 19.4): Visit, Unique_Visitor và Page_View của <see cref="TrafficAggregator"/> khớp mô hình tham chiếu tuyến tính,
+/// trên dữ liệu nhiều visitor quanh nửa đêm và biên 30:00 / 30:01.
 /// </summary>
 public class TrafficAggregatorProperties
 {

@@ -38,8 +38,7 @@ public sealed class SwitchableUpcomingTestDriveCounter : IUpcomingTestDriveCount
 }
 
 /// <summary>
-/// Module test cho P3 (Showrooms, Settings): giữ UoW có transaction và công tắc "ghi audit lỗi" của <see cref="CoreServiceCatalogTestModule"/>,
-/// thêm công tắc số lịch lái thử tương lai (hợp đồng của Leads, chưa có ở P3).
+/// Module test cho Showrooms/Settings: giữ UoW có transaction và công tắc "ghi audit lỗi" của <see cref="CoreServiceCatalogTestModule"/>, thêm công tắc số lịch lái thử tương lai.
 /// </summary>
 [DependsOn(typeof(CoreServiceCatalogTestModule))]
 public class CoreServiceAdminTestModule : AbpModule
@@ -54,7 +53,7 @@ public class CoreServiceAdminTestModule : AbpModule
     }
 }
 
-/// <summary>Nền chung cho test P3: UoW thật có transaction, đóng vai Admin_User, truy vấn DB, dựng user theo Role.</summary>
+/// <summary>Nền chung cho test Showrooms/Settings: UoW thật có transaction, đóng vai Admin_User, truy vấn DB, dựng user theo Role.</summary>
 public abstract class AdminTestBase : CoreServiceTestBase<CoreServiceAdminTestModule>
 {
     public const string GoodPassword = "Aa1!Zq8#wLpX2mNv";

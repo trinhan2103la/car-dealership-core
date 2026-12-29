@@ -20,13 +20,8 @@ using Volo.Abp.Uow;
 namespace CarDealership.CoreService.Catalog.Seed;
 
 /// <summary>
-/// Seed Demo_Data catalog (Ngày 92) từ <c>seed/demo/catalog.json</c> + <c>images/</c>.
-/// - Chỉ chạy khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> hoặc <c>demo</c>; <c>prod</c> hoặc không đặt thì bỏ qua; giá trị lạ thì lỗi.
-/// - Kiểm TOÀN BỘ dữ liệu (manifest có source + license, đủ 3 WebP) trước khi ghi gì.
-/// - Idempotent theo khóa tự nhiên: Brand theo slug, CarModel theo (brand, slug), Variant theo (model, lower(name)).
-/// - Tạo qua chính aggregate nên dữ liệu seed cũng phải qua Publish_Validation; mọi bản ghi có <c>isDemo = true</c>.
-/// - Khóa object ảnh TẤT ĐỊNH (hash brand/model/file): chạy lại chỉ ghi đè cùng object, lần chạy lỗi không để object mồ côi.
-/// - Một unit of work: lỗi giữa chừng thì rollback toàn bộ, DbMigrator thoát mã khác 0.
+/// Seed Demo_Data catalog từ <c>seed/demo/catalog.json</c> + <c>images/</c>, chỉ khi <c>SEED_ENVIRONMENT</c> là <c>dev</c> hoặc <c>demo</c> (giá trị lạ thì lỗi).
+/// Kiểm toàn bộ dữ liệu trước khi ghi; idempotent theo khóa tự nhiên, tạo qua aggregate (qua Publish_Validation), khóa ảnh tất định; một UoW nên lỗi thì rollback toàn bộ.
 /// </summary>
 public class CatalogDemoSeedContributor : IDataSeedContributor, ITransientDependency
 {

@@ -10,10 +10,8 @@ using Xunit;
 namespace CarDealership.CoreService.Routing;
 
 /// <summary>
-/// Kiểm HTTP thật của POST /api/app/auth/sessions (route, binding, validation, body 401).
-/// Cần PostgreSQL local đã migrate (DbProbe); không có thì bỏ qua như các test khác của project này.
-/// Chỉ dùng email NGẪU NHIÊN không tồn tại nên luôn thất bại và không phụ thuộc mật khẩu SuperAdmin của máy.
-/// Phần chứng minh khóa 5 lần, session, security event nằm ở EntityFrameworkCore.Tests/Identity/LoginTests.
+/// HTTP thật của POST /api/app/auth/sessions (route, binding, validation, body 401); cần PostgreSQL đã migrate (DbProbe).
+/// Chỉ dùng email NGẪU NHIÊN không tồn tại nên luôn thất bại; phần khóa 5 lần, session, security event nằm ở EntityFrameworkCore.Tests/Identity/LoginTests.
 /// </summary>
 public class LoginEndpointTests : IClassFixture<CoreServiceWebApplicationFactory>
 {

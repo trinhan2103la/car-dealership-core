@@ -6,9 +6,8 @@ using Volo.Abp.Domain.Services;
 namespace CarDealership.CoreService.Showrooms;
 
 /// <summary>
-/// Domain service đổi trạng thái Showroom (Req 11.7). Cần hợp đồng của Leads nên không thể là phương thức của Showroom.
-/// Showroom chuyển Inactive khi còn lịch lái thử tương lai: giữ Active và ném 422 kèm số lịch cần xử lý.
-/// Chỉ phụ thuộc <see cref="IUpcomingTestDriveCounter"/> (hợp đồng), không tham chiếu entity của Leads (Req 28.8).
+/// Domain service đổi trạng thái Showroom (Req 11.7): chuyển Inactive khi còn lịch lái thử tương lai thì giữ Active và ném 422 kèm số lịch cần xử lý.
+/// Chỉ phụ thuộc hợp đồng <see cref="IUpcomingTestDriveCounter"/>, không tham chiếu entity của Leads (Req 28.8).
 /// </summary>
 public class ShowroomStatusManager : DomainService
 {

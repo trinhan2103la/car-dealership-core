@@ -3,9 +3,8 @@
 namespace CarDealership.CoreService.Phones;
 
 /// <summary>
-/// Chuẩn hóa số điện thoại Việt Nam thành Normalized_Phone <c>+84</c> + 9 chữ số (Req 11.1, 5.2, 16.3).
-/// Hàm thuần, không phụ thuộc framework. Bản TypeScript ở P6 phải cho kết quả giống hệt trên cùng tập test vector
-/// (<c>packages/contracts/test-vectors/phone.json</c> ở repo web, bản sao ở test/Domain.Tests/Phones).
+/// Chuẩn hóa số điện thoại Việt Nam thành Normalized_Phone <c>+84</c> + 9 chữ số (Req 11.1, 5.2, 16.3); hàm thuần.
+/// Bản TypeScript phải cho kết quả giống hệt trên cùng test vector (<c>test/Domain.Tests/Phones</c>).
 /// </summary>
 public static class PhoneNumber
 {
@@ -15,9 +14,7 @@ public static class PhoneNumber
     public const string CountryPrefix = "+84";
 
     /// <summary>
-    /// Nhận <c>0</c>, <c>84</c> hoặc <c>+84</c> + đúng 9 chữ số; bỏ khoảng trắng, dấu chấm, gạch nối giữa các ký tự.
-    /// Mọi ký tự khác (chữ, ngoặc, dấu <c>+</c> không ở đầu, chữ số không phải ASCII...) là lỗi.
-    /// Idempotent: <c>Normalize(Normalize(x)) == Normalize(x)</c>.
+    /// Nhận <c>0</c>, <c>84</c> hoặc <c>+84</c> + đúng 9 chữ số, bỏ khoảng trắng, dấu chấm, gạch nối; ký tự khác là lỗi. Idempotent.
     /// </summary>
     public static bool TryNormalize(string? input, out string normalized)
     {

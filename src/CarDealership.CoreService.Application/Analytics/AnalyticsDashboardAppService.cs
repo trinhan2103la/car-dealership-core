@@ -12,10 +12,8 @@ using Volo.Abp.Identity;
 namespace CarDealership.CoreService.Analytics;
 
 /// <summary>
-/// Dashboard analytics (Req 19.8, 19.9, 20.1-20.12). Cần <c>Analytics.View</c>. Mọi chỉ số lấy từ <c>ana_daily_*</c>, ngoại trừ
-/// Unique_Visitor của tuần/tháng/khoảng: tính lại bằng <c>COUNT(DISTINCT)</c> trên raw, và <c>null</c> + <c>available=false</c>
-/// khi kỳ chạm ngày đã bị retention xóa raw. Lead/Test_Drive/tử số Conversion_Rate bị giới hạn theo Showroom_Scope; ở môi
-/// trường không phải demo, Demo_Data bị loại.
+/// Dashboard analytics (Req 19.8, 19.9, 20.1-20.12), cần <c>Analytics.View</c>; số liệu lấy từ <c>ana_daily_*</c>, riêng Unique_Visitor tuần/tháng/khoảng tính lại từ raw.
+/// Lead/Test_Drive bị giới hạn theo Showroom_Scope; ngoài môi trường demo, Demo_Data bị loại.
 /// </summary>
 [Authorize(AppPermissions.AnalyticsView)]
 public class AnalyticsDashboardAppService : CoreServiceAppService, IAnalyticsDashboardAppService
@@ -118,9 +116,7 @@ public class AnalyticsDashboardAppService : CoreServiceAppService, IAnalyticsDas
     }
 
     /// <summary>
-    /// Null = không giới hạn. User có scope: danh sách Showroom của họ. User có Role SalesStaff mà scope rỗng: danh sách rỗng
-    /// (Lead, Test_Drive và tử số về 0, Req 20.11); <see cref="ShowroomScopeFilter"/> coi scope rỗng là không giới hạn nên cần
-    /// kiểm Role riêng ở đây.
+    /// Null = không giới hạn. SalesStaff có scope rỗng thì trả danh sách rỗng (Req 20.11); <see cref="ShowroomScopeFilter"/> coi scope rỗng là không giới hạn nên cần kiểm Role riêng.
     /// </summary>
     private async Task<IReadOnlyList<Guid>?> ResolveScopeAsync()
     {
